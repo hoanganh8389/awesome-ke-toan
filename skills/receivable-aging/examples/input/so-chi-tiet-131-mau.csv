@@ -1,0 +1,15 @@
+﻿Mã KH,Tên khách hàng,Ngày CT,Số CT,Diễn giải,Hạn TT,PS Nợ,PS Có,HĐ áp dụng
+KH01,Công ty Mẫu A (DỮ LIỆU MẪU),01/10/2026,,Số dư đầu kỳ,,5.000.000,,
+KH01,Công ty Mẫu A (DỮ LIỆU MẪU),05/10/2026,HD0101,Bán hàng HĐ 0101,04/11/2026,11.000.000,,
+KH01,Công ty Mẫu A (DỮ LIỆU MẪU),20/10/2026,HD0102,Bán hàng HĐ 0102,19/11/2026,22.000.000,,
+KH01,Công ty Mẫu A (DỮ LIỆU MẪU),10/11/2026,PT0001,Thu tiền khách A,,,12.000.000,
+KH01,Công ty Mẫu A (DỮ LIỆU MẪU),15/11/2026,HD0103,Bán hàng HĐ 0103,15/12/2026,3.300.000,,
+KH01,Công ty Mẫu A (DỮ LIỆU MẪU),02/12/2026,PT0009,Thu tiền khách A (sau ngày tính),,,4.000.000,
+KH02,Cửa hàng Mẫu B (DỮ LIỆU MẪU),12/08/2026,HD0201,Bán hàng HĐ 0201,11/09/2026,8.800.000,,
+KH02,Cửa hàng Mẫu B (DỮ LIỆU MẪU),03/09/2026,HD0202,Bán hàng HĐ 0202,03/10/2026,6.600.000,,
+KH02,Cửa hàng Mẫu B (DỮ LIỆU MẪU),25/09/2026,PT0102,Thu tiền HĐ 0202,,,6.600.000,HD0202
+KH03,Khách Mẫu C (DỮ LIỆU MẪU),01/03/2025,HD0301,Bán hàng HĐ 0301,,4.400.000,,
+KH03,Khách Mẫu C (DỮ LIỆU MẪU),15/10/2026,HD0302,Bán hàng HĐ 0302,,2.200.000,,
+KH04,Khách Mẫu D (DỮ LIỆU MẪU),05/11/2026,PT0201,Khách D đặt cọc,,,5.000.000,
+KH04,Khách Mẫu D (DỮ LIỆU MẪU),20/11/2026,HD0401,Bán hàng HĐ 0401,20/12/2026,3.300.000,,
+,,,,Cộng phát sinh,,66.600.000,27.600.000,

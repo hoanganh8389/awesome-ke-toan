@@ -1,0 +1,81 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "054",
+  "slug": "receivable-aging",
+  "title_vi": "Tuổi nợ phải thu",
+  "title_en": "Receivable aging",
+  "description": "Sổ chi tiết công nợ TK 131 (hoặc danh sách hóa đơn còn nợ) thành báo cáo tuổi nợ theo khách tại một ngày: nhóm quá hạn, phân bổ khoản thu (chỉ định hoặc FIFO), trả trước tách riêng, đối chiếu số dư TK 131.",
+  "roles": [
+    "ke-toan-vien",
+    "ke-toan-truong",
+    "chu-shop",
+    "dich-vu-ke-toan"
+  ],
+  "jobs": [
+    "JTBD-037"
+  ],
+  "category": "tien-ngan-hang-cong-no",
+  "supported_modes": [
+    "M0",
+    "M1"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script (M1); không cần cho M0 chat"
+  ],
+  "tools_optional": [],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Không phụ thuộc văn bản pháp luật (phép tính quản trị). Không tính dự phòng nợ phải thu khó đòi.",
+  "upstream_sources": [],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "open-ketoan",
+      "interface": "GET /api/v1/reports/aging",
+      "status": "available (đọc tại report.routes.ts:211, commit af5305ec; bản clone không ở main)",
+      "use": "Đối chiếu kết quả tuổi nợ với báo cáo của Open-Kế toán — chưa kiểm thử tích hợp"
+    }
+  ],
+  "known_limits": [
+    "Chỉ đọc CSV (UTF-8); file Excel phải lưu thành CSV trước",
+    "Một đơn vị tiền cho cả file; không quy đổi ngoại tệ",
+    "Khoản thu không ghi hóa đơn được trừ theo FIFO — là giả định, có thể khác thực tế",
+    "Hóa đơn không có hạn và không có --han-no: tính tuổi từ ngày hóa đơn",
+    "Không tính dự phòng nợ phải thu khó đòi, không kết luận nợ khó đòi",
+    "Số dòng báo lỗi là số dòng dữ liệu trong file (dòng trống bị bỏ qua có thể làm lệch số dòng)",
+    "Chưa có JTBD riêng cho tuổi nợ trong research/jtbd.md (gắn với JTBD-037 khóa sổ); chưa phỏng vấn người dùng"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}

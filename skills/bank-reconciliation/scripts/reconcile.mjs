@@ -2,6 +2,9 @@
 // Read-only. Never creates entries, never picks between equal candidates, never pays.
 import { parseCsv, toRecords, pickColumn, fold } from './_lib/csv.mjs';
 import { parseAmount, add, sub, abs, str, cmp, ZERO, dec } from './_lib/decimal.mjs';
+import { parseDate } from './_lib/vndate.mjs';
+
+export { parseDate };
 
 // Sign conventions differ: on a bank statement "Ghi nợ" = money OUT of the account;
 // in the company's own TK 112 book "Nợ / PS Nợ" = money IN. Aliases are therefore per side.
@@ -29,19 +32,6 @@ export const ALIASES = {
 const FEE = /\b(phi|fee|sms|charge|phi quan ly|phi chuyen)\b/;
 const INTEREST = /\b(lai|interest|tra lai)\b/;
 
-/** dd/mm/yyyy, dd-mm-yyyy, yyyy-mm-dd (Vietnamese files are day-first). Returns day number or null. */
-export function parseDate(raw) {
-  const s = String(raw ?? '').trim();
-  let y, m, d;
-  let mt = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-  if (mt) [, y, m, d] = mt;
-  else if ((mt = s.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})/))) [, d, m, y] = mt;
-  else return null;
-  const t = Date.UTC(Number(y), Number(m) - 1, Number(d));
-  const dt = new Date(t);
-  if (dt.getUTCDate() !== Number(d) || dt.getUTCMonth() !== Number(m) - 1) return null;
-  return { day: Math.round(t / 86400000), iso: dt.toISOString().slice(0, 10) };
-}
 
 /** Normalise one side. mapping (optional) overrides header detection: {date, description, reference, in, out, signed, balance}. */
 export function normalize(text, side, mapping = {}) {
