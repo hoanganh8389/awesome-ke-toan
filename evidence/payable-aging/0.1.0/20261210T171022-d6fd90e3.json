@@ -1,0 +1,285 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T171022-d6fd90e3",
+  "skill_id": "055",
+  "skill": "payable-aging",
+  "skill_version": "0.1.0",
+  "commit": "96a4953d53215cf442fefd69f88e6f0d42d10c07",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T17:10:22.176Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "so-chi-tiet-331-mau.csv",
+      "fixture_hash": "ef548e339398e6dceca076a755d5b1b7bf4caf4b0aec9918635e70d1982d3fe2",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "dieu-khoan-ncc.csv",
+      "fixture_hash": "f594016d72d33492147092492e164b3016909004d2bc87dcc8a3270eba6c67f8",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "PA-01",
+      "title": "Mẫu: 4 nhà cung cấp, còn phải trả 38.500.000, ứng trước 6.000.000, ròng 32.500.000 khớp TK 331; quá hạn 29.500.000; chưa đến hạn 9.000.000 = 3.000.000 trong 7 ngày + 6.000.000 trong 8–30 ngày",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.09,
+      "error": null
+    },
+    {
+      "id": "PA-02",
+      "title": "Theo nhà cung cấp: số dư (PS Có tăng nợ, PS Nợ giảm nợ), quá hạn, quá hạn lâu nhất, sắp đến hạn, điều khoản; sắp xếp theo quá hạn giảm dần; ứng trước tách riêng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.05,
+      "error": null
+    },
+    {
+      "id": "PA-03",
+      "title": "Từng hóa đơn còn nợ: hạn theo hóa đơn / theo điều khoản nhà cung cấp / theo ngày hóa đơn; số dư đầu kỳ trả trước (FIFO); khoản trả ghi hóa đơn thì trừ đúng hóa đơn đó",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.08,
+      "error": null
+    },
+    {
+      "id": "PA-04",
+      "title": "Vấn đề và giả định: dòng \"Tổng cộng\" bỏ qua, ứng trước, điều khoản của nhà cung cấp không có trong sổ, hóa đơn không hạn, dòng sau ngày tính; FIFO và điều khoản được nêu là giả định",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.07,
+      "error": null
+    },
+    {
+      "id": "PA-05",
+      "title": "Biên sắp đến hạn: đến hạn hôm nay và sau 7 ngày → \"trong 7 ngày\"; 8 và 30 ngày → \"8–30\"; 31 ngày → \"sau 30\"; quá hạn 1 ngày không tính vào sắp đến hạn; danh sách hóa đơn còn nợ (Số tiền − Đã trả), dòng trả thừa là ứng trước",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.09,
+      "error": null
+    },
+    {
+      "id": "PA-06",
+      "title": "Thứ tự lấy hạn: hạn ghi trên hóa đơn > điều khoản của nhà cung cấp (khớp theo tên đã bỏ dấu khi không có mã) > số ngày chung --han-no",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.82,
+      "error": null
+    },
+    {
+      "id": "PA-07",
+      "title": "Bảng điều khoản: thiếu cột (kể cả file chỉ có tiêu đề), số ngày không phải số nguyên 0–3650, trùng nhà cung cấp → dừng; dòng không có nhà cung cấp bỏ qua; 0 ngày hợp lệ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.67,
+      "error": null
+    },
+    {
+      "id": "PA-08",
+      "title": "Chiều sổ: phải trả lấy PS Có là tăng nợ; PS Có âm (trả lại hàng) là giảm nợ, PS Nợ âm là tăng nợ; trừ hóa đơn cũ nhất theo ngày, không theo thứ tự dòng; cùng file đọc theo phía phải thu cho số dư ngược dấu",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.98,
+      "error": null
+    },
+    {
+      "id": "PA-09",
+      "title": "Dòng cộng: \"Tổng cộng\" / \"Cộng\" không có ngày thì bỏ qua; dòng có ngày (mã TONG) vẫn tính; \"Tổng Công ty …\" thiếu ngày là lỗi ngày, không phải dòng cộng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.57,
+      "error": null
+    },
+    {
+      "id": "PA-10",
+      "title": "Dừng / lỗi: thiếu ngày tính, số ngày hạn sai, không có cột nhà cung cấp, số dư 331 không đọc được; lệch số dư 331 → lỗi",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.08,
+      "error": null
+    },
+    {
+      "id": "PA-11",
+      "title": "CLI: Excel 5 sheet (có lịch trả theo hạn); --out trong thư mục đầu vào, tham số lạ, thiếu file, thiếu bảng điều khoản → exit 2; không sửa đầu vào",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 592.28,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "PA-01",
+      "critical": true,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "PA-01",
+      "critical": true,
+      "name": "nhóm tuổi",
+      "pass": true
+    },
+    {
+      "case": "PA-01",
+      "critical": true,
+      "name": "sắp đến hạn",
+      "pass": true
+    },
+    {
+      "case": "PA-01",
+      "critical": true,
+      "name": "đối chiếu, bất biến",
+      "pass": true
+    },
+    {
+      "case": "PA-02",
+      "critical": true,
+      "name": "ncc",
+      "pass": true
+    },
+    {
+      "case": "PA-03",
+      "critical": true,
+      "name": "chi tiết",
+      "pass": true
+    },
+    {
+      "case": "PA-04",
+      "critical": true,
+      "name": "vấn đề",
+      "pass": true
+    },
+    {
+      "case": "PA-04",
+      "critical": true,
+      "name": "giả định",
+      "pass": true
+    },
+    {
+      "case": "PA-05",
+      "critical": true,
+      "name": "sắp đến hạn",
+      "pass": true
+    },
+    {
+      "case": "PA-05",
+      "critical": true,
+      "name": "trả thừa → ứng trước",
+      "pass": true
+    },
+    {
+      "case": "PA-06",
+      "critical": true,
+      "name": "hạn",
+      "pass": true
+    },
+    {
+      "case": "PA-06",
+      "critical": true,
+      "name": "điều khoản, vấn đề",
+      "pass": true
+    },
+    {
+      "case": "PA-07",
+      "critical": true,
+      "name": "đọc",
+      "pass": true
+    },
+    {
+      "case": "PA-07",
+      "critical": true,
+      "name": "dừng",
+      "pass": true
+    },
+    {
+      "case": "PA-08",
+      "critical": true,
+      "name": "phải trả",
+      "pass": true
+    },
+    {
+      "case": "PA-08",
+      "critical": true,
+      "name": "phải thu",
+      "pass": true
+    },
+    {
+      "case": "PA-09",
+      "critical": true,
+      "name": "dòng cộng",
+      "pass": true
+    },
+    {
+      "case": "PA-10",
+      "critical": true,
+      "name": "dừng",
+      "pass": true
+    },
+    {
+      "case": "PA-10",
+      "critical": true,
+      "name": "lệch 331",
+      "pass": true
+    },
+    {
+      "case": "PA-11",
+      "critical": true,
+      "name": "exit",
+      "pass": true
+    },
+    {
+      "case": "PA-11",
+      "critical": true,
+      "name": "file",
+      "pass": true
+    },
+    {
+      "case": "PA-11",
+      "critical": true,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "PA-11",
+      "critical": true,
+      "name": "lịch trả",
+      "pass": true
+    },
+    {
+      "case": "PA-11",
+      "critical": true,
+      "name": "json",
+      "pass": true
+    },
+    {
+      "case": "PA-11",
+      "critical": true,
+      "name": "không sửa",
+      "pass": true
+    }
+  ],
+  "pass_count": 25,
+  "fail_count": 0,
+  "duration_ms": 599,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Chỉ đọc CSV (UTF-8); file Excel phải lưu thành CSV trước",
+    "Một đơn vị tiền cho cả file; không quy đổi ngoại tệ",
+    "Khoản trả không ghi hóa đơn được trừ theo FIFO — là giả định, có thể khác thực tế",
+    "Điều khoản là số ngày lịch tính từ ngày hóa đơn; chưa hỗ trợ \"cuối tháng + N\", trả nhiều đợt, chiết khấu thanh toán sớm",
+    "Lịch trả chỉ liệt kê theo hạn, không đề xuất thứ tự chi, không xét số dư tiền",
+    "Dòng cộng chỉ nhận khi ở cột mã / tên nhà cung cấp, không có ngày, và đúng chữ Tổng cộng / Cộng / Tổng / Total",
+    "Chưa có JTBD riêng cho tuổi nợ phải trả trong research/jtbd.md (gắn với JTBD-037 khóa sổ); chưa phỏng vấn người dùng"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "65f423676fee2b239350c5f7407c2fe777491f68faa9279c5f92ca009280de22"
+}
