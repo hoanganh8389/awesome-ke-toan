@@ -1,0 +1,97 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "011",
+  "slug": "purchase-workflow-setup",
+  "title_vi": "Thiết lập quy trình mua hàng: đề nghị → duyệt → PO → nhận → hóa đơn → trả",
+  "title_en": "Purchase workflow setup",
+  "description": "Ba file CSV khai quy trình mua hàng (bước Có / Không + sai lệch cho phép, cấp duyệt theo số tiền, người – vai trò – bước) → lỗi cấu hình (bước chưa khai, cấp không liên tục / ngưỡng không tăng, cấp không ai giữ, kiêm nhiệm, người duyệt duy nhất tự lập đề nghị); chạy thử trên chứng từ cũ: thiếu cấp duyệt, tự duyệt, người duyệt không đủ quyền, thiếu chứng từ trước, lệch quá sai lệch, chia nhỏ né hạn mức, trả vượt nhập; khi hết lỗi: *.workflow.yaml dự thảo theo khuôn workflow runtime open-ketoan (levels, sod), ngưỡng và quyền theo vai trò. Không cấu hình, không duyệt, không ghi sổ.",
+  "roles": [
+    "chu-chuoi",
+    "ke-toan-truong",
+    "setup-expert",
+    "chu-shop"
+  ],
+  "jobs": [
+    "JTBD-040"
+  ],
+  "category": "mua-hang",
+  "supported_modes": [
+    "M0"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script; bản prompt dùng được không cần cài"
+  ],
+  "tools_optional": [
+    "open-ketoan (người phát triển / quản trị đưa bản dự thảo vào phân hệ)"
+  ],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R2",
+  "effective_period": "Không áp dụng quy tắc pháp lý nào; ngưỡng, số cấp, sai lệch do người dùng khai, skill không có số mặc định (ca PW-02, PW-12); cặp tách nhiệm là thông lệ kiểm soát nội bộ, không phải quy định pháp luật.",
+  "upstream_sources": [
+    "open-ketoan @af5305ec packages/platform/src/core/workflow.ts, packages/platform/src/core/auth.ts (PERMISSIONS), apps/api/src/phan-he/mua-hang/purchase-document.workflow.yaml, apps/api/src/phan-he/mua-hang/routes.ts, modules/mua-hang/domain/src/engine.ts",
+    "research/jtbd.md JTBD-040"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "open-ketoan",
+      "interface": "workflow runtime `*.workflow.yaml` (packages/platform/src/core/workflow.ts: parseWorkflow, plan; transitions có `levels`, `sod`, `requires`)",
+      "status": "available — bản dự thảo 3 cấp và 1 cấp đã qua parseWorkflow và plan thật @af5305ec (bản clone không ở main): đủ cấp, chặn tự duyệt, trả lại cần lý do",
+      "use": "Skill lập *.workflow.yaml + han-muc-duyet.json + phan-quyen.json dự thảo; người phát triển / quản trị đưa vào phân hệ — skill không gọi API, không ghi cấu hình"
+    },
+    {
+      "repo": "open-ketoan",
+      "interface": "mua-hang.purchase.analyze (đọc); purchase.documents-submit / -approve / -override, purchase.settings (ghi)",
+      "status": "available qua HTTP; analyze ai: 'read' nhưng mcp: false; gửi / duyệt / vượt kiểm / cài đặt ai: 'deny' (apps/api/src/phan-he/mua-hang/routes.ts:168–194, 285–288 @af5305ec); chưa có chứng từ đề nghị mua và duyệt nhiều cấp theo tiền — OKG-027, OKG-028, OKG-029",
+      "use": "Khi phần mềm là Open-Kế toán: so cấu hình dự thảo với quy trình chứng từ mua đang có (một bước duyệt = ghi sổ)"
+    }
+  ],
+  "known_limits": [
+    "Bản dự thảo chỉ là quy trình duyệt đề nghị mua (hoặc đơn đặt hàng nếu không dùng bước đề nghị); open-ketoan chưa có chứng từ đề nghị mua và chưa tính số cấp theo số tiền (OKG-027, OKG-028)",
+    "Quyền <phân hệ>:approve-k là tên đề xuất, phải khai trong manifest phân hệ; levelsRequired do phân hệ tính từ han-muc-duyet.json",
+    "Chạy thử so mỗi chứng từ với một chứng từ trước theo cột Tham chiếu; không đối chiếu từng dòng hàng (#017); chia nhỏ chỉ xét cùng người, cùng NCC, cùng ngày",
+    "Cặp tách nhiệm cố định (đặt–nhận, hóa đơn–thanh toán, nhận–thanh toán); người dùng chấp nhận kiêm nhiệm bằng cột lý do",
+    "research/jtbd.md chưa có JTBD riêng cho duyệt mua hàng; JTBD-040 (dựng thiết lập) là gần nhất",
+    "Không cấu hình phần mềm, không duyệt, không ghi sổ; chưa thử với quy trình mua hàng thật; chưa phỏng vấn người dùng"
+  ],
+  "aliases": [
+    {
+      "id": "012",
+      "slug": "purchase-request-setup"
+    }
+  ],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script chỉ đọc file, không sửa, không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [
+      "ban-du-thao/*.workflow.yaml, han-muc-duyet.json, phan-quyen.json (dự thảo chờ người dùng duyệt)"
+    ],
+    "write": []
+  },
+  "approval_required": true
+}

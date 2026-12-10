@@ -408,9 +408,9 @@
       "title_en": "Purchase workflow setup",
       "category": "mua-hang",
       "supported_modes": [
-        "M3"
+        "M0"
       ],
-      "min_mode": "M3",
+      "min_mode": "M0",
       "phase": "P1",
       "score": 62,
       "scores": {
@@ -426,18 +426,31 @@
       "retail_depth": 2,
       "risk_level": "R2",
       "decision": "build",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/purchase-workflow-setup",
       "approval_required": true,
-      "integrations": [],
+      "integrations": [
+        {
+          "repo": "open-ketoan",
+          "interface": "workflow runtime *.workflow.yaml (levels, sod)",
+          "status": "available",
+          "ref": "packages/platform/src/core/workflow.ts @af5305ec (đã chạy parseWorkflow + plan trên bản dự thảo)"
+        },
+        {
+          "repo": "open-ketoan",
+          "interface": "mua-hang.purchase.analyze (đọc); documents-submit / approve / override (ghi)",
+          "status": "available",
+          "ref": "apps/api/src/phan-he/mua-hang/routes.ts:168 @af5305ec; OKG-027, OKG-028, OKG-029"
+        }
+      ],
       "aliases": [
         {
           "id": "012",
           "slug": "purchase-request-setup"
         }
       ],
-      "notes": null,
+      "notes": "L2 2026-12-10: ba file CSV cấu hình (bước, cấp duyệt theo tiền, phân công) → lỗi cấu hình, kiêm nhiệm, bế tắc tách nhiệm; chạy thử trên chứng từ cũ (thiếu cấp, tự duyệt, sai quyền, thiếu chứng từ trước, lệch quá sai lệch, chia nhỏ, trả vượt); *.workflow.yaml dự thảo đã qua runtime open-ketoan thật; không số mặc định; 12 ca.",
       "review_status": "review_pending"
     },
     {

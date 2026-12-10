@@ -25,6 +25,7 @@ Thư viện mở các **AI Skill cho kế toán và chủ doanh nghiệp Việt 
 | 003 | [Input invoice sync](skills/input-invoice-sync/README.vi.md) | Đồng bộ hóa đơn mua vào (chống trùng, chạy lại an toàn) | [Prompt](skills/input-invoice-sync/PROMPT.md) · [Skill](skills/input-invoice-sync/SKILL.md) |
 | 004 | [Invoices to Excel](skills/invoice-to-excel/README.vi.md) | Lô hóa đơn ra Excel chuẩn, báo lỗi và tổng | [Prompt](skills/invoice-to-excel/PROMPT.md) · [Skill](skills/invoice-to-excel/SKILL.md) |
 | 006 | [Duplicate invoice check](skills/duplicate-invoice-check/README.vi.md) | Phát hiện hóa đơn trùng / nghi trùng | [Prompt](skills/duplicate-invoice-check/PROMPT.md) · [Skill](skills/duplicate-invoice-check/SKILL.md) |
+| 011 | [Purchase workflow setup](skills/purchase-workflow-setup/README.vi.md) | Thiết lập quy trình mua hàng: đề nghị → duyệt → PO → nhận → hóa đơn → trả | [Prompt](skills/purchase-workflow-setup/PROMPT.md) · [Skill](skills/purchase-workflow-setup/SKILL.md) |
 | 022 | [SKU normalizer](skills/sku-normalizer/README.vi.md) | Chuẩn hóa mã SKU, phát hiện trùng, bảng mapping | [Prompt](skills/sku-normalizer/PROMPT.md) · [Skill](skills/sku-normalizer/SKILL.md) |
 | 028 | [Inventory reconciliation](skills/inventory-reconciliation/README.vi.md) | Đối chiếu tồn thực tế – sổ kho – sổ cái | [Prompt](skills/inventory-reconciliation/PROMPT.md) · [Skill](skills/inventory-reconciliation/SKILL.md) |
 | 033 | [Tet gift box builder](skills/tet-gift-box-builder/README.vi.md) | Giỏ quà Tết: định mức, giá vốn, số bộ tối đa, giá bán | [Prompt](skills/tet-gift-box-builder/PROMPT.md) · [Skill](skills/tet-gift-box-builder/SKILL.md) |
@@ -41,7 +42,7 @@ Thư viện mở các **AI Skill cho kế toán và chủ doanh nghiệp Việt 
 | 095 | [Excel to ERP](skills/excel-to-erp/README.vi.md) | Excel → mô hình → BusinessSpec → app mẫu | [Prompt](skills/excel-to-erp/PROMPT.md) · [Skill](skills/excel-to-erp/SKILL.md) |
 | 099 | [Management dashboard builder](skills/management-dashboard-builder/README.vi.md) | Báo cáo quản trị có định nghĩa chỉ số | [Prompt](skills/management-dashboard-builder/PROMPT.md) · [Skill](skills/management-dashboard-builder/SKILL.md) |
 
-**Tiến độ:** 19/100 skill đạt L2 · 81 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
+**Tiến độ:** 20/100 skill đạt L2 · 80 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
 <!-- akt:catalog:end -->
 
 "L2" nghĩa là: có dữ liệu mẫu, có ca kiểm thử với kết quả mong đợi tính tay, mọi ca quan trọng đạt, có bản ghi bằng chứng. Mới kiểm thử đường **script Node.js**; việc dùng qua giao diện Claude/ChatGPT chưa được kiểm thử tự động. Chưa có chuyên gia nghiệp vụ duyệt (`review_pending`).

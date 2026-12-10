@@ -9,7 +9,7 @@ id,slug,phase,score,frequency,time_value,control,ease,feasibility,reuse,communit
 008,supplier-verification,P3,60,3,3,4,3,2,3,3,low,1,M0,R1,build,L0
 009,missing-document-check,P2,73,4,3,4,4,4,3,3,medium,1,M0,R1,build,L0
 010,document-organizer,P3,63,3,3,2,4,4,3,3,medium,0,M1,R1,adopt,L0
-011,purchase-workflow-setup,P1,62,3,3,4,2,3,4,3,medium,2,M3,R2,build,L0
+011,purchase-workflow-setup,P1,62,3,3,4,2,3,4,3,medium,2,M0,R2,build,L2
 013,purchase-approval-policy,P2,67,3,3,5,3,3,4,2,medium,1,M3,R2,build,L0
 014,supplier-contract-manager,P3,58,2,3,3,3,4,3,2,medium,1,M1,R1,build,L0
 015,purchase-price-policy,P3,59,3,3,3,3,3,3,2,medium,2,M3,R2,build,L0

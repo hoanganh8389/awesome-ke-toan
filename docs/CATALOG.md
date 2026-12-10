@@ -2,7 +2,7 @@
 
 > Tệp sinh tự động từ [catalog/skills.json](../catalog/skills.json) bằng `npm run catalog` — không sửa tay.
 
-Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 81 · L1: 0 · L2: 19 · L3: 0 · L4: 0 · L5: 0
+Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 80 · L1: 0 · L2: 20 · L3: 0 · L4: 0 · L5: 0
 
 **Điểm** = Σ(trọng số × điểm tiêu chí / 5); trọng số: tần suất 20, tiết kiệm thời gian 20, kiểm soát 15, dễ dùng 15, khả thi 15, tái sử dụng 10, cộng đồng 5. Điểm là giả thuyết ưu tiên của người nghiên cứu (desk research), chưa phải dữ liệu thị trường. Chưa có phỏng vấn.
 
@@ -27,7 +27,7 @@ Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 81 · L1: 0 · L
 
 | ID | Skill | Việc | Mode | Phase | Điểm | Bán lẻ | Rủi ro | Quyết định | Mức |
 |---|---|---|---|---|---:|---:|---|---|---|
-| 011 | `purchase-workflow-setup` | Thiết lập quy trình mua hàng: đề nghị → duyệt → PO → nhận → hóa đơn → trả | M3 | P1 | 62 | 2 | R2 | build | L0 |
+| 011 | [`purchase-workflow-setup`](../skills/purchase-workflow-setup/README.vi.md) | Thiết lập quy trình mua hàng: đề nghị → duyệt → PO → nhận → hóa đơn → trả — _L2 2026-12-10: ba file CSV cấu hình (bước, cấp duyệt theo tiền, phân công) → lỗi cấu hình, kiêm nhiệm, bế tắc tách nhiệm; chạy thử trên chứng từ cũ (thiếu cấp, tự duyệt, sai quyền, thiếu chứng từ trước, lệch quá sai lệch, chia nhỏ, trả vượt); *.workflow.yaml dự thảo đã qua runtime open-ketoan thật; không số mặc định; 12 ca._ | M0 | P1 | 62 | 2 | R2 | build | L2 |
 | 013 | `purchase-approval-policy` | Ma trận phê duyệt mua hàng theo vai trò/ngưỡng | M3 | P2 | 67 | 1 | R2 | build | L0 |
 | 014 | `supplier-contract-manager` | Danh mục hợp đồng NCC, điều khoản, hạn, chiết khấu/thưởng | M1 | P3 | 58 | 1 | R1 | build | L0 |
 | 015 | `purchase-price-policy` | Bảng giá mua có hiệu lực, kiểm tra chênh lệch | M3 | P3 | 59 | 2 | R2 | build | L0 |
