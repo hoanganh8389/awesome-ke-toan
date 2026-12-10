@@ -1,0 +1,73 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "022",
+  "slug": "sku-normalizer",
+  "title_vi": "Chuẩn hóa mã SKU",
+  "title_en": "SKU normalizer",
+  "description": "Tìm lỗi danh mục hàng (trùng mã, trùng sau chuẩn hóa, một mã vạch nhiều hàng, một hàng nhiều mã, mã vạch sai) và lập bảng ánh xạ mã kênh (POS, sàn) → mã chuẩn của phần mềm kế toán theo mã vạch / mã / mã chuẩn hóa / tên, có vòng duyệt.",
+  "roles": [
+    "setup-expert",
+    "ke-toan-vien",
+    "chu-chuoi",
+    "chu-shop"
+  ],
+  "jobs": [
+    "JTBD-040"
+  ],
+  "category": "kho-item-tai-san",
+  "supported_modes": [
+    "M0",
+    "M1"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script (M1); không cần cho M0 chat"
+  ],
+  "tools_optional": [],
+  "input_schema": "references/method.md",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Không phụ thuộc văn bản pháp luật. Số kiểm tra mã vạch theo chuẩn GS1 (mod 10).",
+  "upstream_sources": [],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [],
+  "known_limits": [
+    "Chỉ đọc CSV; tên cột chưa đối chiếu với file xuất chính thức của từng phần mềm POS / sàn / kế toán",
+    "So tên theo từ sau khi bỏ dấu (Jaccard) — không hiểu từ đồng nghĩa, không hiểu quy cách",
+    "Không đọc biến thể / phân loại lồng nhau của sàn; mỗi dòng là một mã",
+    "Không đề xuất hệ số quy đổi ĐVT",
+    "Không sửa danh mục trong hệ thống nào",
+    "JTBD-040 độ tin cậy thấp (một phần là giả thuyết), chưa phỏng vấn"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}

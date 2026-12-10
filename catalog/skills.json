@@ -748,13 +748,13 @@
       "retail_depth": 2,
       "risk_level": "R1",
       "decision": "build",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/sku-normalizer",
       "approval_required": false,
       "integrations": [],
       "aliases": [],
-      "notes": null,
+      "notes": "Lỗi danh mục + bảng ánh xạ kênh → chuẩn (mã vạch GS1 / mã / mã chuẩn hóa / tên), vòng duyệt qua anh-xa.csv.",
       "review_status": "review_pending"
     },
     {

@@ -2,7 +2,7 @@
 
 > Tệp sinh tự động từ [catalog/skills.json](../catalog/skills.json) bằng `npm run catalog` — không sửa tay.
 
-Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 94 · L1: 0 · L2: 6 · L3: 0 · L4: 0 · L5: 0
+Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 93 · L1: 0 · L2: 7 · L3: 0 · L4: 0 · L5: 0
 
 **Điểm** = Σ(trọng số × điểm tiêu chí / 5); trọng số: tần suất 20, tiết kiệm thời gian 20, kiểm soát 15, dễ dùng 15, khả thi 15, tái sử dụng 10, cộng đồng 5. Điểm là giả thuyết ưu tiên của người nghiên cứu (desk research), chưa phải dữ liệu thị trường. Chưa có phỏng vấn.
 
@@ -41,7 +41,7 @@ Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 94 · L1: 0 · L
 | ID | Skill | Việc | Mode | Phase | Điểm | Bán lẻ | Rủi ro | Quyết định | Mức |
 |---|---|---|---|---|---:|---:|---|---|---|
 | 021 | `item-master-setup` | Chuẩn hóa danh mục hàng hóa (item master) | M3 | P2 | 67 | 2 | R2 | build | L0 |
-| 022 | `sku-normalizer` | Chuẩn hóa mã SKU, phát hiện trùng, bảng mapping | M0 | P1 | 83 | 2 | R1 | build | L0 |
+| 022 | [`sku-normalizer`](../skills/sku-normalizer/README.vi.md) | Chuẩn hóa mã SKU, phát hiện trùng, bảng mapping — _Lỗi danh mục + bảng ánh xạ kênh → chuẩn (mã vạch GS1 / mã / mã chuẩn hóa / tên), vòng duyệt qua anh-xa.csv._ | M0 | P1 | 83 | 2 | R1 | build | L2 |
 | 023 | `barcode-setup` | Chính sách mã vạch, kiểm tra trùng | M3 | P3 | 51 | 2 | R2 | build | L0 |
 | 024 | `lot-expiry-tracker` | Theo dõi lô, hạn dùng, cảnh báo cận hạn | M2 | P2 | 66 | 2 | R1 | build | L0 |
 | 025 | `serial-number-tracker` | Truy vết hàng/tài sản theo serial | M2 | P3 | 58 | 1 | R1 | build | L0 |

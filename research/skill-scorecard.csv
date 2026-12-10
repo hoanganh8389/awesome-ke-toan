@@ -18,7 +18,7 @@ id,slug,phase,score,frequency,time_value,control,ease,feasibility,reuse,communit
 019,purchase-cost-allocation,P2,68,3,3,4,4,4,3,2,medium,2,M1,R1,build,L0
 020,supplier-payment-plan,P3,65,3,3,3,4,4,3,2,medium,1,M1,R1,build,L0
 021,item-master-setup,P2,67,3,3,4,3,3,5,3,medium,2,M3,R2,build,L0
-022,sku-normalizer,P1,83,4,4,3,5,5,4,4,medium,2,M0,R1,build,L0
+022,sku-normalizer,P1,83,4,4,3,5,5,4,4,medium,2,M0,R1,build,L2
 023,barcode-setup,P3,51,2,2,3,3,3,3,2,medium,2,M3,R2,build,L0
 024,lot-expiry-tracker,P2,66,3,3,4,4,3,3,3,medium,2,M2,R1,build,L0
 025,serial-number-tracker,P3,58,2,3,4,3,3,3,2,medium,1,M2,R1,build,L0

@@ -14,11 +14,12 @@ An open library of **AI Skills for Vietnamese accountants and business owners**,
 | 001 | [Invoice reader](skills/invoice-reader/README.vi.md) | Đọc hóa đơn XML/PDF/ảnh thành bảng dữ liệu | [Prompt](skills/invoice-reader/PROMPT.md) · [Skill](skills/invoice-reader/SKILL.md) |
 | 004 | [Invoices to Excel](skills/invoice-to-excel/README.vi.md) | Lô hóa đơn ra Excel chuẩn, báo lỗi và tổng | [Prompt](skills/invoice-to-excel/PROMPT.md) · [Skill](skills/invoice-to-excel/SKILL.md) |
 | 006 | [Duplicate invoice check](skills/duplicate-invoice-check/README.vi.md) | Phát hiện hóa đơn trùng / nghi trùng | [Prompt](skills/duplicate-invoice-check/PROMPT.md) · [Skill](skills/duplicate-invoice-check/SKILL.md) |
+| 022 | [SKU normalizer](skills/sku-normalizer/README.vi.md) | Chuẩn hóa mã SKU, phát hiện trùng, bảng mapping | [Prompt](skills/sku-normalizer/PROMPT.md) · [Skill](skills/sku-normalizer/SKILL.md) |
 | 033 | [Tet gift box builder](skills/tet-gift-box-builder/README.vi.md) | Giỏ quà Tết: định mức, giá vốn, số bộ tối đa, giá bán | [Prompt](skills/tet-gift-box-builder/PROMPT.md) · [Skill](skills/tet-gift-box-builder/SKILL.md) |
 | 052 | [Bank reconciliation](skills/bank-reconciliation/README.vi.md) | Đối soát sao kê ngân hàng với sổ tiền gửi | [Prompt](skills/bank-reconciliation/PROMPT.md) · [Skill](skills/bank-reconciliation/SKILL.md) |
 | 054 | [Receivable aging](skills/receivable-aging/README.vi.md) | Tuổi nợ phải thu | [Prompt](skills/receivable-aging/PROMPT.md) · [Skill](skills/receivable-aging/SKILL.md) |
 
-**Tiến độ:** 6/100 skill đạt L2 · 94 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
+**Tiến độ:** 7/100 skill đạt L2 · 93 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
 <!-- akt:catalog:end -->
 
 "L2" means: synthetic sample data, golden cases with hand-computed expected results, every critical case passing, and an Evidence Ledger record. Only the **Node.js script path** is tested; use through the Claude or ChatGPT interfaces is not yet tested automatically. No accounting expert review yet (`review_pending`).
