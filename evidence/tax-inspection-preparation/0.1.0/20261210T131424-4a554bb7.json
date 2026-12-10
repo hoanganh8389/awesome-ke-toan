@@ -1,0 +1,440 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T131424-4a554bb7",
+  "skill_id": "080",
+  "skill": "tax-inspection-preparation",
+  "skill_version": "0.1.0",
+  "commit": "787bc5d58059b2950db2fd80d0ed61d92d8f438a",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T13:14:24.337Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "danh-muc-yeu-cau.csv",
+      "fixture_hash": "b312307f8aa99634c4da2554f261e84bcb85c321ce3c16dfe390d97356cafc3e",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "bao-cao-tai-chinh-2025.txt",
+      "fixture_hash": "060bad0bb6bdd205c7cef9a23e90f212e21d67a9bddeed5941c41112a28d0c67",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "hoa-don-mua-vao-Q1-2026.csv",
+      "fixture_hash": "3a6f803c72bfc1f0520b5468f1cf38f998f24a29e80d551dd7de159e7d36c04c",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "hoa-don-mua-vao-Q2-2026.csv",
+      "fixture_hash": "8f864350b5282e4d0a5dc24c2b982ff95d8abe8418c206862cdeff6095a01a6c",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "hoa-don-mua-vao-Q4-2026.csv",
+      "fixture_hash": "fb49e6e1b755b022479cd714e179082326150c07d9e3788c762c0955cf361304",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "hop-dong-dich-vu-ve-sinh.txt",
+      "fixture_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "hop-dong-thue-mat-bang.txt",
+      "fixture_hash": "b998b115f7aca409edcc03cea5cf26c4c9988029b7b91ec7ae77e51f13f7230c",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "ghi-chu.txt",
+      "fixture_hash": "0d0320044815a5a2dc133e2aab2c6a93cecb10e0775bc36891bdc228b33a9dac",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "bang-can-doi-so-phat-sinh-2026.csv",
+      "fixture_hash": "2801595de04a7009f325c6dcad15cc1ad5e572fbf1c0c9bca4e2aa8070a9c2fd",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "so-cai-2026.csv",
+      "fixture_hash": "3f05659542b3e59bef481d3d365b5b9f696d9ade4f6ca0943b167ea7a1e74837",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "to-khai-gtgt-2026-01.xml",
+      "fixture_hash": "e5903c2f21eb13ee29bf0460b40c2bc5204e59bc3315130addcc10009e908adf",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "to-khai-gtgt-2026-02.xml",
+      "fixture_hash": "84684a9a9162923b60587888027a2b4f6d805e367bc17acfc825f491ed9a9e1c",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "to-khai-gtgt-2026-03.xml",
+      "fixture_hash": "acdb02cf8dea67682ae19d5967c8b07803e332e3127ebbc835f4c27d16d24932",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "to-khai-gtgt-2026-04.xml",
+      "fixture_hash": "6c6a9bc7038704799560d9ecea92e0488d1d9b0c428b447f9d04f6e861e35099",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "to-khai-gtgt-2026-05.xml",
+      "fixture_hash": "0fa069d62691bb2ec85893e3ca694ba242b4de66e048d9a326ca1dcb325a215e",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "to-khai-gtgt-2026-06.xml",
+      "fixture_hash": "0fa069d62691bb2ec85893e3ca694ba242b4de66e048d9a326ca1dcb325a215e",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "to-khai-gtgt-2026-08.xml",
+      "fixture_hash": "b8e6fb148ebc68c19e756e5284517da9fbb7adfeab7b8d6aa28c84346dd5e525",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "to-khai-gtgt-2026-09.xml",
+      "fixture_hash": "9405509dedd7dae3b37d4157e75cc7be2231acad5f6c5fcf972593a96afca876",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "to-khai-gtgt-2026-10.xml",
+      "fixture_hash": "6f5e7f36171d7854542c617f0fb5ccc25553ee0441ea3f5bf3359cee3dbd43cc",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "to-khai-gtgt-2026-11.xml",
+      "fixture_hash": "4e69ede4627f6f52e136fde82780ad16352a9fe9dce7df3927f1b1870ada4170",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "to-khai-gtgt-2026-12.xml",
+      "fixture_hash": "a581576dc23319803bd2024919e0d126c905064eba684cffbad69cd33e7656ed",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "~$to-khai-tong-hop.xlsx",
+      "fixture_hash": "d9ea0706278a8dc6a2fce1e33a67222b63b1ee13c7a73655510fde0d1ef13e30",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "kiem-ho-so-chi-phi-2026.json",
+      "fixture_hash": "a962c43251d377ddb608dd6c0bf5945a59fcadaf61a901d3c9c4b4bab3794593",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "ra-soat-thue-11-2026.json",
+      "fixture_hash": "f0d527eb5872d202543e2d2e66ca5454cc2040363587cda94550c8e8448e199c",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "TI-01",
+      "title": "Hồ sơ mẫu: 9 mục — 4 đủ, 1 thiếu, 2 thiếu kỳ, 2 không có; 21 tệp; 4 lỗi, 3 cảnh báo; chưa sẵn sàng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 9.78,
+      "error": null
+    },
+    {
+      "id": "TI-02",
+      "title": "Từng mục: đúng tình trạng, đúng kỳ thiếu (07/2026, Q3/2026), đúng số tệp",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.42,
+      "error": null
+    },
+    {
+      "id": "TI-03",
+      "title": "Vấn đề của tệp: rỗng (lỗi), trùng nội dung 05 = 06, tệp tạm, tệp không thuộc mục nào",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.25,
+      "error": null
+    },
+    {
+      "id": "TI-04",
+      "title": "Kết quả skill trước: đếm đúng mức, kiểm tra chưa chạy R06 R07 R10 R11, 14 vấn đề còn mở (không tính info)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.28,
+      "error": null
+    },
+    {
+      "id": "TI-05",
+      "title": "Đọc kỳ từ tên tệp: 2026-07, 07-2026, T07_2026, Q3-2026, 2026Q3, năm; không nhầm 13/2026 hay 12026",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.21,
+      "error": null
+    },
+    {
+      "id": "TI-06",
+      "title": "Khớp tên: mẫu * ? không phân biệt hoa thường, mẫu có \"/\" khớp theo đường dẫn; không có mẫu thì khớp theo nguyên chữ của tên tài liệu (bang-luongthuong không khớp Bảng lương)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.28,
+      "error": null
+    },
+    {
+      "id": "TI-07",
+      "title": "Bắt buộc: thiếu mục bắt buộc là lỗi, không bắt buộc là thông tin; thiếu kỳ của mục không bắt buộc là cảnh báo",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.67,
+      "error": null
+    },
+    {
+      "id": "TI-08",
+      "title": "Danh mục sai: \"Theo\" lạ, kỳ sai định dạng, từ > đến → REQ_BAD_PERIOD (mục vẫn được kiểm có / không); thiếu cột, danh mục trống → dừng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.56,
+      "error": null
+    },
+    {
+      "id": "TI-09",
+      "title": "Tệp tạm và tệp rỗng không tính là đã có tài liệu; tệp tạm không vào danh sách tệp",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.65,
+      "error": null
+    },
+    {
+      "id": "TI-10",
+      "title": "Kết quả không đọc được / không phải của skill → báo, không dừng; info không tính là vấn đề mở",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.16,
+      "error": null
+    },
+    {
+      "id": "TI-11",
+      "title": "Đủ cả: mọi mục đủ kỳ, kết quả skill không còn lỗi → sẵn sàng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.96,
+      "error": null
+    },
+    {
+      "id": "TI-12",
+      "title": "Excel: 6 sheet đúng tên; mục lục có cột người chuẩn bị; danh sách tệp mang SHA-256 đúng tệp thật",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 4.22,
+      "error": null
+    },
+    {
+      "id": "TI-13",
+      "title": "CLI: chạy đủ exit 0, ghi xlsx + danh sách tệp + result; thiếu --thu-muc / --out trong thư mục hồ sơ exit 2; mẫu không ghi đè; không sửa thư mục hồ sơ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 914.18,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "TI-01",
+      "critical": true,
+      "name": "mục",
+      "pass": true
+    },
+    {
+      "case": "TI-01",
+      "critical": true,
+      "name": "tệp",
+      "pass": true
+    },
+    {
+      "case": "TI-01",
+      "critical": true,
+      "name": "mức",
+      "pass": true
+    },
+    {
+      "case": "TI-02",
+      "critical": true,
+      "name": "mục",
+      "pass": true
+    },
+    {
+      "case": "TI-03",
+      "critical": true,
+      "name": "vấn đề",
+      "pass": true
+    },
+    {
+      "case": "TI-04",
+      "critical": true,
+      "name": "kết quả",
+      "pass": true
+    },
+    {
+      "case": "TI-04",
+      "critical": true,
+      "name": "vấn đề mở",
+      "pass": true
+    },
+    {
+      "case": "TI-05",
+      "critical": true,
+      "name": "kỳ",
+      "pass": true
+    },
+    {
+      "case": "TI-06",
+      "critical": true,
+      "name": "tệp từng mục",
+      "pass": true
+    },
+    {
+      "case": "TI-06",
+      "critical": true,
+      "name": "hoa thường",
+      "pass": true
+    },
+    {
+      "case": "TI-07",
+      "critical": true,
+      "name": "mức",
+      "pass": true
+    },
+    {
+      "case": "TI-08",
+      "critical": true,
+      "name": "vấn đề",
+      "pass": true
+    },
+    {
+      "case": "TI-08",
+      "critical": true,
+      "name": "mục 1 vẫn đủ",
+      "pass": true
+    },
+    {
+      "case": "TI-08",
+      "critical": true,
+      "name": "dừng",
+      "pass": true
+    },
+    {
+      "case": "TI-09",
+      "critical": true,
+      "name": "mục",
+      "pass": true
+    },
+    {
+      "case": "TI-09",
+      "critical": true,
+      "name": "danh sách tệp",
+      "pass": true
+    },
+    {
+      "case": "TI-09",
+      "critical": true,
+      "name": "đếm",
+      "pass": true
+    },
+    {
+      "case": "TI-10",
+      "critical": true,
+      "name": "vấn đề",
+      "pass": true
+    },
+    {
+      "case": "TI-10",
+      "critical": true,
+      "name": "mở",
+      "pass": true
+    },
+    {
+      "case": "TI-10",
+      "critical": true,
+      "name": "chưa chạy",
+      "pass": true
+    },
+    {
+      "case": "TI-11",
+      "critical": true,
+      "name": "sẵn sàng",
+      "pass": true
+    },
+    {
+      "case": "TI-12",
+      "critical": true,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "TI-12",
+      "critical": true,
+      "name": "cột",
+      "pass": true
+    },
+    {
+      "case": "TI-12",
+      "critical": true,
+      "name": "sha",
+      "pass": true
+    },
+    {
+      "case": "TI-13",
+      "critical": true,
+      "name": "exit",
+      "pass": true
+    },
+    {
+      "case": "TI-13",
+      "critical": true,
+      "name": "tệp ra",
+      "pass": true
+    },
+    {
+      "case": "TI-13",
+      "critical": true,
+      "name": "result",
+      "pass": true
+    },
+    {
+      "case": "TI-13",
+      "critical": true,
+      "name": "trong file",
+      "pass": true
+    },
+    {
+      "case": "TI-13",
+      "critical": true,
+      "name": "mẫu",
+      "pass": true
+    },
+    {
+      "case": "TI-13",
+      "critical": true,
+      "name": "không sửa đầu vào",
+      "pass": true
+    }
+  ],
+  "pass_count": 30,
+  "fail_count": 0,
+  "duration_ms": 946,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Chỉ xét tên, kích thước và SHA-256 của tệp; không mở nội dung, không đọc ảnh scan — \"đủ\" không có nghĩa là nội dung đúng",
+    "Kỳ đọc từ tên tệp (năm-tháng, tháng-năm, quý, năm); tệp ghi khoảng kỳ chỉ được đếm kỳ cuối",
+    "Không có danh mục tài liệu, thời hạn hay căn cứ pháp lý dựng sẵn; danh mục do người dùng chép từ thông báo",
+    "Không nén, không gửi, không chia sẻ hồ sơ; không ghi biên bản giao nhận",
+    "Vấn đề còn mở chỉ đọc từ result.json có schema awesome-ke-toan; kết quả của phần mềm khác chưa đọc",
+    "Chưa thử với thư mục hồ sơ thật; chưa phỏng vấn người dùng"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "7e031cda8c0dc137a68b9f0a6f1db4ad58201ac90d8da85fb8f43c823efc3652"
+}
