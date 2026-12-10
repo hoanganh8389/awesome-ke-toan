@@ -1,0 +1,312 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T125858-1630af49",
+  "skill_id": "078",
+  "skill": "deductible-expense-check",
+  "skill_version": "0.1.0",
+  "commit": "e74a8c8a448e672f92a96302cbe0ff7aab409db8",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T12:58:58.154Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "chi-phi-2026.csv",
+      "fixture_hash": "9be7fa55a79248fd059445aa01267a8e0edcc7888dc4ae5320e1d4297d94757f",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "dieu-kien.csv",
+      "fixture_hash": "9a50199ce919307f0d67e5dde2bbb680cec676b1a67fd2c553498d668e70f67d",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "DE-01",
+      "title": "Năm 2026: 15 dòng 101.700.000 chia đúng 4 tình trạng; tổng các tình trạng bằng tổng chi phí",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 31.34,
+      "error": null
+    },
+    {
+      "id": "DE-02",
+      "title": "Từng dòng: đúng tình trạng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 4.24,
+      "error": null
+    },
+    {
+      "id": "DE-03",
+      "title": "Thiếu hồ sơ: đúng điều kiện thiếu (D1 hóa đơn, D2 hợp đồng, D3 tiền mặt từ ngưỡng, D4 vượt mức)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.36,
+      "error": null
+    },
+    {
+      "id": "DE-04",
+      "title": "Ngưỡng tính theo cả hóa đơn (gộp các dòng cùng hóa đơn); \"chưa thuế\" thì 14.000.000 dưới ngưỡng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 5.9,
+      "error": null
+    },
+    {
+      "id": "DE-05",
+      "title": "Quy tắc thiếu Nguồn / Người xác nhận, thiếu \"Ngưỡng tính trên\", trùng nhóm, giá trị lạ: KHÔNG áp dụng, dòng của nhóm thành \"chưa xét được\"",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 4.5,
+      "error": null
+    },
+    {
+      "id": "DE-06",
+      "title": "Không có điều kiện dựng sẵn: thiếu dieu-kien.csv thì dừng; mẫu trống thì mọi dòng \"chưa xét được\"",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.4,
+      "error": null
+    },
+    {
+      "id": "DE-07",
+      "title": "Kỳ: dòng ngoài kỳ không xét; --ky năm / tháng / quý; khoảng ngày sai bị từ chối",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 5.42,
+      "error": null
+    },
+    {
+      "id": "DE-08",
+      "title": "Chuyển khoản nhưng thiếu chứng từ thanh toán, hoặc chưa ghi hình thức: vẫn thiếu hồ sơ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.76,
+      "error": null
+    },
+    {
+      "id": "DE-09",
+      "title": "Không kết luận thay người: lời nhắn không nói \"được trừ\"; nhóm \"không được trừ\" ghi rõ là bạn khai, kèm nguồn của bạn",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.31,
+      "error": null
+    },
+    {
+      "id": "DE-10",
+      "title": "Không có điều luật, thuế suất, ngưỡng theo luật hay hạn trong skill (luật AGENTS.md)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.2,
+      "error": null
+    },
+    {
+      "id": "DE-11",
+      "title": "Mức tối đa cộng bằng số thập phân chính xác (0,1 + 0,2 không vượt 0,3)",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 1.43,
+      "error": null
+    },
+    {
+      "id": "DE-12",
+      "title": "File Excel: 6 sheet; Chi tiet có cột Kết luận của kế toán trưởng; Quy tac ghi rõ quy tắc không áp dụng",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 10.63,
+      "error": null
+    },
+    {
+      "id": "DE-13",
+      "title": "CLI: chạy đủ exit 0; thiếu --dieu-kien exit 2; mẫu trống không ghi đè; không sửa file đầu vào",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 595.14,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "DE-01",
+      "critical": true,
+      "name": "tình trạng",
+      "pass": true
+    },
+    {
+      "case": "DE-01",
+      "critical": true,
+      "name": "tổng / ngoài kỳ / vượt mức",
+      "pass": true
+    },
+    {
+      "case": "DE-01",
+      "critical": true,
+      "name": "bất biến",
+      "pass": true
+    },
+    {
+      "case": "DE-02",
+      "critical": true,
+      "name": "dòng",
+      "pass": true
+    },
+    {
+      "case": "DE-03",
+      "critical": true,
+      "name": "cần bổ sung",
+      "pass": true
+    },
+    {
+      "case": "DE-04",
+      "critical": true,
+      "name": "gộp",
+      "pass": true
+    },
+    {
+      "case": "DE-04",
+      "critical": true,
+      "name": "chưa thuế",
+      "pass": true
+    },
+    {
+      "case": "DE-05",
+      "critical": true,
+      "name": "bộ mẫu",
+      "pass": true
+    },
+    {
+      "case": "DE-05",
+      "critical": true,
+      "name": "trùng / giá trị lạ",
+      "pass": true
+    },
+    {
+      "case": "DE-05",
+      "critical": true,
+      "name": "dòng",
+      "pass": true
+    },
+    {
+      "case": "DE-06",
+      "critical": true,
+      "name": "không có quy tắc",
+      "pass": true
+    },
+    {
+      "case": "DE-06",
+      "critical": true,
+      "name": "mẫu trống",
+      "pass": true
+    },
+    {
+      "case": "DE-07",
+      "critical": false,
+      "name": "kỳ",
+      "pass": true
+    },
+    {
+      "case": "DE-07",
+      "critical": false,
+      "name": "quý 1",
+      "pass": true
+    },
+    {
+      "case": "DE-07",
+      "critical": false,
+      "name": "sai",
+      "pass": true
+    },
+    {
+      "case": "DE-08",
+      "critical": true,
+      "name": "dòng",
+      "pass": true
+    },
+    {
+      "case": "DE-09",
+      "critical": true,
+      "name": "không có \"được trừ\"",
+      "pass": true
+    },
+    {
+      "case": "DE-09",
+      "critical": true,
+      "name": "bạn khai",
+      "pass": true
+    },
+    {
+      "case": "DE-10",
+      "critical": true,
+      "name": "không có",
+      "pass": true
+    },
+    {
+      "case": "DE-11",
+      "critical": false,
+      "name": "không vượt",
+      "pass": true
+    },
+    {
+      "case": "DE-12",
+      "critical": false,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "DE-12",
+      "critical": false,
+      "name": "dòng",
+      "pass": true
+    },
+    {
+      "case": "DE-12",
+      "critical": false,
+      "name": "không áp dụng",
+      "pass": true
+    },
+    {
+      "case": "DE-12",
+      "critical": false,
+      "name": "trong file",
+      "pass": true
+    },
+    {
+      "case": "DE-13",
+      "critical": true,
+      "name": "exit",
+      "pass": true
+    },
+    {
+      "case": "DE-13",
+      "critical": true,
+      "name": "file",
+      "pass": true
+    },
+    {
+      "case": "DE-13",
+      "critical": true,
+      "name": "đầu vào không đổi",
+      "pass": true
+    }
+  ],
+  "pass_count": 27,
+  "fail_count": 0,
+  "duration_ms": 673,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Không có điều kiện, ngưỡng, mức tối đa hay căn cứ pháp lý dựng sẵn; quy tắc thiếu Nguồn / Người xác nhận không được áp dụng",
+    "Chỉ kiểm thông tin ghi trong file (số hóa đơn, số hợp đồng, chứng từ thanh toán); không xem bản gốc, không kiểm hóa đơn trên cổng",
+    "Ngưỡng tiền mặt so theo cả hóa đơn trong kỳ (MST + ký hiệu + số); hóa đơn trả nhiều lần, nhiều kỳ chưa tách",
+    "Mức tối đa so theo tổng tiền chưa thuế của nhóm trong kỳ; mức tính theo tỷ lệ / theo người chưa hỗ trợ",
+    "Không kết luận được trừ / không được trừ; kế toán trưởng / chuyên gia ghi kết luận",
+    "Chưa thử với sổ chi phí xuất thật từ MISA / Fast; chưa phỏng vấn người dùng"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "e7e138928e7fb91a8828033a27170f4ad49c41d991c6a826ef1a6a472db2991a"
+}
