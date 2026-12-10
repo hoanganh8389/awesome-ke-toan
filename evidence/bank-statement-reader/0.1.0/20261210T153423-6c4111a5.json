@@ -1,0 +1,420 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T153423-6c4111a5",
+  "skill_id": "051",
+  "skill": "bank-statement-reader",
+  "skill_version": "0.1.0",
+  "commit": "1e12c896f10d9acc15c107e6b8174f8954d6bd99",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T15:34:23.960Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "sao-ke-11-2026-dot-1.xlsx",
+      "fixture_hash": "0c950bc8c390bbf88c4c226b96f734231a6cd5afbb48fdda68d17b79abb287f0",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "sao-ke-11-2026-dot-2.xlsx",
+      "fixture_hash": "742c31c2c689711279c3a1a2a26267574fe1c07dc3e18fa4131b2f30cb5d2c1f",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "sao-ke-usd-11-2026.csv",
+      "fixture_hash": "74dd8723da1675c1f964167f0b35997759c1902b3a54524bc4443f5dca253557",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "tai-khoan.csv",
+      "fixture_hash": "97a4e0557633205b88c0f8c16e2063627f4c0b4bea2c8a279963301eb8cbb9cd",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "SR-01",
+      "title": "Mẫu: 3 file → 2 tài khoản, 17 giao dịch, bỏ 2 dòng trùng kỳ; 2 lỗi, 1 thông tin",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.32,
+      "error": null
+    },
+    {
+      "id": "SR-02",
+      "title": "Đọc phần đầu sao kê: số tài khoản (giữ số 0), chủ TK, loại tiền, kỳ, số dư đầu / cuối — nhãn ô riêng, \"Nhãn: giá trị\" một ô, tiếng Anh; dòng tổng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.39,
+      "error": null
+    },
+    {
+      "id": "SR-03",
+      "title": "Gộp hai file cùng tài khoản: bỏ đúng 2 dòng trùng kỳ, giữ hai giao dịch cùng ngày cùng tiền khác tham chiếu; đầu + vào − ra = cuối",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.55,
+      "error": null
+    },
+    {
+      "id": "SR-04",
+      "title": "Lỗi: số dư in sai một dòng (báo một lần), số dư cuối khai sai; số tiền trong lời nhắn theo cách viết Việt Nam",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.24,
+      "error": null
+    },
+    {
+      "id": "SR-05",
+      "title": "Sao kê chuẩn: cột bank-reconciliation đọc, Ghi nợ = tiền ra; USD giữ 2 số lẻ; đọc lại bằng parseAmount ra đúng số",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.17,
+      "error": null
+    },
+    {
+      "id": "SR-06",
+      "title": "Hai file trùng kỳ nhưng khác nhau: giao dịch mới trong kỳ đã có, giao dịch file trước thiếu ở file sau",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 10.86,
+      "error": null
+    },
+    {
+      "id": "SR-07",
+      "title": "Hai file nối nhau: số dư đầu file sau khác số dư cuối file trước → thiếu giao dịch; khớp nhưng cách ngày → chỉ thông tin",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 29.36,
+      "error": null
+    },
+    {
+      "id": "SR-08",
+      "title": "Từng file: dòng tổng lệch, ngoài kỳ, trùng tham chiếu (giữ cả hai), có cả nợ và có, ngày sai, tiền sai, dòng không tiền",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 5.47,
+      "error": null
+    },
+    {
+      "id": "SR-09",
+      "title": "Không đoán: thiếu loại tiền / số tài khoản → cảnh báo, gộp riêng; hai loại tiền một tài khoản → lỗi; không thấy tiêu đề; .xls / .pdf từ chối",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 14.44,
+      "error": null
+    },
+    {
+      "id": "SR-10",
+      "title": "Không có số tham chiếu: trùng theo ngày + tiền + số dư sau giao dịch (nội dung có thể khác chữ); không có số dư thì theo nội dung; hoàn phí không phải phí",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 18.25,
+      "error": null
+    },
+    {
+      "id": "SR-11",
+      "title": "Bảng tài khoản kế toán: gắn TK theo số tài khoản; thiếu cột → dừng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 34.86,
+      "error": null
+    },
+    {
+      "id": "SR-12",
+      "title": "CLI: Excel 4 sheet, một CSV mỗi tài khoản, file cũ của lần trước bị xóa; --out trong thư mục đầu vào / thiếu đầu vào → exit 2; không sửa đầu vào",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1133.87,
+      "error": null
+    },
+    {
+      "id": "SR-13",
+      "title": "Bố cục khó: dòng \"Ngày\" ở phần đầu không phải tiêu đề, nhãn một ngày không phải kỳ, số TK có dấu cách, ô số 3 số lẻ, cột Số tiền thừa, một dòng trống giữa bảng, hai dòng trống kết thúc bảng, ngoại tệ \"1,250\" mơ hồ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.86,
+      "error": null
+    },
+    {
+      "id": "SR-14",
+      "title": "Số dư lệch thật (thiếu giao dịch) báo một lần, không báo mọi dòng sau; file xlsx nhiều sheet chỉ đọc sheet có bảng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 8.98,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "SR-01",
+      "critical": true,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "SR-02",
+      "critical": true,
+      "name": "file",
+      "pass": true
+    },
+    {
+      "case": "SR-02",
+      "critical": true,
+      "name": "dòng tổng",
+      "pass": true
+    },
+    {
+      "case": "SR-02",
+      "critical": true,
+      "name": "cột",
+      "pass": true
+    },
+    {
+      "case": "SR-03",
+      "critical": true,
+      "name": "số",
+      "pass": true
+    },
+    {
+      "case": "SR-03",
+      "critical": true,
+      "name": "thứ tự",
+      "pass": true
+    },
+    {
+      "case": "SR-03",
+      "critical": true,
+      "name": "dòng nối, số dạng chữ, dấu +/-",
+      "pass": true
+    },
+    {
+      "case": "SR-03",
+      "critical": true,
+      "name": "gợi ý",
+      "pass": true
+    },
+    {
+      "case": "SR-04",
+      "critical": true,
+      "name": "khớp",
+      "pass": true
+    },
+    {
+      "case": "SR-04",
+      "critical": true,
+      "name": "mã",
+      "pass": true
+    },
+    {
+      "case": "SR-04",
+      "critical": true,
+      "name": "lời",
+      "pass": true
+    },
+    {
+      "case": "SR-05",
+      "critical": true,
+      "name": "VND",
+      "pass": true
+    },
+    {
+      "case": "SR-05",
+      "critical": true,
+      "name": "USD",
+      "pass": true
+    },
+    {
+      "case": "SR-05",
+      "critical": true,
+      "name": "đọc lại",
+      "pass": true
+    },
+    {
+      "case": "SR-06",
+      "critical": true,
+      "name": "mã",
+      "pass": true
+    },
+    {
+      "case": "SR-06",
+      "critical": true,
+      "name": "không tự bỏ",
+      "pass": true
+    },
+    {
+      "case": "SR-07",
+      "critical": true,
+      "name": "thiếu",
+      "pass": true
+    },
+    {
+      "case": "SR-07",
+      "critical": true,
+      "name": "lời",
+      "pass": true
+    },
+    {
+      "case": "SR-07",
+      "critical": true,
+      "name": "khớp",
+      "pass": true
+    },
+    {
+      "case": "SR-08",
+      "critical": true,
+      "name": "mã",
+      "pass": true
+    },
+    {
+      "case": "SR-08",
+      "critical": true,
+      "name": "giữ",
+      "pass": true
+    },
+    {
+      "case": "SR-09",
+      "critical": true,
+      "name": "thiếu",
+      "pass": true
+    },
+    {
+      "case": "SR-09",
+      "critical": true,
+      "name": "khác tiền",
+      "pass": true
+    },
+    {
+      "case": "SR-09",
+      "critical": true,
+      "name": "không đọc",
+      "pass": true
+    },
+    {
+      "case": "SR-09",
+      "critical": true,
+      "name": "rỗng",
+      "pass": true
+    },
+    {
+      "case": "SR-10",
+      "critical": true,
+      "name": "khác tiền không trùng",
+      "pass": true
+    },
+    {
+      "case": "SR-10",
+      "critical": true,
+      "name": "nội dung",
+      "pass": true
+    },
+    {
+      "case": "SR-10",
+      "critical": true,
+      "name": "có số dư",
+      "pass": true
+    },
+    {
+      "case": "SR-10",
+      "critical": true,
+      "name": "không số dư",
+      "pass": true
+    },
+    {
+      "case": "SR-10",
+      "critical": true,
+      "name": "hoàn phí",
+      "pass": true
+    },
+    {
+      "case": "SR-11",
+      "critical": true,
+      "name": "gắn",
+      "pass": true
+    },
+    {
+      "case": "SR-11",
+      "critical": true,
+      "name": "dừng / không bảng thì không báo",
+      "pass": true
+    },
+    {
+      "case": "SR-12",
+      "critical": true,
+      "name": "exit",
+      "pass": true
+    },
+    {
+      "case": "SR-12",
+      "critical": true,
+      "name": "file",
+      "pass": true
+    },
+    {
+      "case": "SR-12",
+      "critical": true,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "SR-12",
+      "critical": true,
+      "name": "json",
+      "pass": true
+    },
+    {
+      "case": "SR-12",
+      "critical": true,
+      "name": "không sửa",
+      "pass": true
+    },
+    {
+      "case": "SR-13",
+      "critical": true,
+      "name": "đầu",
+      "pass": true
+    },
+    {
+      "case": "SR-13",
+      "critical": true,
+      "name": "giao dịch",
+      "pass": true
+    },
+    {
+      "case": "SR-13",
+      "critical": true,
+      "name": "vấn đề",
+      "pass": true
+    },
+    {
+      "case": "SR-14",
+      "critical": true,
+      "name": "một lần",
+      "pass": true
+    },
+    {
+      "case": "SR-14",
+      "critical": true,
+      "name": "sheet",
+      "pass": true
+    }
+  ],
+  "pass_count": 42,
+  "fail_count": 0,
+  "duration_ms": 1265,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Bố cục nhận theo tên cột / nhãn phổ biến (references/method.md#cot), không theo mẫu riêng của ngân hàng nào; chưa thử với sao kê thật của ngân hàng",
+    "Không đọc PDF, ảnh, .xls, .xlsx có mật khẩu; mỗi sheet một bảng, sheet ẩn bỏ qua",
+    "Ngoại tệ: số có một dấu phân cách và đúng 3 chữ số sau (1,250) bị báo lỗi thay vì đoán; thiếu loại tiền thì đọc theo cách viết VND (có cảnh báo)",
+    "Bỏ trùng chỉ giữa các file khác nhau của cùng tài khoản; lặp trong một file chỉ cảnh báo",
+    "\"Gợi ý loại\" (phí ngân hàng / lãi tiền gửi) chỉ dựa trên chữ trong nội dung, không phải hạch toán",
+    "Chưa phỏng vấn người dùng"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "de4bf3ebd32464f43dbe13f455119998a2eab3b09efd13c58419181f378856af"
+}
