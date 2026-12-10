@@ -1,0 +1,346 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T102738-ccf1b33e",
+  "skill_id": "004",
+  "skill": "invoice-to-excel",
+  "skill_version": "0.1.0",
+  "commit": "882f5dde6a1a923e8a5f9896220d1882c865178a",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T10:27:38.947Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "hoa-don-thang-11.zip",
+      "fixture_hash": "96c2c046f4b22bd98c15bac67e30faa542c2369be6ec4f3f4ec19a80a790f16e",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "hoa-don-12-ncc22-so230.xml",
+      "fixture_hash": "e13a70fe4838d41d833f2f447ce86113bf10144ff362e90b96325a4160b6c2ea",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "mau-cot-vi-du.json",
+      "fixture_hash": "757b1f8e4a782f01ff1d9028b7a39b700873b8e91d0ec72052863c1899207dd6",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "IE-01",
+      "title": "Lô mẫu (ZIP + file lẻ): trạng thái từng hóa đơn và tổng sạch theo hướng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 34.89,
+      "error": null
+    },
+    {
+      "id": "IE-02",
+      "title": "Tổng theo thuế suất: tách mua vào / bán ra, KCT riêng, không cộng bản trùng và hóa đơn điều chỉnh",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 10.61,
+      "error": null
+    },
+    {
+      "id": "IE-03",
+      "title": "Tổng theo tháng và theo đối tác (khách lẻ không MST gom riêng)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 10.13,
+      "error": null
+    },
+    {
+      "id": "IE-04",
+      "title": "File .json không phải hóa đơn (mẫu cột, cấu hình) nằm lẫn trong thư mục: bỏ qua, không thành hóa đơn lỗi",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.99,
+      "error": null
+    },
+    {
+      "id": "IE-05",
+      "title": "Không nhập MST công ty: không chia hướng, cộng cả hóa đơn của công ty khác, ghi rõ trong lưu ý",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 7.14,
+      "error": null
+    },
+    {
+      "id": "IE-06",
+      "title": "MST chi nhánh (10-3 số) của công ty: tính là mua vào, có thông tin để tách nếu chi nhánh kê khai riêng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.87,
+      "error": null
+    },
+    {
+      "id": "IE-07",
+      "title": "Hóa đơn nội bộ (bán và mua cùng MST công ty): không cộng vào mua vào hay bán ra",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.37,
+      "error": null
+    },
+    {
+      "id": "IE-08",
+      "title": "Mẫu cột của người dùng: chỉ dòng hàng mua vào sạch, ngày dd/mm/yyyy, cột cố định, MST giữ số 0",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 8.29,
+      "error": null
+    },
+    {
+      "id": "IE-09",
+      "title": "Mẫu cột sai: dừng, liệt kê từng lỗi và trường dùng được",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 11.17,
+      "error": null
+    },
+    {
+      "id": "IE-10",
+      "title": "ZIP độc hại hoặc hỏng: khai sai dung lượng, sai CRC, không phải ZIP, ZIP lồng — mỗi cái một mã, lô vẫn chạy tiếp",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 106.08,
+      "error": null
+    },
+    {
+      "id": "IE-11",
+      "title": "Lô lớn 2.000 hóa đơn trong một ZIP: đủ số, tổng đúng tới đồng, chạy dưới 30 giây",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 1060.58,
+      "error": null
+    },
+    {
+      "id": "IE-12",
+      "title": "File Excel: tiêu đề tiếng Việt, MST là chữ (giữ số 0), ngày là ô ngày thật, có sheet mẫu cột",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 35.86,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "IE-01",
+      "critical": true,
+      "name": "trạng thái",
+      "pass": true
+    },
+    {
+      "case": "IE-01",
+      "critical": true,
+      "name": "tổng sạch",
+      "pass": true
+    },
+    {
+      "case": "IE-01",
+      "critical": true,
+      "name": "file bỏ qua",
+      "pass": true
+    },
+    {
+      "case": "IE-01",
+      "critical": true,
+      "name": "bất biến",
+      "pass": true
+    },
+    {
+      "case": "IE-02",
+      "critical": true,
+      "name": "bảng thuế suất",
+      "pass": true
+    },
+    {
+      "case": "IE-03",
+      "critical": true,
+      "name": "theo tháng",
+      "pass": true
+    },
+    {
+      "case": "IE-03",
+      "critical": true,
+      "name": "theo đối tác",
+      "pass": true
+    },
+    {
+      "case": "IE-04",
+      "critical": true,
+      "name": "số hóa đơn",
+      "pass": true
+    },
+    {
+      "case": "IE-04",
+      "critical": true,
+      "name": "bỏ qua",
+      "pass": true
+    },
+    {
+      "case": "IE-05",
+      "critical": true,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "IE-05",
+      "critical": true,
+      "name": "lưu ý",
+      "pass": true
+    },
+    {
+      "case": "IE-06",
+      "critical": true,
+      "name": "hướng",
+      "pass": true
+    },
+    {
+      "case": "IE-06",
+      "critical": true,
+      "name": "thông tin",
+      "pass": true
+    },
+    {
+      "case": "IE-07",
+      "critical": true,
+      "name": "trạng thái",
+      "pass": true
+    },
+    {
+      "case": "IE-07",
+      "critical": true,
+      "name": "không có tổng",
+      "pass": true
+    },
+    {
+      "case": "IE-08",
+      "critical": true,
+      "name": "số dòng",
+      "pass": true
+    },
+    {
+      "case": "IE-08",
+      "critical": true,
+      "name": "dòng đầu",
+      "pass": true
+    },
+    {
+      "case": "IE-08",
+      "critical": true,
+      "name": "cột số",
+      "pass": true
+    },
+    {
+      "case": "IE-09",
+      "critical": true,
+      "name": "mã",
+      "pass": true
+    },
+    {
+      "case": "IE-09",
+      "critical": true,
+      "name": "đủ lỗi",
+      "pass": true
+    },
+    {
+      "case": "IE-10",
+      "critical": true,
+      "name": "mã",
+      "pass": true
+    },
+    {
+      "case": "IE-10",
+      "critical": true,
+      "name": "lý do bom",
+      "pass": true
+    },
+    {
+      "case": "IE-10",
+      "critical": true,
+      "name": "hóa đơn hợp lệ vẫn đọc",
+      "pass": true
+    },
+    {
+      "case": "IE-11",
+      "critical": false,
+      "name": "số hóa đơn sạch",
+      "pass": true
+    },
+    {
+      "case": "IE-11",
+      "critical": false,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "IE-11",
+      "critical": false,
+      "name": "thuế suất",
+      "pass": true
+    },
+    {
+      "case": "IE-11",
+      "critical": false,
+      "name": "đối tác",
+      "pass": true
+    },
+    {
+      "case": "IE-11",
+      "critical": false,
+      "name": "bất biến",
+      "pass": true
+    },
+    {
+      "case": "IE-11",
+      "critical": false,
+      "name": "dưới 30 giây",
+      "pass": true
+    },
+    {
+      "case": "IE-12",
+      "critical": true,
+      "name": "tên sheet",
+      "pass": true
+    },
+    {
+      "case": "IE-12",
+      "critical": true,
+      "name": "ngày là số ngày Excel",
+      "pass": true
+    },
+    {
+      "case": "IE-12",
+      "critical": true,
+      "name": "MST là chữ",
+      "pass": true
+    },
+    {
+      "case": "IE-12",
+      "critical": true,
+      "name": "tiêu đề",
+      "pass": true
+    }
+  ],
+  "pass_count": 33,
+  "fail_count": 0,
+  "duration_ms": 1293,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Không xác thực chữ ký số (DSCKS), không tra cứu trạng thái trên cổng hóa đơn điện tử",
+    "ZIP64, ZIP có mật khẩu, kiểu nén khác deflate/store: không đọc — giải nén trước",
+    "ZIP lồng trong ZIP bị bỏ qua (có báo); mỗi file ≤ 5 MB, ≤ 10.000 file/ZIP, tổng ≤ 500 MB",
+    "Không chia tiền thuế cho từng dòng hàng (XML chỉ có thuế theo thuế suất)",
+    "Hướng mua vào / bán ra dựa trên MST người dùng nhập; MST chi nhánh tính là công ty (có báo)",
+    "Mẫu cột do người dùng tự khai báo; skill không có sẵn mẫu nhập của phần mềm nào",
+    "Thời gian đo trên máy phát triển (2.000 hóa đơn ≈ 1,5 giây), chưa đo trên máy người dùng"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "5dddf5d3b4500cf7af27e16b0e86e663e3b8bd0df2ee24a91b93d5994152cb08"
+}
