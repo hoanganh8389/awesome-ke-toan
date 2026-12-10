@@ -17,6 +17,7 @@ Chỉ thị gốc: `AWESOME-KE-TOAN-MASTER-SPEC.md` (lưu ngoài repo, phiên b�
 ## Phải
 - Sửa `lib/*.mjs` → `npm run sync-lib`. Sửa catalog → `npm run catalog`.
 - Mỗi lỗi tìm thấy → ghi `evidence/FAILURE-LEDGER.md` + test chống tái phát.
+- Skill liên quan tới Open-Kế toán mà AI chưa gọi được qua MCP / API → thêm mục `OKG-NNN` vào `research/open-ketoan-ai-gateway-ledger.md` trong cùng commit (ghi đúng cờ `expose` đọc trong mã, có `file:dòng`).
 - Trước khi xong: `npm run check`. Trước khi phát hành: commit sạch → `npm run evidence` → `npm run packs`.
 - Quyết định kỹ thuật đảo ngược được: ghi ADR trong `docs/adr/`, không cần hỏi lại.
 - Hành động ra ngoài (tạo/push repo, mở issue repo khác, đồng bộ metadata GitHub): hỏi chủ dự án trước.
