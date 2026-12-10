@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.1.0-p0] — 2026-12-10 (chưa phát hành)
+## [0.1.0-p0] — 2026-12-10 (pre-release trên GitHub)
 ### Thêm
 - Khung repo, chuẩn skill, registry 100 skill có chấm điểm (`catalog/skills.json`), 10 pack, harness kiểm thử, Evidence Ledger, Failure Ledger, đóng gói ZIP tái lập.
 - Ba skill L2 (đường script): `invoice-reader` (#001), `bank-reconciliation` (#052), `tet-gift-box-builder` (#033). 34 ca kiểm thử, tất cả ca critical đạt. invoice-reader xuất `ket-qua.xlsx` (writer không dependency, đã mở thử bằng Excel).
