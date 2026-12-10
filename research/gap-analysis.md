@@ -39,7 +39,7 @@ Từ JTBD (desk research, chưa phỏng vấn), bốn việc tần suất × m�
 | JTBD-005 | Kiểm tra thuế sàn khấu trừ thay | Không | Thêm **#103 marketplace-withheld-tax-check** (P2) |
 | JTBD-012 | Đối soát COD | Có (#047, P3) | Nâng lên **P2** |
 
-Để giữ đúng 100, ba skill trùng việc được **gộp thành alias**, phạm vi giữ nguyên: #012 purchase-request-setup → #011; #016 supplier-rebate-tracker → #014; #036 bundle-profit-calculator → #033 (đã có biên lãi + độ nhạy). P2 giữ 30 bằng cách hạ bốn skill điểm thấp nhất (026, 029, 061, 082) xuống P3. Quyết định này là **đề xuất chờ chủ dự án duyệt** — xem [ADR-0004](../docs/adr/0004-retail-depth-swaps.md).
+Để giữ đúng 100, ba skill trùng việc được **gộp thành alias**, phạm vi giữ nguyên: #012 purchase-request-setup → #011; #016 supplier-rebate-tracker → #014; #036 bundle-profit-calculator → #033 (đã có biên lãi + độ nhạy). P2 giữ 30 bằng cách hạ bốn skill điểm thấp nhất (026, 029, 061, 082) xuống P3. Quyết định này **đã được chủ dự án duyệt 2026-12-10** — xem [ADR-0004](../docs/adr/0004-retail-depth-swaps.md).
 
 ## 4. Ứng viên bị loại / hoãn
 Xem [skill-candidates.csv](skill-candidates.csv), cột `decision`. Điều kiện đưa lại ghi trong cột `revisit_when`.

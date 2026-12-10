@@ -3,15 +3,9 @@
 Ngày 2026-12-10 · Người đọc: chủ dự án Bizcity Open · Theo spec §12.
 
 ## 1. Repo
-- **Chỉ có ở máy local:** `d:\projects\awesome-ke-toan`, nhánh `main`. **Chưa tạo repo GitHub, chưa push** — tạo repo công khai là hành động ra ngoài, cần chủ dự án đồng ý.
+- **Công khai:** https://github.com/hoanganh8389/awesome-ke-toan, nhánh `main` (chủ dự án duyệt tạo và push 2026-12-10).
 - Commit chứa mã được kiểm thử: `cfbddea`; bản ghi evidence: `293fc7d`.
-- Lệnh để chủ dự án tạo và push (sau khi duyệt):
-  ```bash
-  cd d:/projects/awesome-ke-toan
-  gh repo create hoanganh8389/awesome-ke-toan --public --source . --remote origin --description "Awesome Kế Toán: AI skills cho kế toán Việt Nam, trọng tâm bán lẻ — có kiểm thử và bằng chứng"
-  git push -u origin main
-  ```
-  Sau đó: bật bảo vệ nhánh `main`; push nhánh `feat/register-awesome-ke-toan` của opensilk-growth và mở PR (nhánh này đã có link tới repo mới nên chỉ merge sau khi repo tồn tại); tạo Release v0.1.0-p0 đính kèm `dist/*.zip` + `SHA256SUMS`.
+- Việc tiếp: bật bảo vệ nhánh `main`; merge PR đăng ký repo ở opensilk-growth; tạo Release v0.1.0-p0 đính kèm `dist/*.zip` + `SHA256SUMS`.
 
 ## 2. Nguồn và phương pháp
 - [source-registry.yaml](source-registry.yaml): **65 nguồn** — 44 verified, 19 partial, 1 unverified, 1 deprecated. Repo GitHub có commit SHA, giấy phép, số sao, lần push cuối (lấy bằng `gh api`); trang web đọc ngày 2026-12-10.
@@ -28,7 +22,7 @@ Ngày 2026-12-10 · Người đọc: chủ dự án Bizcity Open · Theo spec §
 - [catalog/skills.json](../catalog/skills.json) (nguồn chuẩn) · bảng đọc: [docs/CATALOG.md](../docs/CATALOG.md) · điểm: [skill-scorecard.csv](skill-scorecard.csv) · 115 ứng viên gồm loại/hoãn: [skill-candidates.csv](skill-candidates.csv).
 - Điểm theo 7 tiêu chí và trọng số của spec; độ tin cậy medium/low (giả thuyết, chưa có dữ liệu thị trường). Thêm cột `retail_depth` (0–2) chỉ để phân xử khi đồng điểm.
 - Phân bổ: P1 20 · P2 30 · P3 50. Đầy đủ: 100 canonical, 4 alias không tính.
-- **Chờ duyệt (ADR-0004):** thêm #101 chốt ca POS, #102 hóa đơn máy tính tiền khớp POS, #103 thuế sàn khấu trừ thay; gộp #012, #016, #036 thành alias; nâng COD lên P2.
+- **Đã duyệt 2026-12-10 (ADR-0004):** thêm #101 chốt ca POS, #102 hóa đơn máy tính tiền khớp POS, #103 thuế sàn khấu trừ thay; gộp #012, #016, #036 thành alias; nâng COD lên P2.
 
 ## 4. Ba skill dọc
 
@@ -49,9 +43,8 @@ Ngày 2026-12-10 · Người đọc: chủ dự án Bizcity Open · Theo spec §
 ## 6. Chặn, quyết định, bước tiếp
 
 **Cần chủ dự án:**
-1. Duyệt tạo repo công khai + push; push nhánh opensilk-growth `feat/register-awesome-ke-toan` (commit `ea53064`: đăng ký repo, audit chấp nhận README.md tiếng Việt cho hub, 67/67 test growth đạt).
-2. Duyệt ADR-0004 (đổi 3 skill) và ADR-0005 (MIT).
-3. Giới thiệu kế toán bán lẻ để duyệt nghiệp vụ 3 skill (lên L4) và 15–20 người phỏng vấn.
+1. Merge PR opensilk-growth `feat/register-awesome-ke-toan` (đăng ký repo, audit chấp nhận README.md tiếng Việt cho hub, 67/67 test growth đạt).
+2. Giới thiệu kế toán bán lẻ để duyệt nghiệp vụ 3 skill (lên L4) và 15–20 người phỏng vấn.
 
 **Cần chuyên gia kế toán/thuế thẩm định:** quy tắc tổng thanh toán có/không trừ chiết khấu thương mại; cách hạch toán phí/lãi ngân hàng đề xuất; mô hình giỏ quà đóng sẵn vs combo ảo và chứng từ lắp ráp; mọi nội dung Country Pack.
 

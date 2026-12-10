@@ -6,9 +6,9 @@
 
 | Issue | Việc | Trạng thái 2026-12-10 |
 |---|---|---|
-| AKT-001 | Repo init + AGENTS.md + README VI/EN | xong (local); chưa tạo repo GitHub — chờ duyệt |
+| AKT-001 | Repo init + AGENTS.md + README VI/EN | xong; repo công khai github.com/hoanganh8389/awesome-ke-toan (2026-12-10) |
 | AKT-002 | Source research | xong: 65 nguồn, 44 verified / 19 partial / 1 unverified / 1 deprecated |
-| AKT-003 | JTBD + scorecard, chốt 100 | xong: 42 JTBD desk research, 115 ứng viên, 100 canonical; 3 thay đổi chờ duyệt (ADR-0004) |
+| AKT-003 | JTBD + scorecard, chốt 100 | xong: 42 JTBD desk research, 115 ứng viên, 100 canonical; 3 thay đổi đã duyệt (ADR-0004) |
 | AKT-004 | Bizcity capability audit | xong: 9 repo, có commit; 2 bản clone không ở main |
 | AKT-005 | Skill standard + registry schema | xong: SKILL-STANDARD, validate.mjs |
 | AKT-006 | CI + evidence harness | xong: ci.yml, evidence.mjs, secret/link check |
