@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hóa đơn điện tử MẪU, dữ liệu tổng hợp, không phải hóa đơn thật -->
+<HDon><DLHDon Id="data"><TTChung><PBan>2.0.1</PBan><THDon>Hóa đơn giá trị gia tăng</THDon><KHMSHDon>1</KHMSHDon><KHHDon>C26TAA</KHHDon><SHDon>101</SHDon><NLap>2026-11-05</NLap><DVTTe>VND</DVTTe><TGia>1</TGia><HTTToan>TM/CK</HTTToan></TTChung>
+<NDHDon><NBan><Ten>Công ty TNHH Thực Phẩm Mẫu A (DỮ LIỆU MẪU)</Ten><MST>0000000001</MST><DChi>Số 1 Đường Mẫu, Hà Nội</DChi></NBan><NMua><Ten>Cửa hàng Quà Tết Mẫu (DỮ LIỆU MẪU)</Ten><MST>0000000009</MST><DChi>Số 9 Phố Thử, Hà Nội</DChi><HVTNMHang>Nguyễn Văn Mẫu</HVTNMHang></NMua><DSHHDVu>
+<HHDVu><TChat>1</TChat><STT>1</STT><MHHDVu>BQ-400</MHHDVu><THHDVu>Bánh quy bơ hộp 400g</THHDVu><DVTinh>Hộp</DVTinh><SLuong>100</SLuong><DGia>85000</DGia><TLCKhau>0</TLCKhau><STCKhau>0</STCKhau><ThTien>8500000</ThTien><TSuat>10%</TSuat></HHDVu>
+<HHDVu><TChat>1</TChat><STT>2</STT><MHHDVu>HD-500</MHHDVu><THHDVu>Hạt điều rang muối hũ 500g</THHDVu><DVTinh>Hũ</DVTinh><SLuong>50</SLuong><DGia>160000</DGia><ThTien>8000000</ThTien><TSuat>10%</TSuat></HHDVu>
+</DSHHDVu><TToan><THTTLTSuat><LTSuat><TSuat>10%</TSuat><ThTien>16500000</ThTien><TThue>1650000</TThue></LTSuat></THTTLTSuat><TgTCThue>16500000</TgTCThue><TgTThue>1650000</TgTThue><TTCKTMai>0</TTCKTMai><TgTTTBSo>18150000</TgTTTBSo><TgTTTBChu>Mười tám triệu một trăm năm mươi nghìn đồng</TgTTTBChu></TToan></NDHDon></DLHDon>
+<MCCQT>00MAUTHU0000000000000000000000001</MCCQT><DSCKS><NBan>chu-ky-mau</NBan></DSCKS></HDon>

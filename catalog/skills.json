@@ -133,13 +133,20 @@
       "retail_depth": 1,
       "risk_level": "R1",
       "decision": "adapt",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/input-invoice-sync",
       "approval_required": false,
-      "integrations": [],
+      "integrations": [
+        {
+          "repo": "open-ketoan",
+          "interface": "/api/v1/authority-invoices (PUT ai:deny), /reconcile",
+          "status": "available",
+          "ref": "authority-invoice.routes.ts:99"
+        }
+      ],
       "aliases": [],
-      "notes": "Chặn: cần API hóa đơn được cấp quyền (MISA/Tingee…); bản đầu là nhập file tải từ cổng.",
+      "notes": "L2 2026-12-10 (bản nhập file; API hóa đơn được cấp quyền vẫn chặn): sổ mới từ lô CSV cổng / XML / ZIP, trạng thái đi tiến, giữ sổ khi xung đột, không ghi cột người dùng, chạy lại cho sổ giống hệt; 16 ca.",
       "review_status": "review_pending"
     },
     {

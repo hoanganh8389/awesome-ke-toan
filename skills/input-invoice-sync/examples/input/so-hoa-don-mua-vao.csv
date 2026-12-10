@@ -1,0 +1,5 @@
+﻿MST người bán,Tên người bán,MST người mua,Ký hiệu mẫu số,Ký hiệu hóa đơn,Số hóa đơn,Ngày lập,Tổng tiền thanh toán,Trạng thái,HĐ liên quan,Số chứng từ,Ngày hạch toán,Ghi chú,Lần đầu thấy,Lần cuối thấy,Nguồn,Lịch sử,Bộ phận
+0000000001,Công ty TNHH Thực Phẩm Mẫu A (DỮ LIỆU MẪU),0000000009,1,C26TAA,101,05/11/2026,18150000,Hóa đơn mới,,PN-1101,06/11/2026,,10/11/2026,10/11/2026,lo-thang-11-dot-1.csv,,Kho
+0000000002,Công ty Bao Bì Mẫu B (DỮ LIỆU MẪU),0000000009,1,C26TBB,55,08/11/2026,3300000,Hóa đơn mới,,PN-1102,09/11/2026,,10/11/2026,10/11/2026,lo-thang-11-dot-1.csv,,Kho
+0000000003,Công ty Vận Tải Mẫu C (DỮ LIỆU MẪU),0000000009,1,C26TCC,12,10/11/2026,2200000,Hóa đơn mới,,,,chờ đối chiếu cước,10/11/2026,10/11/2026,lo-thang-11-dot-1.csv,,Bán hàng
+0000000004,Văn Phòng Phẩm Mẫu D (DỮ LIỆU MẪU),0000000009,1,C26TDD,7,12/11/2026,880000,Hóa đơn mới,,PN-1103,13/11/2026,,15/11/2026,15/11/2026,lo-thang-11-dot-1.csv,,Văn phòng
