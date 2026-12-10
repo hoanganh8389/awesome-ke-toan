@@ -31,3 +31,17 @@ Mỗi lỗi: triệu chứng · tái hiện · nguyên nhân · lớp bị ảnh
 - Nguyên nhân: Excel tự đoán kiểu số cho cột CSV. Dữ liệu CSV vẫn đúng, nhưng người dùng phổ thông sẽ thấy sai và có thể lưu đè.
 - Sửa: thêm `lib/xlsx.mjs` (không dependency) — invoice-reader ghi `ket-qua.xlsx`, mọi ô là chuỗi trừ cột tiền/số lượng; không sinh công thức. CSV giữ cho máy đọc.
 - Chống tái phát: IR-12.
+
+## AKT-F-005 — File .json cấu hình nằm lẫn trong lô bị đọc thành hóa đơn lỗi
+- Phát hiện: 2026-12-10, khi chạy invoice-to-excel trên thư mục mẫu có cả file mẫu cột.
+- Triệu chứng: `mau-cot-vi-du.json` thành một "hóa đơn" có 5 lỗi `MISSING_FIELD`, đẩy số hóa đơn lỗi lên và làm nhiễu sheet *Loi*.
+- Nguyên nhân: mọi `.json` trong lô được coi là dữ liệu AI trích từ hóa đơn.
+- Sửa: chỉ đọc `.json` có dạng hóa đơn (có ít nhất một khóa `invoice/seller/buyer/lines/totals`); còn lại `FILE_SKIPPED` (thông tin). JSON hỏng vẫn báo `JSON_UNREADABLE`. File mẫu cột ví dụ chuyển ra khỏi `examples/input`.
+- Chống tái phát: IE-04.
+
+## AKT-F-006 — Ô ngày trong Excel hiện `########` và theo kiểu Mỹ
+- Phát hiện: 2026-12-10, mở `bang-ke-hoa-don.xlsx` bằng Microsoft Excel (qua COM) trên máy phát triển.
+- Triệu chứng: cột ngày hiện `########` (cột quá hẹp); sau khi nới cột, ngày hiện `11/3/2026` (tháng/ngày) vì định dạng ngày dựng sẵn của Excel theo locale máy.
+- Nguyên nhân: `lib/xlsx.mjs` không đặt độ rộng cột; dùng định dạng ngày số 14 (theo locale).
+- Sửa: độ rộng cột theo dữ liệu (ngày ≥ 12); định dạng ngày cố định `dd/mm/yyyy`; tiền số nguyên có phân cách hàng nghìn. Lỗi regex ngày khi sửa file (mất `\`) bị IE-12 bắt trước khi commit.
+- Chống tái phát: IE-12 (ô ngày là số ngày Excel với kiểu `dd/mm/yyyy`); kiểm tra thủ công bằng Excel ghi trong README của skill.

@@ -5,11 +5,9 @@
 import { readFileSync, writeFileSync, statSync, readdirSync, mkdirSync } from 'node:fs';
 import { join, extname, basename, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
-import { readInvoiceXml, readExtractedJson, findDuplicates, summarize, SCHEMA } from './invoice.mjs';
+import { readDocument, findDuplicates, summarize } from './invoice.mjs';
 import { toCsv } from './_lib/csv.mjs';
 import { xlsx } from './_lib/xlsx.mjs';
-
-const MAX_BYTES = 5 * 1024 * 1024;
 
 export function collect(paths) {
   const files = [];
@@ -24,25 +22,7 @@ export function collect(paths) {
 
 export function run(files, { toleranceVnd = '1' } = {}) {
   const invoices = [];
-  for (const f of files) {
-    const buf = readFileSync(f);
-    const source = { file: basename(f), sha256: createHash('sha256').update(buf).digest('hex') };
-    if (buf.length > MAX_BYTES) {
-      invoices.push({ schema: SCHEMA, source, key: null, lines: [], method: [], issues: [{ code: 'FILE_TOO_LARGE', severity: 'error', message: `File lớn hơn ${MAX_BYTES} byte` }] });
-      continue;
-    }
-    const text = buf.toString('utf8');
-    if (extname(f).toLowerCase() === '.json') {
-      let obj;
-      try { obj = JSON.parse(text); } catch (e) {
-        invoices.push({ schema: SCHEMA, source, key: null, lines: [], method: [], issues: [{ code: 'JSON_UNREADABLE', severity: 'error', message: e.message }] });
-        continue;
-      }
-      for (const o of Array.isArray(obj) ? obj : [obj]) invoices.push(readExtractedJson(o, source, { toleranceVnd }));
-    } else {
-      invoices.push(...readInvoiceXml(text, { ...source, format: 'xml' }, { toleranceVnd }));
-    }
-  }
+  for (const f of files) invoices.push(...readDocument(readFileSync(f), { file: basename(f) }, { toleranceVnd, sha256: (b) => createHash('sha256').update(b).digest('hex') }));
   const duplicates = findDuplicates(invoices);
   return {
     schema: 'awesome-ke-toan/invoice-reader-result@1',

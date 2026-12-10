@@ -2,7 +2,7 @@ id,slug,phase,score,frequency,time_value,control,ease,feasibility,reuse,communit
 001,invoice-reader,P1,91,5,4,4,5,5,4,5,medium,2,M0,R1,build,L2
 002,invoice-collector,P2,68,4,4,3,3,3,3,3,medium,1,M2,R1,adapt,L0
 003,input-invoice-sync,P1,70,4,4,4,3,2,4,3,low,1,M2,R1,adapt,L0
-004,invoice-to-excel,P1,88,5,4,3,5,5,4,5,medium,2,M0,R1,build,L0
+004,invoice-to-excel,P1,88,5,4,3,5,5,4,5,medium,2,M0,R1,build,L2
 005,invoice-validator,P2,75,4,3,4,4,4,4,3,medium,1,M0,R1,build,L0
 006,duplicate-invoice-check,P1,85,4,3,5,5,5,4,4,medium,2,M0,R1,build,L0
 007,invoice-matching,P2,73,4,4,4,3,3,4,3,medium,2,M2,R1,build,L0

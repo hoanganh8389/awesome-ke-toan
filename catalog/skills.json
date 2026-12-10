@@ -167,9 +167,9 @@
       "retail_depth": 2,
       "risk_level": "R1",
       "decision": "build",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/invoice-to-excel",
       "approval_required": false,
       "integrations": [
         {
@@ -180,7 +180,7 @@
         }
       ],
       "aliases": [],
-      "notes": "Lõi đã có trong invoice-reader (xuất invoices.csv/lines.csv); cần đóng gói riêng hướng dẫn và kiểm thử lô lớn.",
+      "notes": "Dùng engine hóa đơn chung (lib/einvoice.mjs) với invoice-reader; thêm ZIP, mua vào/bán ra theo MST, tổng theo thuế suất/tháng/đối tác, mẫu cột người dùng.",
       "review_status": "review_pending"
     },
     {

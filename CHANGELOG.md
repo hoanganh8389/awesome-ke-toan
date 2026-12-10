@@ -1,5 +1,14 @@
 # Changelog
 
+## [Chưa phát hành]
+### Thêm
+- `invoice-to-excel` (#004) L2 (đường script): lô hóa đơn XML/ZIP → một file Excel, chia mua vào / bán ra theo MST công ty, tổng theo thuế suất / tháng / đối tác, mẫu cột của người dùng. 12 ca kiểm thử, gồm ZIP độc hại và lô 2.000 hóa đơn.
+- `lib/einvoice.mjs`: engine đọc hóa đơn dùng chung (chuyển từ invoice-reader, hành vi không đổi); `lib/unzip.mjs`: đọc ZIP không giải nén ra đĩa, chặn zip bomb.
+- `lib/xlsx.mjs`: ô ngày thật `dd/mm/yyyy`, độ rộng cột, phân cách hàng nghìn.
+### Đổi
+- `sync-lib` chỉ chép vào mỗi skill những lib nó import; gói ZIP không còn mã thừa.
+- Failure Ledger: AKT-F-005, AKT-F-006.
+
 ## [0.1.0-p0] — 2026-12-10 (pre-release trên GitHub)
 ### Thêm
 - Khung repo, chuẩn skill, registry 100 skill có chấm điểm (`catalog/skills.json`), 10 pack, harness kiểm thử, Evidence Ledger, Failure Ledger, đóng gói ZIP tái lập.

@@ -22,10 +22,11 @@ Thư viện mở các **AI Skill cho kế toán và chủ doanh nghiệp Việt 
 | # | Skill | Việc làm được | Dùng ngay |
 |---|---|---|---|
 | 001 | [Invoice reader](skills/invoice-reader/README.vi.md) | Đọc hóa đơn XML/PDF/ảnh thành bảng dữ liệu | [Prompt](skills/invoice-reader/PROMPT.md) · [Skill](skills/invoice-reader/SKILL.md) |
+| 004 | [Invoices to Excel](skills/invoice-to-excel/README.vi.md) | Lô hóa đơn ra Excel chuẩn, báo lỗi và tổng | [Prompt](skills/invoice-to-excel/PROMPT.md) · [Skill](skills/invoice-to-excel/SKILL.md) |
 | 033 | [Tet gift box builder](skills/tet-gift-box-builder/README.vi.md) | Giỏ quà Tết: định mức, giá vốn, số bộ tối đa, giá bán | [Prompt](skills/tet-gift-box-builder/PROMPT.md) · [Skill](skills/tet-gift-box-builder/SKILL.md) |
 | 052 | [Bank reconciliation](skills/bank-reconciliation/README.vi.md) | Đối soát sao kê ngân hàng với sổ tiền gửi | [Prompt](skills/bank-reconciliation/PROMPT.md) · [Skill](skills/bank-reconciliation/SKILL.md) |
 
-**Tiến độ:** 3/100 skill đạt L2 · 97 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
+**Tiến độ:** 4/100 skill đạt L2 · 96 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
 <!-- akt:catalog:end -->
 
 "L2" nghĩa là: có dữ liệu mẫu, có ca kiểm thử với kết quả mong đợi tính tay, mọi ca quan trọng đạt, có bản ghi bằng chứng. Mới kiểm thử đường **script Node.js**; việc dùng qua giao diện Claude/ChatGPT chưa được kiểm thử tự động. Chưa có chuyên gia nghiệp vụ duyệt (`review_pending`).

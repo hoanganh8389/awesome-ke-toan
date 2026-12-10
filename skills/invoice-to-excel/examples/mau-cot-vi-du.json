@@ -1,0 +1,21 @@
+{
+  "_ghi_chu": "Ví dụ mẫu cột — KHÔNG phải mẫu nhập của phần mềm nào. Sửa tiêu đề và thứ tự cột cho khớp file mẫu nhập của phần mềm bạn dùng.",
+  "ten_sheet": "Mau nhap mua vao",
+  "dong": "dong-hang",
+  "chi_lay": { "huong": "mua-vao", "trang_thai": "sach" },
+  "cot": [
+    { "tieu_de": "Ngày hóa đơn", "truong": "ngay", "dinh_dang": "dd/mm/yyyy" },
+    { "tieu_de": "Ký hiệu hóa đơn", "truong": "ky_hieu" },
+    { "tieu_de": "Số hóa đơn", "truong": "so_hoa_don" },
+    { "tieu_de": "Mã số thuế NCC", "truong": "mst_doi_tac" },
+    { "tieu_de": "Tên nhà cung cấp", "truong": "ten_doi_tac" },
+    { "tieu_de": "Mã hàng", "truong": "ma_hang" },
+    { "tieu_de": "Tên hàng", "truong": "ten_hang" },
+    { "tieu_de": "ĐVT", "truong": "dvt" },
+    { "tieu_de": "Số lượng", "truong": "so_luong" },
+    { "tieu_de": "Đơn giá", "truong": "don_gia" },
+    { "tieu_de": "Thành tiền", "truong": "thanh_tien" },
+    { "tieu_de": "% thuế GTGT", "truong": "thue_suat" },
+    { "tieu_de": "Kho", "gia_tri": "KHO-CHINH" }
+  ]
+}

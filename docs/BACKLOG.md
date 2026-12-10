@@ -22,7 +22,7 @@
 
 | Thứ tự | ID | Skill | Điểm | Bán lẻ | Mode | Ghi chú |
 |---|---|---|---:|---:|---|---|
-| 1 | 004 | `invoice-to-excel` — Lô hóa đơn ra Excel chuẩn, báo lỗi và tổng | 88 | 2 | M0 | Lõi đã có trong invoice-reader (xuất invoices.csv/lines.csv); cần đóng gói riêng hướng dẫn và kiểm thử lô lớn. |
+| 1 | 004 | `invoice-to-excel` — Lô hóa đơn ra Excel chuẩn, báo lỗi và tổng | 88 | 2 | M0 | **L2 (2026-12-10)** — engine chung, ZIP, mua vào/bán ra, mẫu cột; 12 ca. |
 | 2 | 054 | `receivable-aging` — Tuổi nợ phải thu | 86 | 1 | M0 |  |
 | 3 | 006 | `duplicate-invoice-check` — Phát hiện hóa đơn trùng / nghi trùng | 85 | 2 | M0 | Lõi chống trùng đã có trong invoice-reader (DUPLICATE_EXACT/SUSPECTED); cần đóng gói riêng. |
 | 4 | 022 | `sku-normalizer` — Chuẩn hóa mã SKU, phát hiện trùng, bảng mapping | 83 | 2 | M0 |  |
