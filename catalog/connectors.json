@@ -1,0 +1,1 @@
+{ "schema": "awesome-ke-toan/connectors@1", "note": "Chưa có connector nào được kiểm thử (2026-12-10). Thêm connector theo spec §7.1 kèm bằng chứng; không khai báo endpoint chưa xác minh.", "connectors": [] }

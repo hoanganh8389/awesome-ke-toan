@@ -1,0 +1,1171 @@
+# Source registry — awesome-ke-toan
+# Generated 2026-12-10 by desk research (agent-assisted). Each entry: verify again before relying on it; status words per spec §R0.
+# Global: SRC-G-*. Vietnam (law, portals, vendor APIs): SRC-VN-*.
+sources:
+  # ---- global ----
+  
+  - id: SRC-G-001
+    name: "Awesome (awesome lists meta-list)"
+    url: "https://github.com/sindresorhus/awesome"
+    publisher: "sindresorhus"
+    type: repo
+    accessed: 2026-12-10
+    commit: "bc98e517ddca672f55f9857d714fc3ea3c3540b2"
+    license: "CC0-1.0"
+    stars: 550330
+    last_push: "2026-09-02T02:10:47Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api repo metadata + description"
+    confidence: high
+    reusable: "awesome-list conventions (badge, CC0 license, contents/sections layout) for awesome-ke-toan README"
+    limits: "Repo description says pull requests are temporarily disabled; listing awesome-ke-toan there is not possible now. Last push ~3 months ago."
+    decision: reference
+  
+  - id: SRC-G-002
+    name: "Agent Skills specification"
+    url: "https://agentskills.io/specification"
+    publisher: "agentskills.io (Agent Skills open format; validator at github.com/agentskills/agentskills)"
+    type: standard
+    accessed: 2026-12-10
+    license: "unverified (not stated on page)"
+    maintenance: active
+    status: verified
+    evidence_type: "WebFetch of specification page"
+    confidence: high
+    reusable: "SKILL.md frontmatter rules: name required, 1-64 chars, lowercase a-z 0-9 and hyphen, no leading/trailing hyphen, no '--', must match parent dir; description required, 1-1024 chars, what + when; optional license, compatibility (1-500 chars), metadata (string->string map), allowed-tools (space-separated, experimental). Body: keep SKILL.md < 500 lines, < 5000 tokens recommended; optional scripts/, references/, assets/; file references one level deep. Validate with skills-ref validate."
+    limits: "Vietnamese skill names must be ASCII-transliterated (e.g. doi-chieu-cong-no); allowed-tools support varies by client."
+    decision: adopt
+  
+  - id: SRC-G-003
+    name: "anthropics/skills"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+    type: repo
+    accessed: 2026-12-10
+    commit: "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    license: "Apache-2.0 per skill LICENSE.txt (repo-level SPDX null); docx/pdf/pptx/xlsx moved to Apache-2.0 in PR #2146 on 2026-11-06"
+    stars: 206541
+    last_push: "2026-12-04T17:29:03Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + tree + skills/xlsx/LICENSE.txt content + commit log"
+    confidence: high
+    reusable: "xlsx skill (spreadsheet read/write/recalc), pdf skill (extract text/tables, OCR, forms), docx skill, skill-creator (authoring + evals), template/SKILL.md"
+    limits: "Generic, not accounting-specific; earlier Office skills were source-available - cite commit c82f95b or later when reusing. Keep per-skill LICENSE.txt and NOTICE when copying."
+    decision: adapt
+  
+  - id: SRC-G-004
+    name: "anthropics/knowledge-work-plugins (finance + small-business plugins)"
+    url: "https://github.com/anthropics/knowledge-work-plugins"
+    publisher: "Anthropic"
+    type: repo
+    accessed: 2026-12-10
+    commit: "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25"
+    license: "Apache-2.0"
+    stars: 37826
+    last_push: "2026-12-09T19:01:01Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + recursive tree + finance/README.md + small-business/shared/currency-and-locale.md"
+    confidence: high
+    reusable: "finance plugin skills: journal-entry, journal-entry-prep, reconciliation, financial-statements, variance-analysis, close-management, audit-support, sox-testing (+ CONNECTORS.md, .mcp.json). small-business plugin skills incl. ap-processor (coding_rules, matching_and_exceptions, payment_run refs), cash-flow-snapshot, close-month, month-end-prep, invoice-chase, inventory-planner, restock, pay-the-bills, payroll-prep, tax-prep, report-pack; shared rules absent-is-not-zero, currency-and-locale (country/currency/FY-end from ledger), untrusted-content, personal-data."
+    limits: "US GAAP / SOX framing; no Vietnamese chart of accounts (TT133/TT200/TT99), VAT or e-invoice rules. Plugin format targets Cowork / Claude Code. Outputs need professional review per README."
+    decision: adapt
+  
+  - id: SRC-G-005
+    name: "openai/skills (Skills Catalog for Codex)"
+    url: "https://github.com/openai/skills"
+    publisher: "OpenAI"
+    type: repo
+    accessed: 2026-12-10
+    commit: "49f948faa9258a0c61caceaf225e179651397431"
+    license: "Apache-2.0 per skill LICENSE.txt (repo-level SPDX null)"
+    stars: 29421
+    last_push: "2026-10-28T17:31:41Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + tree + skills/.curated/pdf/LICENSE.txt"
+    confidence: high
+    reusable: "Same SKILL.md format as Agent Skills; .curated/pdf and jupyter-notebook skills; layout .curated/.system as catalog pattern"
+    limits: "No accounting or spreadsheet-specific skill in catalog; Codex-oriented."
+    decision: reference
+  
+  - id: SRC-G-006
+    name: "Use Skills in Claude (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+    publisher: "Anthropic"
+    type: docs
+    accessed: 2026-12-10
+    license: "n/a"
+    maintenance: active
+    status: verified
+    evidence_type: "WebFetch of help article"
+    confidence: medium
+    reusable: "Availability: Free, Pro, Max, Ultra, Team, Enterprise; requires code execution enabled; also Claude Code and API (beta, code execution tool). Upload: package skill folder as ZIP -> Plugins (claude.ai/plugins) -> Add -> Upload plugin (or Customize > Skills > + > Create skill > Upload a skill). Team: on by default; Enterprise: owner enables Code execution and file creation + Skills in Organization settings > Plugins & skills. Common upload failures: ZIP over size limit, folder name != skill name, missing SKILL.md, invalid chars in name/description."
+    limits: "Exact ZIP size limit not stated in article. Help-center UI labels change often; re-check before publishing install guide. Plan list as reported by WebFetch summary (includes 'Ultra')."
+    decision: adopt
+  
+  - id: SRC-G-007
+    name: "Skills in ChatGPT (OpenAI Help Center)"
+    url: "https://help.openai.com/en/articles/20001066-skills-in-chatgpt"
+    publisher: "OpenAI"
+    type: docs
+    accessed: 2026-12-10
+    license: "n/a"
+    maintenance: active
+    status: verified
+    evidence_type: "WebFetch of help article"
+    confidence: medium
+    reusable: "Availability: eligible ChatGPT Business, Enterprise, Healthcare and Edu users (not Free/Plus/Pro per article); default skill skill-creator. Create via Plugins > Skills tab > Add: Create with chat / Create with editor / Upload from your computer; sharing via 'Shared with me' / 'Shared by workspace'. Uploads are scanned (Needs Review / Blocked); admins control 'Enable skill uploading'."
+    limits: "Article states no file format, size or count limits and no regional list. Most Vietnamese household-business owners on Free/Plus cannot install skills in ChatGPT; keep copy-paste fallback."
+    decision: adopt
+  
+  - id: SRC-G-008
+    name: "Model Context Protocol"
+    url: "https://modelcontextprotocol.io/"
+    publisher: "Model Context Protocol project"
+    type: standard
+    accessed: 2026-12-10
+    license: "unverified (not stated on landing page)"
+    maintenance: active
+    status: verified
+    evidence_type: "WebFetch of landing page"
+    confidence: high
+    reusable: "Open standard for connecting AI apps (Claude, ChatGPT, VS Code, Cursor) to data/tools; docs versioned 2026-07-28 (build server / client, MCP Apps, security best practices)"
+    limits: "Landing page does not state governance or SDK list; protocol not accounting-specific."
+    decision: reference
+  
+  - id: SRC-G-009
+    name: "skills.sh (Agent Skills Directory)"
+    url: "https://skills.sh/"
+    publisher: "Vercel (vercel-labs/skills)"
+    type: product
+    accessed: 2026-12-10
+    license: "unverified (site); CLI source at github.com/vercel-labs/skills not checked"
+    maintenance: active
+    status: partial
+    evidence_type: "WebFetch of homepage"
+    confidence: medium
+    reusable: "Install/distribution channel: npx skills add owner/repo (used by openaccountant, cynco-labs, Receiptor, tidyflow, cuongtranba); leaderboard by installs; badge skills.sh/b/owner/repo"
+    limits: "Homepage does not explain listing/submission; no accounting skills visible on leaderboard snapshot."
+    decision: adopt
+  
+  - id: SRC-G-010
+    name: "openaccountant/skills"
+    url: "https://github.com/openaccountant/skills"
+    publisher: "Open Accountant"
+    type: repo
+    accessed: 2026-12-10
+    commit: "f5abe381f24b5b7d59f1d0b4a825b14494ff2034"
+    license: "MIT"
+    stars: 152
+    last_push: "2026-04-09T15:03:52Z"
+    maintenance: stale
+    status: verified
+    evidence_type: "gh api metadata + tree + README"
+    confidence: high
+    reusable: "44 skills: business/ (profit-loss, cash-flow-forecast, invoice-aging, month-end-close, break-even-calc, revenue-concentration, seasonal-patterns, pricing-optimizer), shared/ (import-transactions, smart-categorize, depreciation-schedule, custom-report, monthly-digest, year-end-summary); multi-agent platform compatibility table"
+    limits: "US/personal-finance oriented (state tax, 1099, Stripe/Square/PayPal imports); no push since 2026-04."
+    decision: adapt
+  
+  - id: SRC-G-011
+    name: "cynco-labs/ai-accounting-skills"
+    url: "https://github.com/cynco-labs/ai-accounting-skills"
+    publisher: "Cynco Labs"
+    type: repo
+    accessed: 2026-12-10
+    commit: "8d527e57164ee6581612178670234778b0a29440"
+    license: "MIT"
+    stars: 6
+    last_push: "2026-07-09T14:07:06Z"
+    maintenance: stale
+    status: verified
+    evidence_type: "gh api metadata + tree + README"
+    confidence: high
+    reusable: "Folder of bank statements -> Beancount books -> trial balance pipeline; CLI npx @cynco/accounting-skills extract/classify/post/tb; skills cold-start-interview, jurisdiction-scaffold, skills-qa, adjusted-trial-balance; hard gates pattern"
+    limits: "Malaysia MPERS focus; low adoption; depends on Beancount/Fava."
+    decision: reference
+  
+  - id: SRC-G-012
+    name: "Receiptor-AI/bookkeeping-skills"
+    url: "https://github.com/Receiptor-AI/bookkeeping-skills"
+    publisher: "Receiptor AI"
+    type: repo
+    accessed: 2026-12-10
+    commit: "4499ddeb2dee6c77880aeb24387a92df32d55f90"
+    license: "MIT"
+    stars: 14
+    last_push: "2026-11-18T05:15:37Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + tree + README"
+    confidence: high
+    reusable: "Skills receipt-processing, expense-categorization, bank-reconciliation, monthly-close, bookkeeping-setup, depreciation-assets; jurisdictions/ folder model (general rules in skills, country rules in jurisdictions/<cc>.md; stop and ask when jurisdiction unknown) - good pattern for adding jurisdictions/vn.md"
+    limits: "Only US baseline jurisdiction; README contains vendor marketing CTAs."
+    decision: adapt
+  
+  - id: SRC-G-013
+    name: "tidyflowhq/accounting-firm-skills"
+    url: "https://github.com/tidyflowhq/accounting-firm-skills"
+    publisher: "Tidyflow"
+    type: repo
+    accessed: 2026-12-10
+    commit: "49e3171478459879b590eb474e4d63d2f25141a2"
+    license: "MIT"
+    stars: 0
+    last_push: "2026-08-06T01:49:49Z"
+    maintenance: stale
+    status: verified
+    evidence_type: "gh api metadata + tree + README"
+    confidence: high
+    reusable: "Client-service skills: document-chasing, client-status-update, new-client-onboarding, engagement-letter, proposal-writing, price-increase-letter, tax-season comms; dual-format idea (installable SKILL.md + copy-paste body for ChatGPT)"
+    limits: "Firm practice-management angle, US tax season; zero stars."
+    decision: reference
+  
+  - id: SRC-G-014
+    name: "ph4mHoa/awesome-quickbooks-ai"
+    url: "https://github.com/ph4mHoa/awesome-quickbooks-ai"
+    publisher: "ph4mHoa"
+    type: repo
+    accessed: 2026-12-10
+    commit: "91e21b138f2604688f53e5f58d886648037702ef"
+    license: "CC0-1.0"
+    stars: 1
+    last_push: "2026-10-21T07:00:37Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + README"
+    confidence: high
+    reusable: "Awesome-list structure for accounting AI: legend by tool kind (skills, MCP servers, CLIs, starter kits, SDKs, hosted), 'links checked on <date>' practice"
+    limits: "QuickBooks-only scope; not used in Vietnam."
+    decision: reference
+  
+  - id: SRC-G-015
+    name: "Docling"
+    url: "https://github.com/docling-project/docling"
+    publisher: "docling-project (LF AI & Data; originally IBM Research)"
+    type: repo
+    accessed: 2026-12-10
+    commit: "2e82b1c6aab278082210611e7ce1dbdf6429c854"
+    license: "MIT"
+    stars: 71771
+    last_push: "2026-12-10T09:18:37Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + README"
+    confidence: high
+    reusable: "Parse PDF/DOCX/XLSX/HTML/images/email to Markdown or lossless JSON with OCR for scanned PDFs - converting invoices, bank statements, contracts before skill processing"
+    limits: "Vietnamese OCR quality not verified; heavy Python deps; e-invoice XML is better parsed directly."
+    decision: adopt
+  
+  - id: SRC-G-016
+    name: "PaddleOCR"
+    url: "https://github.com/PaddlePaddle/PaddleOCR"
+    publisher: "PaddlePaddle (Baidu)"
+    type: repo
+    accessed: 2026-12-10
+    commit: "5cf92330404ea5860077b488557bdce2268e980e"
+    license: "Apache-2.0"
+    stars: 94139
+    last_push: "2026-12-03T07:14:18Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + docs/version3.x/algorithm/PP-OCRv5/PP-OCRv5_multi_languages.en.md"
+    confidence: high
+    reusable: "Vietnamese supported: language code vi listed; latin_PP-OCRv5_mobile_rec model covers Vietnamese. OCR for scanned paper receipts / photos of invoices."
+    limits: "Diacritic accuracy on Vietnamese receipts not benchmarked here; requires PaddlePaddle runtime."
+    decision: adopt
+  
+  - id: SRC-G-017
+    name: "openpyxl documentation"
+    url: "https://openpyxl.readthedocs.io/en/stable/"
+    publisher: "openpyxl project (Eric Gazoni, Charlie Clark)"
+    type: docs
+    accessed: 2026-12-10
+    license: "MIT"
+    maintenance: stale
+    status: verified
+    evidence_type: "WebFetch of stable docs index"
+    confidence: medium
+    reusable: "Read/write xlsx/xlsm/xltx/xltm - generate bang ke, so sach, Excel templates for HTKK/MISA import"
+    limits: "Docs page shows 3.1.3 generated 2024-05-29 and lists Python 3.6-3.9 (out of date); install defusedxml for XML attack protection; formula evaluation not covered on that page (known: does not calculate formulas)."
+    decision: adopt
+  
+  - id: SRC-G-018
+    name: "pandas"
+    url: "https://github.com/pandas-dev/pandas"
+    publisher: "pandas-dev (NumFOCUS)"
+    type: repo
+    accessed: 2026-12-10
+    commit: "d1724c6569d882790fee4e1f692f2d18107b756b"
+    license: "BSD-3-Clause"
+    stars: 50819
+    last_push: "2026-12-10T00:50:26Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata"
+    confidence: high
+    reusable: "Tabular joins/groupby for reconciliation (sao ke ngan hang vs so quy, cong no 131/331), aggregation of invoice lists, read_excel/to_excel"
+    limits: "Generic library; VND rounding and date-format (dd/mm/yyyy) handling must be explicit in scripts."
+    decision: adopt
+  
+  - id: SRC-G-019
+    name: "Google Workspace for Developers"
+    url: "https://developers.google.com/workspace"
+    publisher: "Google"
+    type: docs
+    accessed: 2026-12-10
+    license: "n/a (APIs under Google ToS)"
+    maintenance: active
+    status: partial
+    evidence_type: "WebFetch of landing page"
+    confidence: medium
+    reusable: "Workspace MCP servers (Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat, Tasks), Google Workspace CLI with packaged agent skills, Apps Script custom Sheets formulas, Drive/Gmail APIs - for shops keeping books in Google Sheets"
+    limits: "Landing page only; Sheets API and MCP server details/pricing not verified; some features Developer Preview."
+    decision: reference
+  
+  - id: SRC-G-020
+    name: "n8n"
+    url: "https://github.com/n8n-io/n8n"
+    publisher: "n8n GmbH"
+    type: repo
+    accessed: 2026-12-10
+    commit: "182c7c04b0e64df8d03c3d4f752489a74517007d"
+    license: "Sustainable Use License (fair-code, not OSI); .ee. files under n8n Enterprise License (GitHub SPDX NOASSERTION)"
+    stars: 213634
+    last_push: "2026-12-10T09:34:11Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + LICENSE.md content"
+    confidence: high
+    reusable: "Workflow automation to schedule e-invoice download, push to Sheets, trigger reconciliation"
+    limits: "Sustainable Use License restricts commercial redistribution/hosting; do not vendor code into an MIT repo; link only."
+    decision: reference
+  
+  - id: SRC-G-021
+    name: "ERPNext"
+    url: "https://github.com/frappe/erpnext"
+    publisher: "Frappe Technologies"
+    type: repo
+    accessed: 2026-12-10
+    commit: "f97a077604b7f8ebf1f44ab850dde26e7c84bc50"
+    license: "GPL-3.0"
+    stars: 42030
+    last_push: "2026-12-10T09:21:59Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + tree grep"
+    confidence: high
+    reusable: "Reference double-entry ERP data model (GL Entry, Sales/Purchase Invoice, Stock Ledger) for retail"
+    limits: "GPL-3.0 (no code copying into permissive repo); no Vietnam-named localization files found in develop tree."
+    decision: reference
+  
+  - id: SRC-G-022
+    name: "Odoo"
+    url: "https://github.com/odoo/odoo"
+    publisher: "Odoo S.A."
+    type: repo
+    accessed: 2026-12-10
+    commit: "c136c5a7bb737bf033146bc89a7639a723040ba9"
+    license: "LGPL-3.0 (Community; GitHub SPDX NOASSERTION)"
+    stars: 56417
+    last_push: "2026-12-10T09:27:12Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + LICENSE + addons listing on branch 20.0"
+    confidence: high
+    reusable: "Vietnam localization addons on 20.0: l10n_vn, l10n_vn_edi_viettel, l10n_vn_edi_viettel_pos, l10n_vn_edi_viettel_stock - reference for VN chart of accounts and Viettel S-Invoice e-invoice integration incl. POS"
+    limits: "LGPL; enterprise features excluded; chart-of-accounts version (TT200 vs TT133/TT99) not verified here."
+    decision: reference
+  
+  - id: SRC-G-023
+    name: "Beancount"
+    url: "https://github.com/beancount/beancount"
+    publisher: "Martin Blais / beancount"
+    type: repo
+    accessed: 2026-12-10
+    commit: "a8dfa67d85d93412a5873844789f7b619f9132e1"
+    license: "GPL-2.0"
+    stars: 6299
+    last_push: "2026-12-04T02:50:13Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata"
+    confidence: high
+    reusable: "Plain-text double-entry ledger as a verifiable output format for agent bookkeeping (used by cynco-labs pipeline)"
+    limits: "GPL-2.0; unfamiliar to Vietnamese accountants who work in Excel/MISA."
+    decision: defer
+  
+  - id: SRC-G-024
+    name: "Fava"
+    url: "https://github.com/beancount/fava"
+    publisher: "beancount"
+    type: repo
+    accessed: 2026-12-10
+    commit: "bcf44b202dfcd693c2783dec69d02a626a46f67f"
+    license: "MIT"
+    stars: 2635
+    last_push: "2026-12-07T18:41:20Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata"
+    confidence: high
+    reusable: "Web UI for Beancount ledgers (balance sheet, income statement, journal)"
+    limits: "Only useful if Beancount is adopted."
+    decision: defer
+  
+  - id: SRC-G-025
+    name: "XeroAPI/xero-mcp-server"
+    url: "https://github.com/XeroAPI/xero-mcp-server"
+    publisher: "Xero"
+    type: repo
+    accessed: 2026-12-10
+    commit: "fb4a4bb88e7095e99830314a517adae6bc58ffc2"
+    license: "MIT"
+    stars: 401
+    last_push: "2026-11-10T01:23:24Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + README tool list"
+    confidence: high
+    reusable: "Tool naming/shape for accounting MCP: list-accounts, list-invoices, list-trial-balance, list-profit-and-loss, list-report-balance-sheet, list-aged-receivables-by-contact, list-bank-transactions, create-invoice, create-manual-journal, create-payment; granular OAuth scopes (SCOPES_V2 from 2026-04-29)"
+    limits: "Xero not common in Vietnam; design reference only."
+    decision: reference
+  
+  - id: SRC-G-026
+    name: "intuit/quickbooks-online-mcp-server"
+    url: "https://github.com/intuit/quickbooks-online-mcp-server"
+    publisher: "Intuit"
+    type: repo
+    accessed: 2026-12-10
+    commit: "e63ce78332b6b583711cf03844888a5b0fbd0ef7"
+    license: "Apache-2.0"
+    stars: 468
+    last_push: "2026-12-08T22:25:38Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + README"
+    confidence: high
+    reusable: "145 tools across 29 entities; safety flags QUICKBOOKS_DISABLE_WRITE/UPDATE/DELETE (read tools always on) - good pattern for a read-only-by-default VN accounting MCP; manifest sync check in CI"
+    limits: "QuickBooks not used in Vietnam; design reference only."
+    decision: reference
+  
+  - id: SRC-G-027
+    name: "cuongtranba/vietnam-accounting-skills (ke-toan-vn)"
+    url: "https://github.com/cuongtranba/vietnam-accounting-skills"
+    publisher: "cuongtranba"
+    type: repo
+    accessed: 2026-12-10
+    commit: "362534219b999a26201a90d843a0ad8879ba0c06"
+    license: "MIT"
+    stars: 2
+    last_push: "2026-11-16T03:51:23Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + tree + skills/ke-toan-vn/SKILL.md"
+    confidence: high
+    reusable: "Single skill ke-toan-vn layered on xlsx/pdf/docx skills: e-invoice XML/PDF extraction per QD 1450/QD-TCT (doc_hoa_don.py), reconciliation (doi_chieu.py), Excel normalisation (chuan_hoa.py), HTKK bang ke, recurring monthly workflows (quy_trinh.py); mentions TT 99/2025 replacing TT 200 from FY2026; evals/ with CI, audit evidence folder"
+    limits: "Very low adoption; legal claims (TT 99/2025, ND 214/2025) need independent check; also covers tender evaluation (out of scope)."
+    decision: adapt
+  
+  - id: SRC-G-028
+    name: "mochistudio-vn/kitviet (Kit Viet)"
+    url: "https://github.com/mochistudio-vn/kitviet"
+    publisher: "Mochi Studio"
+    type: repo
+    accessed: 2026-12-10
+    commit: "06b3d8b47f2789fd3330b8007a7f24d0dc6e806b"
+    license: "MIT"
+    stars: 25
+    last_push: "2026-11-30T03:24:03Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + tree + README"
+    confidence: high
+    reusable: "Vietnamese skill names and workflows; ke-toan/ kit has ~30 skills: doi-chieu-cong-no, doi-chieu-so-phu-ngan-hang, goi-y-dinh-khoan, kiem-tra-hoa-don-dau-vao, chuan-bi-to-khai-gtgt, ho-kinh-doanh-ke-khai-thue, lich-han-nop-thue, tinh-luong-thue-tncn-bhxh, day-chuyen-khoa-so-thang, du-bao-dong-tien-13-tuan; ban-hang-online/ kit: bao-cao-doanh-so-sku, ke-hoach-nhap-hang-ton-kho; agent role pattern (thu thap / thuc thi / gac cong / dieu phoi)"
+    limits: "1460 SKILL.md files across 20 professions (breadth over depth); legal accuracy unverified; potential overlap/competitor."
+    decision: reference
+  
+  - id: SRC-G-029
+    name: "diginno-net/opc-vn-business-law"
+    url: "https://github.com/diginno-net/opc-vn-business-law"
+    publisher: "Diginno"
+    type: repo
+    accessed: 2026-12-10
+    commit: "648d14f9b0e4ddf7657146592d248fcf5ecb65e1"
+    license: "Custom: content CC-BY-4.0 (attribution 'Diginno - opc-vn-business-law' + keep disclaimer), scripts/ MIT; GitHub SPDX NOASSERTION"
+    stars: 120
+    last_push: "2026-12-07T11:02:37Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + root listing + LICENSE + README"
+    confidence: high
+    reusable: "Vietnamese legal/tax/accounting reference skill for one-person businesses and ho kinh doanh (business model choice, ho kinh doanh -> company), period-correct regulation lookup, DISCLAIMER.md, evals/ and tests/"
+    limits: "Reference, not advice; CC-BY requires attribution if content reused."
+    decision: reference
+  
+  - id: SRC-G-030
+    name: "fanha99/odoo-ce-vas"
+    url: "https://github.com/fanha99/odoo-ce-vas"
+    publisher: "fanha99"
+    type: repo
+    accessed: 2026-12-10
+    commit: "2f2ad540daa3fe7474526eb90b335dcc243a1293"
+    license: "AGPL-3.0"
+    stars: 6
+    last_push: "2026-10-22T15:54:17Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + README"
+    confidence: medium
+    reusable: "VAS report layouts: bang can doi so phat sinh (131/331 by partner), so nhat ky chung S03a-DNN, so cai S03b-DNN, l10n_vn_tt133 chart of accounts (TT 133/2016) - reference for output templates"
+    limits: "AGPL-3.0 - reference layouts only, do not copy code."
+    decision: reference
+  
+  - id: SRC-G-031
+    name: "dieutx/hddt-downloader-windows"
+    url: "https://github.com/dieutx/hddt-downloader-windows"
+    publisher: "dieutx"
+    type: repo
+    accessed: 2026-12-10
+    commit: "aea30823b336d2d3208349a3090d07bfa1f69b81"
+    license: "none declared"
+    stars: 5
+    last_push: "2026-10-29T00:53:49Z"
+    maintenance: active
+    status: partial
+    evidence_type: "gh api metadata + README"
+    confidence: medium
+    reusable: "Downloads purchase/sales e-invoice XML from hoadondientu.gdt.gov.vn and exports Excel (template from dieutx/TaiHoaDonDienTu); offline 'XML co san -> Excel' mode - shows the input format Vietnamese accountants already have"
+    limits: "No license (all rights reserved by default); automates GDT login with CAPTCHA reading - legal/ToS risk; link only."
+    decision: reference
+  
+  - id: SRC-G-032
+    name: "ryanduguid/australian-accounting-skills"
+    url: "https://github.com/ryanduguid/australian-accounting-skills"
+    publisher: "ryanduguid"
+    type: repo
+    accessed: 2026-12-10
+    commit: "a2a1192a6e07806bffe73a1ea0241e95e9b7c0fe"
+    license: "Apache-2.0"
+    stars: 26
+    last_push: "2026-12-10T09:32:26Z"
+    maintenance: active
+    status: verified
+    evidence_type: "gh api metadata + tree + README badges"
+    confidence: high
+    reusable: "Country-prefixed naming (au-*) across 125 skills with primary-source citations and CI verify/CodeQL - model for vn-* naming and source discipline"
+    limits: "Australia-specific content."
+    decision: reference
+  
+  - id: SRC-G-033
+    name: "kylin985ti/china-accounting-skills"
+    url: "https://github.com/kylin985ti/china-accounting-skills"
+    publisher: "kylin985ti"
+    type: repo
+    accessed: 2026-12-10
+    commit: "9ace803b6fae661a1f391619fd161d249de1eaca"
+    license: "MIT"
+    stars: 106
+    last_push: "2026-08-25T05:39:08Z"
+    maintenance: stale
+    status: verified
+    evidence_type: "gh api metadata + tree + README"
+    confidence: high
+    reusable: "25 skills by size tier (small-enterprise standard -> CAS) in business/ (accounting-framework, balance-sheet, cash-flow) and audit/ (inventory-audit, revenue-audit, materiality) - structure analogous to VN TT133 vs TT200/TT99 split"
+    limits: "Chinese standards; content not transferable."
+    decision: reference
+  
+  - id: SRC-G-034
+    name: "cynco-labs/skills (Malaysian accounting skill)"
+    url: "https://github.com/cynco-labs/skills"
+    publisher: "Cynco Labs"
+    type: repo
+    accessed: 2026-12-10
+    commit: "3a6bd212638b8f3e1a79cfefd4225e8fad5fdaae"
+    license: "unverified (GitHub NOASSERTION; LICENSE file not readable via contents API)"
+    stars: 17
+    last_push: "2026-03-24T06:37:07Z"
+    maintenance: stale
+    status: partial
+    evidence_type: "gh api metadata + README"
+    confidence: medium
+    reusable: "8-phase engagement pipeline: bank statements -> accrual financial statements, working papers, tax computation"
+    limits: "License unclear; superseded by cynco-labs/ai-accounting-skills."
+    decision: defer
+  
+  - id: SRC-G-035
+    name: "elcukro/bank-mcp"
+    url: "https://github.com/elcukro/bank-mcp"
+    publisher: "elcukro"
+    type: repo
+    accessed: 2026-12-10
+    commit: "c6abad503b1ecec47e80108ef8d0c614da0f4de5"
+    license: "MIT"
+    stars: 56
+    last_push: "2026-05-23T13:55:17Z"
+    maintenance: stale
+    status: verified
+    evidence_type: "gh api metadata + README"
+    confidence: medium
+    reusable: "Read-only-by-design bank MCP (no transfers) - safety pattern"
+    limits: "Providers Plaid/Teller/Enable Banking/Tink - US/EU only, no Vietnamese banks."
+    decision: reference
+  
+  - id: SRC-G-036
+    name: "Openroadvietnam/openaccounting"
+    url: "https://github.com/Openroadvietnam/openaccounting"
+    publisher: "Sao Tien Phong (via Openroadvietnam)"
+    type: repo
+    accessed: 2026-12-10
+    commit: "479f563ab9da0fc0f57728496f9b5d7ba94a4c8a"
+    license: "AGPL-3.0"
+    stars: 29
+    last_push: "2015-05-05T03:31:07Z"
+    maintenance: stale
+    status: deprecated
+    evidence_type: "gh api metadata + README"
+    confidence: high
+    reusable: "Historical note only: early open-source Vietnamese accounting software (NodeJS/MongoDB/AngularJS, 0.0.1 beta)"
+    limits: "No activity since 2015."
+    decision: defer
+  # ---- vietnam ----
+  
+  
+  - id: SRC-VN-001
+    name: Cổng tra cứu hóa đơn điện tử (Cục Thuế)
+    url: https://hoadondientu.gdt.gov.vn
+    publisher: Cục Thuế (Bộ Tài chính)
+    type: official-portal
+    accessed: 2026-12-10
+    issued: null
+    effective_from: null
+    effective_to: null
+    status: verified
+    applies_to: [e-invoice lookup, download invoice XML, invoice data of buyer/seller]
+    notes: >
+      HTTP 200 on 2026-12-10. SPA; lookup by MST/KHHDon/SHDon; logged-in users can list/download
+      purchase and sales invoices (XML). Needs taxpayer account (MST + password) for bulk lists;
+      no public documented API (any scraping is unofficial). Recommended viewer for invoice XML
+      (iTaxViewer reads tax returns only, not invoice XML — per thuvienphapluat Q&A).
+    confidence: high
+  
+  - id: SRC-VN-002
+    name: Thuế điện tử (eTax) — khai, nộp thuế doanh nghiệp
+    url: https://thuedientu.gdt.gov.vn
+    publisher: Cục Thuế
+    type: official-portal
+    accessed: 2026-12-10
+    issued: null
+    effective_from: null
+    effective_to: null
+    status: verified
+    applies_to: [tax return filing (XML via HTKK/iTaxViewer), e-payment]
+    notes: >
+      HTTP 200, redirects to /etaxnnt/EstablishSession. Requires taxpayer login + digital signature.
+      No public API.
+    confidence: high
+  
+  - id: SRC-VN-003
+    name: Cơ sở dữ liệu quốc gia về văn bản pháp luật
+    url: https://vbpl.vn
+    publisher: Bộ Tư pháp
+    type: official-portal
+    accessed: 2026-12-10
+    issued: null
+    effective_from: null
+    effective_to: null
+    status: verified
+    applies_to: [legal text, validity status]
+    notes: >
+      HTTP 200. Search result showed MOF-section status data can lag (Luật QLT 108/2025 shown as
+      "Chưa có hiệu lực" in a cached listing). Cross-check status with congbao/vanban.chinhphu.vn.
+    confidence: high
+  
+  - id: SRC-VN-004
+    name: Công báo Chính phủ
+    url: https://congbao.chinhphu.vn
+    publisher: Văn phòng Chính phủ
+    type: official-portal
+    accessed: 2026-12-10
+    issued: null
+    effective_from: null
+    effective_to: null
+    status: verified
+    applies_to: [official gazette text (PDF), e.g. Luật 48/2024/QH15, TT 99/2025, TT 91/2026]
+    notes: >
+      HTTP 200. Gazette confirms TT 99/2025/TT-BTC in Công báo số 1567+1568 ngày 16/11/2025;
+      TT 91/2026 at https://congbao.chinhphu.vn/van-ban/thong-tu-so-91-2026-tt-btc-470171/67424.htm ;
+      Luật 48/2024 PDF https://congbao.chinhphu.vn/tai-ve-van-ban-so-48-2024-qh15-43576-53720?format=pdf
+    confidence: high
+  
+  - id: SRC-VN-005
+    name: Hệ thống văn bản Chính phủ
+    url: https://vanban.chinhphu.vn
+    publisher: Văn phòng Chính phủ
+    type: official-portal
+    accessed: 2026-12-10
+    issued: null
+    effective_from: null
+    effective_to: null
+    status: verified
+    applies_to: [decree/circular metadata + signed PDF]
+    notes: >
+      HTTP 200. NĐ 254/2026 page docid=218689 gives metadata + signed PDF
+      (https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/254-ndcp.signed.pdf — scanned, no text layer).
+      TT 91/2026 page docid=219006.
+    confidence: high
+  
+  - id: SRC-VN-006
+    name: Bộ Tài chính (portal + Hỏi đáp chính sách tài chính)
+    url: https://mof.gov.vn
+    publisher: Bộ Tài chính
+    type: official-portal
+    accessed: 2026-12-10
+    issued: null
+    effective_from: null
+    effective_to: null
+    status: verified
+    applies_to: [policy Q&A (portal.mof.gov.vn/hoidapcstc), circulars]
+    notes: >
+      HTTP 200. Q&A pages cite TT 99/2025 Điều 31 khoản 1 (effective 01/01/2026, FY starting on/after).
+      gdt.gov.vn also reachable (200).
+    confidence: high
+  
+  - id: SRC-VN-007
+    name: MISA Developer Portal / meInvoice API docs
+    url: https://developer.misa.vn
+    publisher: MISA JSC
+    type: vendor-api
+    accessed: 2026-12-10
+    issued: null
+    effective_from: null
+    effective_to: null
+    status: partial
+    applies_to: [MISA AMIS kế toán, meInvoice integration]
+    notes: >
+      developer.misa.vn HTTP 200 but JS-rendered (no readable content via fetch). doc.meinvoice.vn
+      returned HTTP 451 from this network. Secondary (meinvoice.vn, helpact.misa.vn): meInvoice exposes a
+      RESTful JSON API, test env testapp.meinvoice.vn; requires an active meInvoice service account;
+      AMIS kế toán has an "allow push data via API" toggle under Kết nối ứng dụng. Auth scheme and
+      partner-approval process NOT confirmed.
+    confidence: low
+  
+  - id: SRC-VN-008
+    name: Tingee Open API (HENO) — VA, IPN webhook
+    url: https://developers.tingee.vn
+    publisher: HENO / Tingee
+    type: vendor-api
+    accessed: 2026-12-10
+    issued: null
+    effective_from: null
+    effective_to: null
+    status: verified
+    applies_to: [bank transaction notifications via virtual accounts (VA), QR payments]
+    notes: >
+      Webhook page http://developers.tingee.vn/docs/webhook/webhook-payment-callback/ .
+      Headers: Content-Type application/json; x-request-id (UUID); x-request-timestamp
+      (yyyyMMddHHmmssSSS, UTC+7); x-signature = hex HMAC-SHA512(secret token,
+      "${requestTimestamp}:${JSON.stringify(body)}") (docs/webhook-ipn).
+      Body: clientId, transactionCode, amount (number), content (absent for VietinBank), bank,
+      accountNumber, vaAccountNumber, transactionDate (yyyyMMddHHmmss), type (credit|debit; default credit),
+      additionalData[] (e.g. billId). Event types: PAYMENT_SUCCESS, DEEPLINK_RETURN, DIRECT_DEBIT_RESULT.
+      Reply HTTP 200; retries at 30s, 2m, 10m, 1h, 6h. Dedupe on transactionId/orderId (docs wording;
+      payload field is transactionCode — inconsistency, check). VA notify registration
+      (docs/banking/register-notify) needs vaAccountNumber + bankBin, some banks (e.g. ACB) need OTP confirm.
+      Requires partner clientId + secret (partner onboarding with Tingee); UAT host uat-open-api.tingee.vn.
+    confidence: medium
+  
+  - id: SRC-VN-009
+    name: SePay Webhooks
+    url: https://developer.sepay.vn/en/sepay-webhooks/tich-hop-webhook
+    publisher: SePay
+    type: vendor-api
+    accessed: 2026-12-10
+    issued: null
+    effective_from: null
+    effective_to: null
+    status: verified
+    applies_to: [bank transaction notifications (in/out)]
+    notes: >
+      POST JSON fields: id (int, stable across retries — dedupe key), gateway (bank name),
+      transactionDate ("YYYY-MM-DD HH:mm:ss" VN time), accountNumber, subAccount (matched VA or ""),
+      code (string|null, payment code by configured prefix), content (transfer memo),
+      transferType ("in"|"out"), description, transferAmount (int VND, always positive),
+      accumulated (balance after, 0 if unsupported), referenceCode (may be empty).
+      Auth (https://developer.sepay.vn/en/sepay-webhooks/xac-thuc): API key header
+      "Authorization: Apikey <KEY>"; or HMAC-SHA256 with X-SePay-Signature: "sha256=<hex>" over
+      "{timestamp}.{raw_body}" + X-SePay-Timestamp (unix seconds; reject drift > 5 min); or OAuth2
+      client_credentials → "Authorization: Bearer <token>". Success = HTTP 200/201 with body exactly
+      {"success": true} within 30 s; otherwise retried. IP allowlist at /en/dia-chi-ip (not read).
+      Needs a SePay company account (self-signup; no partner approval found).
+    confidence: high
+  
+  - id: SRC-VN-010
+    name: Casso Flow Open API v3 + webhook
+    url: https://flow.casso.vn/docs/v3/webhook/thiet-lap-webhook-thu-cong/
+    publisher: Casso
+    type: vendor-api
+    accessed: 2026-12-10
+    issued: null
+    effective_from: null
+    effective_to: null
+    status: partial
+    applies_to: [bank transaction notifications, transaction listing API]
+    notes: >
+      V3 current ("Đang dùng"); V2 supported until 31/12/2026; V1 old. Base https://openapi.casso.vn/flow/v3 ;
+      API auth: app_id + app_secret (Casso Open Platform app) → JWT (~15 min) as "Authorization: Bearer".
+      Webhook V2/V3 payload: {error, data:{id, reference, description, amount, runningBalance,
+      transactionDateTime, accountNumber, bankName, bankAbbreviation, virtualAccountNumber,
+      virtualAccountName, counterAccountName, counterAccountNumber, counterAccountBankId,
+      counterAccountBankName}} (V3 says JSON format unchanged from V2).
+      V1 legacy: {error, data:[{id, tid, description, amount, cusum_balance, when, bank_sub_acc_id,
+      subAccId, bankName, bankAbbreviation, virtualAccount, virtualAccountName, corresponsiveName,
+      corresponsiveAccount, corresponsiveBankId, corresponsiveBankName}]}.
+      Signature: V2 signed with per-webhook Security key, verification sample repo
+      "casso-webhook-v2-verify-signature" — header name and algorithm NOT stated on page (UNVERIFIED).
+      Reply 200 within 5 s; strict mode needs {"success":1|true}. Retries 24h (Fibonacci, max 17),
+      then PAUSED → DISABLE after 7 days. Account self-signup.
+    confidence: medium
+  
+  - id: SRC-VN-011
+    name: Shopee Open Platform
+    url: https://open.shopee.com
+    publisher: Shopee
+    type: vendor-api
+    accessed: 2026-12-10
+    issued: null
+    effective_from: null
+    effective_to: null
+    status: partial
+    applies_to: [orders, products, logistics, returns for Shopee sellers]
+    notes: >
+      HTTP 200 (JS app). From third-party guides only: developer registration + verification, create app →
+      partner_id/partner_key (sandbox first), go-live requires Shopee review/approval; sellers authorize
+      via OAuth-style shop auth; v2 calls signed HMAC-SHA256. Vietnam-specific requirements not confirmed.
+    confidence: low
+  
+  - id: SRC-VN-012
+    name: TikTok Shop Partner Center
+    url: https://partner.tiktokshop.com
+    publisher: TikTok Shop
+    type: vendor-api
+    accessed: 2026-12-10
+    issued: null
+    effective_from: null
+    effective_to: null
+    status: partial
+    applies_to: [orders, products, finance for TikTok Shop sellers]
+    notes: >
+      HTTP 200 (JS app). Partner Center is market-specific; register as app developer (ISV) or seller
+      developer; app review required (US/UK > 3 weeks per a third-party guide). VN timeline unconfirmed.
+    confidence: low
+  
+  - id: SRC-VN-013
+    name: Lazada Open Platform
+    url: https://open.lazada.com
+    publisher: Lazada
+    type: vendor-api
+    accessed: 2026-12-10
+    issued: null
+    effective_from: null
+    effective_to: null
+    status: unverified
+    applies_to: [orders, products for Lazada sellers]
+    notes: >
+      HTTP 200 but JS-rendered; doc pages returned only the title. App categories / approval process for
+      Vietnam NOT confirmed — read in a browser before relying on it.
+    confidence: low
+  
+  
+  - id: SRC-VN-020
+    name: Thông tư 99/2025/TT-BTC — Hướng dẫn Chế độ kế toán doanh nghiệp
+    url: https://congbao.chinhphu.vn/cong-bao/cong-bao-so-1567-1568-ngay-16-11-2025-46531.htm
+    publisher: Bộ Tài chính
+    type: law
+    accessed: 2026-12-10
+    issued: 2025-10-27
+    effective_from: 2026-01-01
+    effective_to: null
+    status: verified
+    applies_to: [enterprise accounting regime (replaces TT 200/2014), FY starting on/after 2026-01-01]
+    notes: >
+      Gazette Công báo 1567+1568 (16/11/2025). MOF Q&A (portal.mof.gov.vn/hoidapcstc/home/cthoidap/162338)
+      quotes Điều 31 khoản 1: effective 01/01/2026, applies to FY beginning on/after that date
+      (FY 01/07–30/06 → from 01/07/2026). Replaces TT 200/2014/TT-BTC; secondary sources say some TT200
+      content (e.g. SOE equitization accounting) remains until replaced — check Điều 31 text.
+      Chart of accounts in Phụ lục II (drops TK 161, 461); adds crypto-asset accounting guidance.
+    confidence: high
+  
+  - id: SRC-VN-021
+    name: Thông tư 133/2016/TT-BTC — Chế độ kế toán doanh nghiệp nhỏ và vừa (status)
+    url: https://thuvienphapluat.vn/ma-so-thue/phap-luat-thue/thong-tu-1332016-co-bi-thay-the-boi-thong-tu-582026-khong-225798.html
+    publisher: Bộ Tài chính
+    type: law
+    accessed: 2026-12-10
+    issued: 2016-08-26
+    effective_from: 2017-01-01
+    effective_to: null
+    status: partial
+    applies_to: [SME accounting regime]
+    notes: >
+      Still in force as of search date per secondary sources; partly amended by TT 46/2025/TT-BTC
+      (e.g. Điều 10). TT 58/2026/TT-BTC replaces only TT 132/2018 (micro-enterprises), not TT 133.
+      A replacement draft for TT 133 was reported 23/09/2026 (MISA) — NOT confirmed as issued.
+      Issue/effective dates (26/08/2016, 01/01/2017) are from memory, not re-verified here.
+      Do not confuse with an unrelated "Thông tư 133/2026/TT-BTC ngày 07/9/2026" (content unknown).
+    confidence: medium
+  
+  - id: SRC-VN-022
+    name: Nghị định 123/2020/NĐ-CP — Quy định về hóa đơn, chứng từ
+    url: https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Nghi-dinh-123-2020-ND-CP-hoa-don-chung-tu-445980.aspx
+    publisher: Chính phủ
+    type: law
+    accessed: 2026-12-10
+    issued: 2020-10-19
+    effective_from: 2022-07-01
+    effective_to: 2026-06-30
+    status: partial
+    applies_to: [invoices and documents until 30/06/2026]
+    notes: >
+      Issue date confirmed from text header (Google Docs copy). Effective 01/07/2022 from memory/secondary.
+      Replaced by NĐ 254/2026 from 01/07/2026 per EY (ey.com vi_vn, Bản tin Thuế 7/2026) and other
+      secondary sources; the official signed PDF is scanned so the replacement clause was not read directly.
+    confidence: medium
+  
+  - id: SRC-VN-023
+    name: Nghị định 70/2025/NĐ-CP — Sửa đổi NĐ 123/2020 về hóa đơn, chứng từ
+    url: https://thuvienphapluat.vn/documents/law.aspx?id=I%3DRjM09ERTTl
+    publisher: Chính phủ
+    type: law
+    accessed: 2026-12-10
+    issued: 2025-03-20
+    effective_from: 2025-06-01
+    effective_to: 2026-06-30
+    status: partial
+    applies_to: [invoice timing, error handling (Điều 19 rewrite; cancellation removed), third-party issuance]
+    notes: >
+      Dates agreed by thuvienphapluat, PwC, EY. Superseded with NĐ 123 by NĐ 254/2026 from 01/07/2026
+      (secondary: EY).
+    confidence: medium
+  
+  - id: SRC-VN-024
+    name: Thông tư 78/2021/TT-BTC — hướng dẫn hóa đơn, chứng từ
+    url: https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Circular-78-2021-TT-BTC-providing-guidance-on-Law-on-Tax-Administration-492057.aspx
+    publisher: Bộ Tài chính
+    type: law
+    accessed: 2026-12-10
+    issued: 2021-09-17
+    effective_from: 2022-07-01
+    effective_to: 2025-05-31
+    status: partial
+    applies_to: [e-invoice guidance; ký hiệu mẫu số / ký hiệu hóa đơn rules until 31/05/2025]
+    notes: >
+      Replaced by TT 32/2025 from 01/06/2025 (TT 32 Điều 12 quoted by thuvienphapluat). Effective
+      01/07/2022 from memory (not re-verified).
+    confidence: medium
+  
+  - id: SRC-VN-025
+    name: Thông tư 32/2025/TT-BTC — hướng dẫn hóa đơn, chứng từ (Luật QLT, NĐ 123, NĐ 70)
+    url: https://thuvienphapluat.vn/van-ban/thue-phi-le-phi/thong-tu-32-2025-tt-btc-huong-dan-thuc-hien-luat-quan-ly-thue-ve-hoa-don-chung-tu-659105.aspx
+    publisher: Bộ Tài chính
+    type: law
+    accessed: 2026-12-10
+    issued: 2025-05-31
+    effective_from: 2025-06-01
+    effective_to: 2026-06-30
+    status: partial
+    applies_to: [e-invoice guidance 01/06/2025–30/06/2026]
+    notes: >
+      Replaced by TT 91/2026 from 01/07/2026 per EY and luatvietnam. One source wrongly gives 01/07/2025
+      as effective date; majority + Điều 12 quote say 01/06/2025.
+    confidence: medium
+  
+  - id: SRC-VN-026
+    name: Nghị định 254/2026/NĐ-CP — hóa đơn điện tử, chứng từ điện tử (hướng dẫn Luật QLT 108/2025/QH15)
+    url: https://vanban.chinhphu.vn/?pageid=27160&docid=218689
+    publisher: Chính phủ
+    type: law
+    accessed: 2026-12-10
+    issued: 2026-06-30
+    effective_from: 2026-07-01
+    effective_to: null
+    status: verified
+    applies_to: [all e-invoices and e-documents from 01/07/2026]
+    notes: >
+      EXISTS. Official metadata: signer Nguyễn Văn Thắng, 30/06/2026, effective 01/07/2026; signed PDF
+      https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/254-ndcp.signed.pdf (scan). 5 chương, 45 điều,
+      1 phụ lục (baochinhphu/xaydungchinhsach). Replaces NĐ 123/2020 as amended by NĐ 70/2025 (EY — not
+      read in official text). HKD/CNKD with revenue > 1 tỷ/năm must use e-invoices with tax-authority code
+      or cash-register e-invoices connected to tax data (xaydungchinhsach.chinhphu.vn, 20/07/2026).
+      Explainer: Công văn 4831/CT-CS ngày 15/07/2026. Not to be confused with NĐ 254/2025 (đầu tư công)
+      or NĐ 255/2026 (giao dịch liên kết).
+    confidence: high
+  
+  - id: SRC-VN-027
+    name: Thông tư 91/2026/TT-BTC — hướng dẫn Luật QLT và NĐ 254/2026 về HĐĐT, chứng từ điện tử
+    url: https://vanban.chinhphu.vn/?pageid=27160&docid=219006
+    publisher: Bộ Tài chính
+    type: law
+    accessed: 2026-12-10
+    issued: 2026-06-30
+    effective_from: 2026-07-01
+    effective_to: null
+    status: verified
+    applies_to: [e-invoice registration, ký hiệu, error handling (Điều 10), adjustment/replacement]
+    notes: >
+      EXISTS. Official listing on vanban.chinhphu.vn and Công báo
+      (https://congbao.chinhphu.vn/van-ban/thong-tu-so-91-2026-tt-btc-470171/67424.htm). 5 chương, 25 điều,
+      5 phụ lục. Replaces TT 32/2025 (EY; luatvietnam) — not read in official text. One source
+      (lookuptax.com) gives a different signing date 28/07/2026 — disregard; official = 30/06/2026.
+      Điều 10: errors in name/address only → notify buyer (Mẫu 04/SS-HĐĐT); cash-register invoices and
+      sale of registrable assets → replacement invoice.
+    confidence: high
+  
+  - id: SRC-VN-028
+    name: Luật Thuế giá trị gia tăng số 48/2024/QH15
+    url: https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/luat48.pdf
+    publisher: Quốc hội
+    type: law
+    accessed: 2026-12-10
+    issued: 2024-11-26
+    effective_from: 2025-07-01
+    effective_to: null
+    status: verified
+    applies_to: [VAT rates 0% / 5% / 10%; non-taxable list]
+    notes: >
+      Công báo 1527+1528 ngày 29/12/2024. Guided by NĐ 181/2025/NĐ-CP and TT 69/2025/TT-BTC (MOF Q&A).
+      Amended by Luật 149/2025/QH15 (passed 11/12/2025, effective 01/01/2026: abolishes khoản 3 Điều 12
+      and điểm c khoản 9 Điều 15 — refund condition; HKD/CNKD revenue ≤ 500 triệu/năm not subject to VAT),
+      guided by NĐ 359/2025. Consolidated text: 12/VBHN-VPQH (2026)
+      https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/02/12-vbhn-vpqh.pdf . Luật 149 details from
+      secondary sources (thuvienphapluat, EY).
+    confidence: high
+  
+  - id: SRC-VN-029
+    name: Nghị quyết 204/2025/QH15 — giảm thuế GTGT (10% → 8%) + Nghị định 174/2025/NĐ-CP
+    url: https://hcc.nghean.gov.vn/tin-tong-hop/toan-van-nghi-quyet-so-204-2025-qh15-ve-giam-thue-gia-tri-gia-tang-2308.html
+    publisher: Quốc hội; Chính phủ
+    type: law
+    accessed: 2026-12-10
+    issued: 2025-06-17
+    effective_from: 2025-07-01
+    effective_to: 2026-12-31
+    status: verified
+    applies_to: [8% reduced VAT on most goods/services otherwise at 10%, with exclusions]
+    notes: >
+      Passed 17/06/2025; applies 01/07/2025–31/12/2026. Exclusions confirmed in sources: telecom,
+      finance/banking, securities (Điều 1 khoản 1); full exclusion list is in NĐ 174/2025 appendices —
+      NOT read here. Sugary drinks > 5g/100ml excluded from 01/01/2026. NĐ 174/2025/NĐ-CP
+      dated 30/06/2025 implements. NO extension beyond 31/12/2026 found as of 2026-12-10 → from
+      01/01/2027 back to 10% unless a new resolution is passed. Re-check in late Dec 2026.
+    confidence: high
+  
+  - id: SRC-VN-030
+    name: Bỏ thuế khoán hộ kinh doanh — NQ 198/2025/QH15 Điều 10; NĐ 68/2026/NĐ-CP; Luật QLT 108/2025/QH15
+    url: https://baochinhphu.vn/xoa-bo-thue-khoan-buoc-ngoat-minh-bach-hoa-nghia-vu-thue-102251024180544774.htm
+    publisher: Quốc hội; Chính phủ
+    type: law
+    accessed: 2026-12-10
+    issued: 2025-05-17
+    effective_from: 2026-01-01
+    effective_to: null
+    status: partial
+    applies_to: [hộ kinh doanh / cá nhân kinh doanh: lump-sum → self-declaration]
+    notes: >
+      NQ 198/2025/QH15 (17/05/2025, private-economy resolution) Điều 10: thuế khoán ends from 01/01/2026
+      (baochinhphu + thuvienphapluat). Lệ phí môn bài end date conflicts in sources (01/01/2026 vs
+      01/06/2026) — UNVERIFIED. NĐ 68/2026/NĐ-CP (05/03/2026, effective on signing, Điều 19) on tax policy
+      and administration for HKD/CNKD; amended by NĐ 141/2026/NĐ-CP (29/04/2026); TT 18/2026/TT-BTC
+      guides (Công văn 1410/CT-CS). Revenue ≤ 500 triệu/năm not subject to VAT/PIT (Luật 149/2025,
+      Luật TNCN 109/2025) — a 24/04/2026 report of the threshold being removed/raised to 1 tỷ is
+      UNVERIFIED. Luật QLT 108/2025/QH15: passed 10/12/2025, effective 01/07/2026 (Điều 52; some
+      provisions earlier — exact exceptions not confirmed).
+    confidence: medium
+  
+  
+  - id: SRC-VN-040
+    name: Quyết định 1450/QĐ-TCT — thành phần chứa dữ liệu nghiệp vụ HĐĐT và phương thức truyền nhận
+    url: https://luatvietnam.vn/thue/quyet-dinh-1450-qd-tct-bo-tai-chinh-210675-d1.html
+    publisher: Tổng cục Thuế
+    type: spec
+    accessed: 2026-12-10
+    issued: 2021-10-07
+    effective_from: 2021-10-07
+    effective_to: null
+    status: partial
+    applies_to: [XML schema of invoices (PBan 2.0.0), historical invoices 2022–2025]
+    notes: >
+      Signed by Đặng Ngọc Minh; replaced QĐ 635/QĐ-TCT (11/05/2020); amended by QĐ 1510/QĐ-TCT
+      (21/09/2022, which added 8% etc. to Phụ lục V per MISA). Element tables read via luatvietnam full
+      text (appendices not included there). SUPERSEDED in chain: 1450 → 1306/QĐ-CT (13/06/2025) →
+      1233/QĐ-CT (27/08/2026). Whether 1306 directly replaced 1450 was NOT confirmed (inferred).
+    confidence: medium
+  
+  - id: SRC-VN-041
+    name: Quyết định 1233/QĐ-CT — thành phần chứa dữ liệu nghiệp vụ hóa đơn, chứng từ điện tử (current)
+    url: https://hethongphapluat.com/quyet-dinh-1233-qd-ct-nam-2026-ve-quy-dinh-thanh-phan-chua-du-lieu-nghiep-vu-hoa-don-chung-tu-dien-tu-va-phuong-thuc-truyen-nhan-voi-co-quan-thue-do-cuc-truong-cuc-thue-ban-hanh.html
+    publisher: Cục Thuế (KT. Cục trưởng, Phó Cục trưởng Mai Sơn)
+    type: spec
+    accessed: 2026-12-10
+    issued: 2026-08-27
+    effective_from: 2026-08-27
+    effective_to: null
+    status: partial
+    applies_to: [current XML spec for invoices + e-documents; message versions 2.1.0 / 2.1.1]
+    notes: >
+      Decision body read verbatim (hethongphapluat): replaces QĐ 1306/QĐ-CT (13/06/2025). Transition:
+      tax system accepts PBan 2.1.0 AND 2.1.1 — 2.1.0 only until 31/12/2026; signatures DSig AND XAdES —
+      DSig only until 09/04/2027; tax system upgrade by 01/01/2027, signing by 10/04/2027.
+      Annex (Quy định) element tables are paywalled; appendix value lists read via luatvietnam
+      (https://luatvietnam.vn/thue/quyet-dinh-1233-qd-ct-2026-quy-dinh-thanh-phan-du-lieu-hoa-don-chung-tu-dien-tu-446016-d1.html)
+      through a summarising fetch — wording paraphrased, values exact. No official gdt/mof download found.
+    confidence: medium
+  
+  - id: SRC-VN-042
+    name: Thông báo 92/TB-TCT (19/03/2021) — khuyến nghị thành phần dữ liệu HĐĐT (TT 32/2011)
+    url: https://hethongphapluat.com/thong-bao-92-tb-tct-5564bc7eb9a4e3abce37c24c5a30d8cc.html
+    publisher: Tổng cục Thuế
+    type: spec
+    accessed: 2026-12-10
+    issued: 2021-03-19
+    effective_from: null
+    effective_to: null
+    status: partial
+    applies_to: [legacy pre-2022 XML; corroborates TChat 1–4, TSuat, TCHDon codes]
+    notes: Non-binding recommendation; same tag naming. Used only as corroboration.
+    confidence: medium
+  
+  - id: SRC-VN-043
+    name: Viettel S-Invoice — Tài liệu hướng dẫn thiết kế mẫu hóa đơn 2.0 (6/2024)
+    url: https://docs.google.com/document/d/1PpE48Z-C64RTpZEfJlrh88uPJvuMYio2/export?format=pdf
+    publisher: Viettel (vendor)
+    type: spec
+    accessed: 2026-12-10
+    issued: 2024-06
+    effective_from: null
+    effective_to: null
+    status: partial
+    applies_to: [mapping vendor fields ↔ TCT XPaths; TSuat values in practice]
+    notes: >
+      Vendor doc (not official). Gives full XPaths e.g. DLHDon/TTChung/TTHDLQuan/TCHDon,
+      DLHDon/NDHDon/TToan/THTTLTSuat/LTSuat, TTKhac/TTin[TTruong=...]/DLieu, DSLPhi/LPhi[TLPhi]/TPhi;
+      TSuat list 0%,5%,10%,KCT,KKKNT,KHAC:AB.CD% plus 8% handling; uses TChat=5 in templates.
+    confidence: medium
+  
+  - id: SRC-VN-044
+    name: MISA meInvoice — KCT và KKKNT là gì (06/10/2026)
+    url: https://www.meinvoice.vn/?p=40559
+    publisher: MISA (vendor)
+    type: spec
+    accessed: 2026-12-10
+    issued: 2026-10-06
+    effective_from: null
+    effective_to: null
+    status: partial
+    applies_to: [TSuat value list under QĐ 1233]
+    notes: >
+      Lists TSuat: 0%, 5%, 8%, 10%, KCT, KKKNT, KHAC:AB.CD%, CTTC, KTPVDC, KTGTT citing Phụ lục V QĐ 1233/QĐ-CT.
+      Matches luatvietnam read of the appendix.
+    confidence: medium

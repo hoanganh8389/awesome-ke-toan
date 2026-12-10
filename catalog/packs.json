@@ -1,0 +1,16 @@
+{
+  "schema": "awesome-ke-toan/packs@1",
+  "note": "Pack chỉ tham chiếu ID skill, không sao chép nội dung. Gói ZIP chỉ chứa skill đã phát hành (maturity ≥ L2).",
+  "packs": [
+    { "slug": "accounting-starter", "title_vi": "Khởi đầu cho kế toán", "audience": "Kế toán mới, chủ doanh nghiệp", "skills": ["001", "004", "006", "052", "054", "055", "062", "067", "099"] },
+    { "slug": "retail-accounting", "title_vi": "Kế toán bán lẻ", "audience": "Kế toán chuỗi bán lẻ, cửa hàng", "skills": ["101", "102", "041", "066", "028", "033", "031", "048", "052", "022", "021"] },
+    { "slug": "ecommerce", "title_vi": "Bán hàng online", "audience": "Chủ shop Shopee / TikTok / Lazada", "skills": ["044", "045", "046", "047", "050", "103", "048"] },
+    { "slug": "inventory", "title_vi": "Kế toán kho", "audience": "Kế toán kho", "skills": ["021", "022", "024", "025", "026", "027", "028", "029", "032"] },
+    { "slug": "vietnam-tax", "title_vi": "Thuế Việt Nam", "audience": "Kế toán thuế", "skills": ["071", "072", "077", "078", "079", "080", "103", "005"] },
+    { "slug": "business-owner", "title_vi": "Chủ doanh nghiệp", "audience": "Chủ cửa hàng / doanh nghiệp", "skills": ["050", "058", "090", "099", "033", "054"] },
+    { "slug": "financial-controller", "title_vi": "Kế toán trưởng", "audience": "Kế toán trưởng", "skills": ["063", "066", "067", "068", "069", "070", "083"] },
+    { "slug": "accounting-firm", "title_vi": "Dịch vụ kế toán", "audience": "Công ty dịch vụ kế toán", "skills": ["001", "002", "009", "010", "052", "056", "079"] },
+    { "slug": "business-setup", "title_vi": "Setup doanh nghiệp", "audience": "Chuyên gia setup", "skills": ["091", "092", "093", "094", "095", "096", "097", "098", "011", "041"] },
+    { "slug": "audit-transparency", "title_vi": "Kiểm toán và minh bạch", "audience": "Kiểm toán, kiểm soát", "skills": ["081", "082", "083", "084", "085", "086", "087", "088", "089"] }
+  ]
+}
