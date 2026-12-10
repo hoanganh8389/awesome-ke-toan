@@ -1,0 +1,99 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "047",
+  "slug": "cod-reconciliation",
+  "title_vi": "Đối soát COD với đơn vị vận chuyển",
+  "title_en": "COD reconciliation",
+  "description": "Bảng đối soát COD của từng hãng vận chuyển (mỗi dòng một vận đơn, phí ghi dương hoặc âm) → kiểm thực nhận = thu hộ + bồi thường − phí − thuế; báo phí hoàn trên đơn đã giao, đơn hoàn / hủy / thất lạc mà vẫn thu hộ, thất lạc chưa bồi thường, vận đơn đối soát hai lần; so với danh sách đơn COD của shop (thu thiếu / thừa, đã giao chưa đối soát kèm số ngày, đang giao, lệch trạng thái, vận đơn lạ); mỗi phiên đối soát ↔ khoản tiền về trên sao kê; phí theo hãng × cột × tháng. Chỉ đọc; không có bảng giá cước, không hạch toán, không gọi API hãng.",
+  "roles": [
+    "ke-toan-vien",
+    "dich-vu-ke-toan",
+    "chu-shop",
+    "chu-chuoi"
+  ],
+  "jobs": [
+    "JTBD-012"
+  ],
+  "category": "ban-hang-pos-tmdt",
+  "supported_modes": [
+    "M0"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script; bản prompt dùng được không cần cài"
+  ],
+  "tools_optional": [
+    "bank-statement-reader (#051) chuẩn hóa sao kê cho --sao-ke",
+    "lib/marketplace.mjs (nhận cột phí / thuế, dấu chiếm đa số — dùng chung với #046, #050)"
+  ],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Không áp dụng quy tắc pháp lý nào; không có bảng giá cước hay lịch đối soát của hãng nào; phí / thuế là các cột có trong bảng người dùng đưa.",
+  "upstream_sources": [
+    "research/jtbd.md JTBD-012 (nguồn S16, S17 và bài GHN về đối soát COD — chỉ dùng để xác định việc cần làm, không lấy số liệu)",
+    "lib/marketplace.mjs",
+    "lib/bank-statement.mjs"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "awesome-ke-toan",
+      "interface": "skills/bank-statement-reader (#051) — sao-ke-chuan/<số tài khoản>.csv làm --sao-ke",
+      "status": "available — mẫu sao-ke-chuan-0000000001.csv theo đúng cột #051 xuất",
+      "use": "Chuẩn hóa sao kê rồi khớp phiên COD"
+    },
+    {
+      "repo": "open-cake",
+      "interface": "yêu cầu đặt hàng có payment 'cod' và preferredCarrier (packages/contracts/src/cake/orders.ts:43, :76–77)",
+      "status": "partial — có đánh dấu đơn COD, chưa thấy xuất danh sách đơn COD theo hãng / mã vận đơn",
+      "use": "Nguồn có thể của danh sách đơn COD (--don) khi có xuất"
+    },
+    {
+      "repo": "open-ketoan",
+      "interface": "nhận bảng đối soát COD / công nợ theo hãng: chưa có",
+      "status": "không thấy trong mã @af5305ec (bản clone không ở main); 'thu hộ' là thu hộ công nợ giữa chi nhánh (cash.rule.ts:25, :106–140); kết nối WooCommerce chỉ chuyển payment_method thành methodCode (apps/api/src/modules/connections/woocommerce.ts:40–56) — OKG-032",
+      "use": "Không có"
+    }
+  ],
+  "known_limits": [
+    "Cột nhận theo tên phổ biến (references/method.md#cot), không theo file xuất thật của hãng nào; chưa thử với bảng đối soát thật",
+    "Chỉ đọc CSV; bảng .xlsx phải lưu lại dạng CSV",
+    "Trạng thái đọc theo chữ (references/method.md); chữ lạ được xếp \"đang giao / khác\"",
+    "Khớp tiền về theo số tiền bằng nhau của cả phiên trong cửa sổ ngày; hãng gộp nhiều phiên vào một lần chuyển thì không khớp",
+    "Cột số không nhận ra chỉ được báo, không đưa vào công thức",
+    "Không đọc hóa đơn phí của hãng, không theo dõi hàng hoàn về kho (JTBD-014), không gợi ý bút toán (JTBD-013)",
+    "Chưa phỏng vấn người dùng"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P2",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script chỉ đọc file, không sửa, không gửi dữ liệu ra mạng. Bảng đối soát và danh sách đơn có thông tin khách, sao kê có số tài khoản: khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "bảng đối soát COD, danh sách đơn COD, sao kê người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}

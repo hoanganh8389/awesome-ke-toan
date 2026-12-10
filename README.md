@@ -31,6 +31,7 @@ Thư viện mở các **AI Skill cho kế toán và chủ doanh nghiệp Việt 
 | 033 | [Tet gift box builder](skills/tet-gift-box-builder/README.vi.md) | Giỏ quà Tết: định mức, giá vốn, số bộ tối đa, giá bán | [Prompt](skills/tet-gift-box-builder/PROMPT.md) · [Skill](skills/tet-gift-box-builder/SKILL.md) |
 | 041 | [Retail POS setup](skills/retail-pos-setup/README.vi.md) | Setup cửa hàng: giá, tồn, thu chi, chứng từ | [Prompt](skills/retail-pos-setup/PROMPT.md) · [Skill](skills/retail-pos-setup/SKILL.md) |
 | 046 | [Marketplace settlement reconciliation](skills/ecommerce-settlement-recon/README.vi.md) | Đối soát tiền sàn: phí, hoàn, điều chỉnh, tiền treo | [Prompt](skills/ecommerce-settlement-recon/PROMPT.md) · [Skill](skills/ecommerce-settlement-recon/SKILL.md) |
+| 047 | [COD reconciliation](skills/cod-reconciliation/README.vi.md) | Đối soát COD với đơn vị vận chuyển | [Prompt](skills/cod-reconciliation/PROMPT.md) · [Skill](skills/cod-reconciliation/SKILL.md) |
 | 050 | [E-commerce true profit](skills/ecommerce-profit-analyzer/README.vi.md) | Lãi thật theo SKU/kênh, doanh thu đa kênh | [Prompt](skills/ecommerce-profit-analyzer/PROMPT.md) · [Skill](skills/ecommerce-profit-analyzer/SKILL.md) |
 | 051 | [Bank statement reader](skills/bank-statement-reader/README.vi.md) | Chuẩn hóa sao kê ngân hàng | [Prompt](skills/bank-statement-reader/PROMPT.md) · [Skill](skills/bank-statement-reader/SKILL.md) |
 | 052 | [Bank reconciliation](skills/bank-reconciliation/README.vi.md) | Đối soát sao kê ngân hàng với sổ tiền gửi | [Prompt](skills/bank-reconciliation/PROMPT.md) · [Skill](skills/bank-reconciliation/SKILL.md) |
@@ -44,7 +45,7 @@ Thư viện mở các **AI Skill cho kế toán và chủ doanh nghiệp Việt 
 | 095 | [Excel to ERP](skills/excel-to-erp/README.vi.md) | Excel → mô hình → BusinessSpec → app mẫu | [Prompt](skills/excel-to-erp/PROMPT.md) · [Skill](skills/excel-to-erp/SKILL.md) |
 | 099 | [Management dashboard builder](skills/management-dashboard-builder/README.vi.md) | Báo cáo quản trị có định nghĩa chỉ số | [Prompt](skills/management-dashboard-builder/PROMPT.md) · [Skill](skills/management-dashboard-builder/SKILL.md) |
 
-**Tiến độ:** 22/100 skill đạt L2 · 78 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
+**Tiến độ:** 23/100 skill đạt L2 · 77 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
 <!-- akt:catalog:end -->
 
 "L2" nghĩa là: có dữ liệu mẫu, có ca kiểm thử với kết quả mong đợi tính tay, mọi ca quan trọng đạt, có bản ghi bằng chứng. Mới kiểm thử đường **script Node.js**; việc dùng qua giao diện Claude/ChatGPT chưa được kiểm thử tự động. Chưa có chuyên gia nghiệp vụ duyệt (`review_pending`).

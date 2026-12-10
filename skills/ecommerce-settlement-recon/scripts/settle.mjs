@@ -177,7 +177,7 @@ export function reconcile({ reports, ownText = null, payoutText = null, walletTe
   }
   if (payoutText && bankText) {
     const dayOf = (iso) => parseDate(iso).day;
-    for (const p of [...payouts].filter((x) => x.date).sort((a, b) => (a.date < b.date ? -1 : 1))) {
+    for (const p of [...payouts].filter((x) => x.date).sort((a, b) => a.date.localeCompare(b.date))) {
       const cands = bankRows.filter((b) => !b.payout && cmp(b.amount, p.amount) === 0 && dayOf(b.date) >= dayOf(p.date) && dayOf(b.date) - dayOf(p.date) <= windowDays);
       const strong = cands.filter((b) => (p.ref && fold(b.description + ' ' + b.reference).includes(fold(p.ref))) || fold(b.description).includes(fold(p.channel)));
       const pick = cands.length === 1 ? cands[0] : strong.length === 1 ? strong[0] : null;

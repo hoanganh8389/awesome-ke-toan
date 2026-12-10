@@ -1620,9 +1620,9 @@
       "title_en": "COD reconciliation",
       "category": "ban-hang-pos-tmdt",
       "supported_modes": [
-        "M1"
+        "M0"
       ],
-      "min_mode": "M1",
+      "min_mode": "M0",
       "phase": "P2",
       "score": 85,
       "scores": {
@@ -1638,20 +1638,32 @@
       "retail_depth": 2,
       "risk_level": "R1",
       "decision": "build",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/cod-reconciliation",
       "approval_required": false,
       "integrations": [
+        {
+          "repo": "awesome-ke-toan",
+          "interface": "bank-statement-reader (#051) → --sao-ke",
+          "status": "available",
+          "ref": "mẫu theo cột #051"
+        },
         {
           "repo": "open-cake",
           "interface": "order-requests payment cod",
           "status": "partial",
-          "ref": "contracts cake/orders.ts:43"
+          "ref": "packages/contracts/src/cake/orders.ts:43 — chưa xuất danh sách đơn COD"
+        },
+        {
+          "repo": "open-ketoan",
+          "interface": "đối soát COD / công nợ theo hãng",
+          "status": "not-found",
+          "ref": "không thấy trong mã @af5305ec; OKG-032"
         }
       ],
       "aliases": [],
-      "notes": null,
+      "notes": "L2 2026-12-10: bảng đối soát COD của hãng → kiểm thực nhận từng vận đơn, bắt khoản trừ sai (phí hoàn trên đơn đã giao, hoàn mà thu hộ, thất lạc chưa bồi thường, trùng), so sổ shop (thu thiếu, đã giao chưa đối soát), phiên ↔ sao kê, phí theo tháng; không có bảng giá cước; 11 ca.",
       "review_status": "review_pending",
       "phase_change": "P3→P2: JTBD-012 (COD) đứng thứ 4 tần suất × mức đau"
     },

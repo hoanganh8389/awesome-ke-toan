@@ -1,0 +1,10 @@
+Mã phiên,Ngày đối soát,Mã vận đơn,Mã đơn shop,Trạng thái,Tiền thu hộ,Phí giao hàng,Phí hoàn,Phí khai giá,Bồi thường,Thực nhận,Ghi chú
+P1,03/11/2026,GA1,D1,Giao thành công,300.000,25.000,0,3.000,0,272.000,DỮ LIỆU MẪU
+P1,03/11/2026,GA2,D2,Giao thành công,150.000,22.000,0,0,0,128.000,DỮ LIỆU MẪU
+P1,03/11/2026,GA3,D3,Chuyển hoàn,0,22.000,11.000,0,0,-33.000,DỮ LIỆU MẪU
+P2,10/11/2026,GA4,D4,Giao thành công,200.000,22.000,11.000,0,0,167.000,DỮ LIỆU MẪU — phí hoàn trên đơn đã giao
+P2,10/11/2026,GA5,D5,Giao thành công,180.000,22.000,0,0,0,150.000,DỮ LIỆU MẪU — thực nhận thiếu 8.000
+P2,10/11/2026,GA6,D6,Giao thành công,250.000,25.000,0,0,0,225.000,DỮ LIỆU MẪU — sổ thu hộ 280.000
+P3,17/11/2026,GA7,D7,Thất lạc,0,22.000,0,0,0,-22.000,DỮ LIỆU MẪU — chưa bồi thường
+P3,17/11/2026,GA8,D8,Thất lạc,0,22.000,0,0,120.000,98.000,DỮ LIỆU MẪU
+P3,17/11/2026,GA1,D1,Giao thành công,300.000,25.000,0,3.000,0,272.000,DỮ LIỆU MẪU — trùng phiên P1
