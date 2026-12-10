@@ -1,0 +1,289 @@
+{
+  "schema": "awesome-ke-toan/receivable-aging-result@1",
+  "skill": "receivable-aging",
+  "as_of": "2026-11-30",
+  "input_mode": "so-chi-tiet",
+  "columns": {
+    "customer_code": "Mã KH",
+    "customer_name": "Tên khách hàng",
+    "date": "Ngày CT",
+    "doc": "Số CT",
+    "desc": "Diễn giải",
+    "due": "Hạn TT",
+    "debit": "PS Nợ",
+    "credit": "PS Có",
+    "apply_to": "HĐ áp dụng"
+  },
+  "summary": {
+    "customers": 4,
+    "customers_with_overdue": 3,
+    "open_invoices_total": "44700000",
+    "advance_total": "1700000",
+    "net_receivable": "43000000",
+    "overdue_total": "41400000",
+    "rows_rejected": 0,
+    "complete": true
+  },
+  "buckets": [
+    {
+      "key": "chua-den-han",
+      "label": "Chưa đến hạn"
+    },
+    {
+      "key": "qua-han-1-30",
+      "label": "Quá hạn 1–30 ngày"
+    },
+    {
+      "key": "qua-han-31-60",
+      "label": "Quá hạn 31–60 ngày"
+    },
+    {
+      "key": "qua-han-61-90",
+      "label": "Quá hạn 61–90 ngày"
+    },
+    {
+      "key": "qua-han-91-180",
+      "label": "Quá hạn 91–180 ngày"
+    },
+    {
+      "key": "qua-han-181-365",
+      "label": "Quá hạn 181–365 ngày"
+    },
+    {
+      "key": "qua-han-tren-365",
+      "label": "Quá hạn trên 365 ngày"
+    },
+    {
+      "key": "khong-ro-tuoi",
+      "label": "Không rõ tuổi (số dư đầu kỳ không có chi tiết)"
+    }
+  ],
+  "totals_by_bucket": {
+    "chua-den-han": "3300000",
+    "qua-han-1-30": "26000000",
+    "qua-han-31-60": "2200000",
+    "qua-han-61-90": "8800000",
+    "qua-han-91-180": "0",
+    "qua-han-181-365": "0",
+    "qua-han-tren-365": "4400000",
+    "khong-ro-tuoi": "0"
+  },
+  "control": {
+    "ledger_131": "43000000",
+    "aging_net": "43000000",
+    "difference": "0",
+    "matched": true
+  },
+  "invariants": {
+    "buckets_equal_balance": true
+  },
+  "method": [
+    "Tuổi nợ = ngày tính − hạn thanh toán (số ngày quá hạn); không có hạn thì theo ghi chú trong assumptions",
+    "Khoản thu có cột \"HĐ áp dụng\" trừ đúng hóa đơn đó; còn lại trừ hóa đơn cũ nhất trước (FIFO)",
+    "Khách trả thừa / trả trước tách riêng, không bù vào nhóm tuổi của khách khác"
+  ],
+  "assumptions": [
+    "Khoản thu không ghi rõ hóa đơn được trừ vào hóa đơn cũ nhất trước (FIFO). Nếu thực tế khách trả cho hóa đơn khác, tuổi nợ sẽ khác — thêm cột \"HĐ áp dụng\" để chỉ định."
+  ],
+  "approval_status": "not-required: read-only, nothing posted, no provision booked",
+  "customers": [
+    {
+      "customer_code": "KH01",
+      "customer_name": "Công ty Mẫu A (DỮ LIỆU MẪU)",
+      "balance": "29300000",
+      "open_invoices": "29300000",
+      "advance": "0",
+      "buckets": {
+        "chua-den-han": "3300000",
+        "qua-han-1-30": "26000000",
+        "qua-han-31-60": "0",
+        "qua-han-61-90": "0",
+        "qua-han-91-180": "0",
+        "qua-han-181-365": "0",
+        "qua-han-tren-365": "0",
+        "khong-ro-tuoi": "0"
+      },
+      "overdue": "26000000",
+      "max_days_past_due": 26
+    },
+    {
+      "customer_code": "KH02",
+      "customer_name": "Cửa hàng Mẫu B (DỮ LIỆU MẪU)",
+      "balance": "8800000",
+      "open_invoices": "8800000",
+      "advance": "0",
+      "buckets": {
+        "chua-den-han": "0",
+        "qua-han-1-30": "0",
+        "qua-han-31-60": "0",
+        "qua-han-61-90": "8800000",
+        "qua-han-91-180": "0",
+        "qua-han-181-365": "0",
+        "qua-han-tren-365": "0",
+        "khong-ro-tuoi": "0"
+      },
+      "overdue": "8800000",
+      "max_days_past_due": 80
+    },
+    {
+      "customer_code": "KH03",
+      "customer_name": "Khách Mẫu C (DỮ LIỆU MẪU)",
+      "balance": "6600000",
+      "open_invoices": "6600000",
+      "advance": "0",
+      "buckets": {
+        "chua-den-han": "0",
+        "qua-han-1-30": "0",
+        "qua-han-31-60": "2200000",
+        "qua-han-61-90": "0",
+        "qua-han-91-180": "0",
+        "qua-han-181-365": "0",
+        "qua-han-tren-365": "4400000",
+        "khong-ro-tuoi": "0"
+      },
+      "overdue": "6600000",
+      "max_days_past_due": 639
+    },
+    {
+      "customer_code": "KH04",
+      "customer_name": "Khách Mẫu D (DỮ LIỆU MẪU)",
+      "balance": "-1700000",
+      "open_invoices": "0",
+      "advance": "1700000",
+      "buckets": {
+        "chua-den-han": "0",
+        "qua-han-1-30": "0",
+        "qua-han-31-60": "0",
+        "qua-han-61-90": "0",
+        "qua-han-91-180": "0",
+        "qua-han-181-365": "0",
+        "qua-han-tren-365": "0",
+        "khong-ro-tuoi": "0"
+      },
+      "overdue": "0",
+      "max_days_past_due": null
+    }
+  ],
+  "details": [
+    {
+      "customer_code": "KH01",
+      "customer_name": "Công ty Mẫu A (DỮ LIỆU MẪU)",
+      "doc": "HD0103",
+      "date": "2026-11-15",
+      "due": "2026-12-15",
+      "basis": "han-thanh-toan",
+      "days_past_due": -15,
+      "bucket": "chua-den-han",
+      "amount": "3300000",
+      "open": "3300000",
+      "applied": [],
+      "line": 6
+    },
+    {
+      "customer_code": "KH01",
+      "customer_name": "Công ty Mẫu A (DỮ LIỆU MẪU)",
+      "doc": "HD0102",
+      "date": "2026-10-20",
+      "due": "2026-11-19",
+      "basis": "han-thanh-toan",
+      "days_past_due": 11,
+      "bucket": "qua-han-1-30",
+      "amount": "22000000",
+      "open": "22000000",
+      "applied": [],
+      "line": 4
+    },
+    {
+      "customer_code": "KH01",
+      "customer_name": "Công ty Mẫu A (DỮ LIỆU MẪU)",
+      "doc": "HD0101",
+      "date": "2026-10-05",
+      "due": "2026-11-04",
+      "basis": "han-thanh-toan",
+      "days_past_due": 26,
+      "bucket": "qua-han-1-30",
+      "amount": "11000000",
+      "open": "4000000",
+      "applied": [
+        {
+          "by": "PT0001",
+          "amount": "7000000",
+          "rule": "fifo"
+        }
+      ],
+      "line": 3
+    },
+    {
+      "customer_code": "KH02",
+      "customer_name": "Cửa hàng Mẫu B (DỮ LIỆU MẪU)",
+      "doc": "HD0201",
+      "date": "2026-08-12",
+      "due": "2026-09-11",
+      "basis": "han-thanh-toan",
+      "days_past_due": 80,
+      "bucket": "qua-han-61-90",
+      "amount": "8800000",
+      "open": "8800000",
+      "applied": [],
+      "line": 8
+    },
+    {
+      "customer_code": "KH03",
+      "customer_name": "Khách Mẫu C (DỮ LIỆU MẪU)",
+      "doc": "HD0302",
+      "date": "2026-10-15",
+      "due": "2026-10-15",
+      "basis": "ngay-hoa-don",
+      "days_past_due": 46,
+      "bucket": "qua-han-31-60",
+      "amount": "2200000",
+      "open": "2200000",
+      "applied": [],
+      "line": 12
+    },
+    {
+      "customer_code": "KH03",
+      "customer_name": "Khách Mẫu C (DỮ LIỆU MẪU)",
+      "doc": "HD0301",
+      "date": "2025-03-01",
+      "due": "2025-03-01",
+      "basis": "ngay-hoa-don",
+      "days_past_due": 639,
+      "bucket": "qua-han-tren-365",
+      "amount": "4400000",
+      "open": "4400000",
+      "applied": [],
+      "line": 11
+    }
+  ],
+  "issues": [
+    {
+      "code": "MISSING_CUSTOMER",
+      "severity": "info",
+      "line": 15,
+      "message": "Dòng 15: không có mã/tên khách — bỏ qua (thường là dòng cộng)"
+    },
+    {
+      "code": "CUSTOMER_ADVANCE",
+      "severity": "info",
+      "line": null,
+      "message": "Khách KH04: trả thừa / trả trước 1700000 — không trừ vào nhóm tuổi; xem xét cấn trừ hoặc trình bày là người mua trả tiền trước"
+    },
+    {
+      "code": "NO_DUE_DATE",
+      "severity": "warning",
+      "line": null,
+      "message": "2 hóa đơn còn nợ không có hạn thanh toán — tính như đến hạn ngay ngày hóa đơn. Nhập số ngày hạn nợ (--han-no) nếu có điều khoản chung"
+    },
+    {
+      "code": "AFTER_AS_OF",
+      "severity": "info",
+      "line": null,
+      "message": "1 dòng có ngày sau 2026-11-30 — không tính"
+    }
+  ],
+  "source": {
+    "file": "so-chi-tiet-131-mau.csv",
+    "sha256": "11de28c6e6edce38674b20357859393cec7715668d11d76656a57cfe42feccb0"
+  }
+}

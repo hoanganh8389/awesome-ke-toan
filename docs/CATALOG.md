@@ -2,7 +2,7 @@
 
 > Tệp sinh tự động từ [catalog/skills.json](../catalog/skills.json) bằng `npm run catalog` — không sửa tay.
 
-Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 90 · L1: 0 · L2: 10 · L3: 0 · L4: 0 · L5: 0
+Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 89 · L1: 0 · L2: 11 · L3: 0 · L4: 0 · L5: 0
 
 **Điểm** = Σ(trọng số × điểm tiêu chí / 5); trọng số: tần suất 20, tiết kiệm thời gian 20, kiểm soát 15, dễ dùng 15, khả thi 15, tái sử dụng 10, cộng đồng 5. Điểm là giả thuyết ưu tiên của người nghiên cứu (desk research), chưa phải dữ liệu thị trường. Chưa có phỏng vấn.
 
@@ -108,7 +108,7 @@ Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 90 · L1: 0 · L
 | 065 | `depreciation-calculator` | Lịch khấu hao | M1 | P3 | 66 | 0 | R1 | build | L0 |
 | 066 | [`cost-of-goods-check`](../skills/cost-of-goods-check/README.vi.md) | Kiểm tra giá vốn theo chính sách — _L2 2026-12-10: tính lại giá xuất theo 3 phương pháp, ngoại lệ giá vốn; 11 ca. Chưa thử file xuất thật của phần mềm kế toán._ | M1 | P1 | 80 | 2 | R1 | build | L2 |
 | 067 | `trial-balance-validator` | Kiểm tra bảng cân đối phát sinh | M0 | P2 | 81 | 1 | R1 | build | L0 |
-| 068 | `month-end-close` | Khóa sổ cuối tháng: checklist, đối chiếu, vướng mắc | M2 | P1 | 77 | 2 | R1 | adapt | L0 |
+| 068 | [`month-end-close`](../skills/month-end-close/README.vi.md) | Khóa sổ cuối tháng: checklist, đối chiếu, vướng mắc — _L2 2026-12-10: bảng trạng thái khóa sổ 18 mục, ghép result.json của 5 skill; không ghi bút toán, không khóa kỳ; 12 ca._ | M2 | P1 | 77 | 2 | R1 | adapt | L2 |
 | 069 | `year-end-close` | Khóa sổ cuối năm | M2 | P3 | 62 | 1 | R2 | build | L0 |
 | 070 | `accounting-error-doctor` | Chẩn đoán sai lệch, phương án sửa có duyệt | M2 | P3 | 65 | 1 | R2 | build | L0 |
 

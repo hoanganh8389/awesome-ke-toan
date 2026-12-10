@@ -1,0 +1,645 @@
+{
+  "schema": "awesome-ke-toan/duplicate-invoice-check-result@1",
+  "skill": "duplicate-invoice-check",
+  "lists": {
+    "a": {
+      "name": "Cổng thuế",
+      "rows": 7,
+      "duplicate_copies": 0,
+      "distinct_invoices": 7,
+      "columns": {
+        "ds-hoa-don-mua-vao-mau.csv": {
+          "form_no": "Ký hiệu mẫu số",
+          "series": "Ký hiệu hóa đơn",
+          "number": "Số hóa đơn",
+          "date": "Ngày lập",
+          "seller_tax": "MST người bán",
+          "seller_name": "Tên người bán",
+          "total": "Tổng tiền thanh toán",
+          "status": "Trạng thái hóa đơn"
+        }
+      }
+    },
+    "b": {
+      "name": "Sổ mua hàng",
+      "rows": 8,
+      "duplicate_copies": 1,
+      "distinct_invoices": 7,
+      "columns": {
+        "so-mua-hang-mau.csv": {
+          "series": "Ký hiệu HĐ",
+          "number": "Số HĐ",
+          "date": "Ngày HĐ",
+          "seller_tax": "MST NCC",
+          "seller_name": "Tên NCC",
+          "total": "Tổng thanh toán",
+          "voucher": "Số chứng từ"
+        }
+      }
+    }
+  },
+  "summary": {
+    "duplicate_groups": 1,
+    "suspected": 0,
+    "errors": 3
+  },
+  "reconciliation": {
+    "status_count": {
+      "khop": 3,
+      "lech-tien": 1,
+      "huy-van-ghi": 1,
+      "chi-co-o-a": 2,
+      "chi-co-o-b": 2
+    },
+    "total_a": "10245000",
+    "total_b": "8825000",
+    "difference": "1420000",
+    "only_in_a": "5500000",
+    "only_in_b": "4070000",
+    "amount_differences_in_matched": "-10000",
+    "unexplained": "0"
+  },
+  "invariants": {
+    "every_row_counted_once": true,
+    "difference_explained": true
+  },
+  "method": [
+    "Khóa hóa đơn = MST người bán + mẫu số + ký hiệu + số (số bỏ số 0 đầu; ký hiệu dạng \"1C26TAA\" tách thành mẫu số 1 + C26TAA)",
+    "Bản trùng: giữ dòng đầu làm đại diện, các dòng sau được đánh dấu, không xóa",
+    "Gợi ý gần khớp (cùng người bán và cùng số, hoặc cùng ngày và cùng tiền) chỉ là gợi ý — không tự ghép"
+  ],
+  "assumptions": [
+    "8 dòng có ký hiệu ghép mẫu số (ví dụ \"1C26TAA\" được tách thành mẫu số 1 + ký hiệu C26TAA) — đã tách để so khớp"
+  ],
+  "approval_status": "not-required: read-only, nothing deleted or posted",
+  "findings": [
+    {
+      "code": "AMOUNT_MISMATCH",
+      "severity": "error",
+      "side": "a-b",
+      "key": "0000000026|1|C26THH|41",
+      "refs": [
+        "ds-hoa-don-mua-vao-mau.csv:8",
+        "so-mua-hang-mau.csv:8"
+      ],
+      "message": "Hóa đơn 0000000026 1C26THH/41: A 1100000 ≠ B 1110000 (lệch 10000)"
+    },
+    {
+      "code": "BOOKED_CANCELLED",
+      "severity": "error",
+      "side": "a-b",
+      "key": "0000000024|1|C26TFF|7",
+      "refs": [
+        "ds-hoa-don-mua-vao-mau.csv:6",
+        "so-mua-hang-mau.csv:6"
+      ],
+      "message": "Hóa đơn 0000000024 1C26TFF/7 ở danh sách A có trạng thái \"Hóa đơn đã bị hủy\" nhưng vẫn có ở danh sách B — kiểm tra, không dùng để khấu trừ / ghi nhận"
+    },
+    {
+      "code": "DUPLICATE_EXACT",
+      "severity": "error",
+      "side": "b",
+      "key": "0000000021|1|C26TAA|101",
+      "refs": [
+        "so-mua-hang-mau.csv:2",
+        "so-mua-hang-mau.csv:3"
+      ],
+      "message": "Hóa đơn 0000000021 1C26TAA/101 có 2 dòng cùng số tiền — nhập trùng; chỉ giữ một"
+    },
+    {
+      "code": "MISSING_IN_A",
+      "severity": "warning",
+      "side": "a-b",
+      "key": "0000000025|1|C26TGC|300",
+      "refs": [
+        "so-mua-hang-mau.csv:7"
+      ],
+      "message": "Hóa đơn 0000000025 1C26TGC/300 có ở B, không có ở A — gần giống ds-hoa-don-mua-vao-mau.csv:7 (kiểm tra gõ sai ký hiệu/số)"
+    },
+    {
+      "code": "MISSING_IN_A",
+      "severity": "warning",
+      "side": "a-b",
+      "key": "0000000027|1|C26TJJ|55",
+      "refs": [
+        "so-mua-hang-mau.csv:9"
+      ],
+      "message": "Hóa đơn 0000000027 1C26TJJ/55 có ở B, không có ở A"
+    },
+    {
+      "code": "MISSING_IN_B",
+      "severity": "warning",
+      "side": "a-b",
+      "key": "0000000023|1|C26TEE|88",
+      "refs": [
+        "ds-hoa-don-mua-vao-mau.csv:5"
+      ],
+      "message": "Hóa đơn 0000000023 1C26TEE/88 có ở A, không có ở B"
+    },
+    {
+      "code": "MISSING_IN_B",
+      "severity": "warning",
+      "side": "a-b",
+      "key": "0000000025|1|C26TGG|300",
+      "refs": [
+        "ds-hoa-don-mua-vao-mau.csv:7"
+      ],
+      "message": "Hóa đơn 0000000025 1C26TGG/300 có ở A, không có ở B — gần giống so-mua-hang-mau.csv:7 (kiểm tra gõ sai ký hiệu/số)"
+    }
+  ],
+  "pairs": [
+    {
+      "key": "0000000021|1|C26TAA|101",
+      "status": "khop",
+      "a": {
+        "ref": "ds-hoa-don-mua-vao-mau.csv:2",
+        "seller_tax": "0000000021",
+        "seller_name": "Công ty Mẫu Thực Phẩm 21 (DỮ LIỆU MẪU)",
+        "form": "1",
+        "series": "C26TAA",
+        "number": "101",
+        "date": "2026-11-03",
+        "total": "1650000",
+        "status": "binh-thuong",
+        "status_raw": "Hóa đơn mới",
+        "order_ref": "",
+        "voucher": "",
+        "copy_of": null
+      },
+      "b": {
+        "ref": "so-mua-hang-mau.csv:2",
+        "seller_tax": "0000000021",
+        "seller_name": "Công ty Mẫu Thực Phẩm 21",
+        "form": "1",
+        "series": "C26TAA",
+        "number": "101",
+        "date": "2026-11-03",
+        "total": "1650000",
+        "status": "binh-thuong",
+        "status_raw": "",
+        "order_ref": "",
+        "voucher": "PN001",
+        "copy_of": null
+      },
+      "suggestion": null
+    },
+    {
+      "key": "0000000022|1|C26TBB|202",
+      "status": "khop",
+      "a": {
+        "ref": "ds-hoa-don-mua-vao-mau.csv:3",
+        "seller_tax": "0000000022",
+        "seller_name": "Công ty Mẫu Bao Bì 22 (DỮ LIỆU MẪU)",
+        "form": "1",
+        "series": "C26TBB",
+        "number": "202",
+        "date": "2026-11-10",
+        "total": "1290000",
+        "status": "binh-thuong",
+        "status_raw": "Hóa đơn mới",
+        "order_ref": "",
+        "voucher": "",
+        "copy_of": null
+      },
+      "b": {
+        "ref": "so-mua-hang-mau.csv:4",
+        "seller_tax": "0000000022",
+        "seller_name": "Công ty Mẫu Bao Bì 22",
+        "form": "1",
+        "series": "C26TBB",
+        "number": "202",
+        "date": "2026-11-10",
+        "total": "1290000",
+        "status": "binh-thuong",
+        "status_raw": "",
+        "order_ref": "",
+        "voucher": "PN002",
+        "copy_of": null
+      },
+      "suggestion": null
+    },
+    {
+      "key": "0000000021|1|C26TAA|105",
+      "status": "khop",
+      "a": {
+        "ref": "ds-hoa-don-mua-vao-mau.csv:4",
+        "seller_tax": "0000000021",
+        "seller_name": "Công ty Mẫu Thực Phẩm 21 (DỮ LIỆU MẪU)",
+        "form": "1",
+        "series": "C26TAA",
+        "number": "105",
+        "date": "2026-11-20",
+        "total": "165000",
+        "status": "dieu-chinh-thay-the",
+        "status_raw": "Hóa đơn điều chỉnh",
+        "order_ref": "",
+        "voucher": "",
+        "copy_of": null
+      },
+      "b": {
+        "ref": "so-mua-hang-mau.csv:5",
+        "seller_tax": "0000000021",
+        "seller_name": "Công ty Mẫu Thực Phẩm 21",
+        "form": "1",
+        "series": "C26TAA",
+        "number": "105",
+        "date": "2026-11-20",
+        "total": "165000",
+        "status": "binh-thuong",
+        "status_raw": "",
+        "order_ref": "",
+        "voucher": "PN003",
+        "copy_of": null
+      },
+      "suggestion": null
+    },
+    {
+      "key": "0000000023|1|C26TEE|88",
+      "status": "chi-co-o-a",
+      "a": {
+        "ref": "ds-hoa-don-mua-vao-mau.csv:5",
+        "seller_tax": "0000000023",
+        "seller_name": "Công ty Mẫu 23 (DỮ LIỆU MẪU)",
+        "form": "1",
+        "series": "C26TEE",
+        "number": "88",
+        "date": "2026-11-12",
+        "total": "2200000",
+        "status": "binh-thuong",
+        "status_raw": "Hóa đơn mới",
+        "order_ref": "",
+        "voucher": "",
+        "copy_of": null
+      },
+      "b": null,
+      "suggestion": null
+    },
+    {
+      "key": "0000000024|1|C26TFF|7",
+      "status": "huy-van-ghi",
+      "a": {
+        "ref": "ds-hoa-don-mua-vao-mau.csv:6",
+        "seller_tax": "0000000024",
+        "seller_name": "Công ty Mẫu 24 (DỮ LIỆU MẪU)",
+        "form": "1",
+        "series": "C26TFF",
+        "number": "7",
+        "date": "2026-11-25",
+        "total": "540000",
+        "status": "da-huy",
+        "status_raw": "Hóa đơn đã bị hủy",
+        "order_ref": "",
+        "voucher": "",
+        "copy_of": null
+      },
+      "b": {
+        "ref": "so-mua-hang-mau.csv:6",
+        "seller_tax": "0000000024",
+        "seller_name": "Công ty Mẫu 24",
+        "form": "1",
+        "series": "C26TFF",
+        "number": "7",
+        "date": "2026-11-25",
+        "total": "540000",
+        "status": "binh-thuong",
+        "status_raw": "",
+        "order_ref": "",
+        "voucher": "PN004",
+        "copy_of": null
+      },
+      "suggestion": null
+    },
+    {
+      "key": "0000000025|1|C26TGG|300",
+      "status": "chi-co-o-a",
+      "a": {
+        "ref": "ds-hoa-don-mua-vao-mau.csv:7",
+        "seller_tax": "0000000025",
+        "seller_name": "Công ty Mẫu 25 (DỮ LIỆU MẪU)",
+        "form": "1",
+        "series": "C26TGG",
+        "number": "300",
+        "date": "2026-11-28",
+        "total": "3300000",
+        "status": "binh-thuong",
+        "status_raw": "Hóa đơn mới",
+        "order_ref": "",
+        "voucher": "",
+        "copy_of": null
+      },
+      "b": null,
+      "suggestion": [
+        "so-mua-hang-mau.csv:7"
+      ]
+    },
+    {
+      "key": "0000000026|1|C26THH|41",
+      "status": "lech-tien",
+      "a": {
+        "ref": "ds-hoa-don-mua-vao-mau.csv:8",
+        "seller_tax": "0000000026",
+        "seller_name": "Công ty Mẫu 26 (DỮ LIỆU MẪU)",
+        "form": "1",
+        "series": "C26THH",
+        "number": "41",
+        "date": "2026-11-15",
+        "total": "1100000",
+        "status": "binh-thuong",
+        "status_raw": "Hóa đơn mới",
+        "order_ref": "",
+        "voucher": "",
+        "copy_of": null
+      },
+      "b": {
+        "ref": "so-mua-hang-mau.csv:8",
+        "seller_tax": "0000000026",
+        "seller_name": "Công ty Mẫu 26",
+        "form": "1",
+        "series": "C26THH",
+        "number": "41",
+        "date": "2026-11-15",
+        "total": "1110000",
+        "status": "binh-thuong",
+        "status_raw": "",
+        "order_ref": "",
+        "voucher": "PN006",
+        "copy_of": null
+      },
+      "suggestion": null
+    },
+    {
+      "key": "0000000025|1|C26TGC|300",
+      "status": "chi-co-o-b",
+      "a": null,
+      "b": {
+        "ref": "so-mua-hang-mau.csv:7",
+        "seller_tax": "0000000025",
+        "seller_name": "Công ty Mẫu 25",
+        "form": "1",
+        "series": "C26TGC",
+        "number": "300",
+        "date": "2026-11-28",
+        "total": "3300000",
+        "status": "binh-thuong",
+        "status_raw": "",
+        "order_ref": "",
+        "voucher": "PN005",
+        "copy_of": null
+      },
+      "suggestion": [
+        "ds-hoa-don-mua-vao-mau.csv:7"
+      ]
+    },
+    {
+      "key": "0000000027|1|C26TJJ|55",
+      "status": "chi-co-o-b",
+      "a": null,
+      "b": {
+        "ref": "so-mua-hang-mau.csv:9",
+        "seller_tax": "0000000027",
+        "seller_name": "Công ty Mẫu 27",
+        "form": "1",
+        "series": "C26TJJ",
+        "number": "55",
+        "date": "2026-11-18",
+        "total": "770000",
+        "status": "binh-thuong",
+        "status_raw": "",
+        "order_ref": "",
+        "voucher": "PN008",
+        "copy_of": null
+      },
+      "suggestion": null
+    }
+  ],
+  "rows_a": [
+    {
+      "ref": "ds-hoa-don-mua-vao-mau.csv:2",
+      "seller_tax": "0000000021",
+      "seller_name": "Công ty Mẫu Thực Phẩm 21 (DỮ LIỆU MẪU)",
+      "form": "1",
+      "series": "C26TAA",
+      "number": "101",
+      "date": "2026-11-03",
+      "total": "1650000",
+      "status": "binh-thuong",
+      "status_raw": "Hóa đơn mới",
+      "order_ref": "",
+      "voucher": "",
+      "copy_of": null
+    },
+    {
+      "ref": "ds-hoa-don-mua-vao-mau.csv:3",
+      "seller_tax": "0000000022",
+      "seller_name": "Công ty Mẫu Bao Bì 22 (DỮ LIỆU MẪU)",
+      "form": "1",
+      "series": "C26TBB",
+      "number": "202",
+      "date": "2026-11-10",
+      "total": "1290000",
+      "status": "binh-thuong",
+      "status_raw": "Hóa đơn mới",
+      "order_ref": "",
+      "voucher": "",
+      "copy_of": null
+    },
+    {
+      "ref": "ds-hoa-don-mua-vao-mau.csv:4",
+      "seller_tax": "0000000021",
+      "seller_name": "Công ty Mẫu Thực Phẩm 21 (DỮ LIỆU MẪU)",
+      "form": "1",
+      "series": "C26TAA",
+      "number": "105",
+      "date": "2026-11-20",
+      "total": "165000",
+      "status": "dieu-chinh-thay-the",
+      "status_raw": "Hóa đơn điều chỉnh",
+      "order_ref": "",
+      "voucher": "",
+      "copy_of": null
+    },
+    {
+      "ref": "ds-hoa-don-mua-vao-mau.csv:5",
+      "seller_tax": "0000000023",
+      "seller_name": "Công ty Mẫu 23 (DỮ LIỆU MẪU)",
+      "form": "1",
+      "series": "C26TEE",
+      "number": "88",
+      "date": "2026-11-12",
+      "total": "2200000",
+      "status": "binh-thuong",
+      "status_raw": "Hóa đơn mới",
+      "order_ref": "",
+      "voucher": "",
+      "copy_of": null
+    },
+    {
+      "ref": "ds-hoa-don-mua-vao-mau.csv:6",
+      "seller_tax": "0000000024",
+      "seller_name": "Công ty Mẫu 24 (DỮ LIỆU MẪU)",
+      "form": "1",
+      "series": "C26TFF",
+      "number": "7",
+      "date": "2026-11-25",
+      "total": "540000",
+      "status": "da-huy",
+      "status_raw": "Hóa đơn đã bị hủy",
+      "order_ref": "",
+      "voucher": "",
+      "copy_of": null
+    },
+    {
+      "ref": "ds-hoa-don-mua-vao-mau.csv:7",
+      "seller_tax": "0000000025",
+      "seller_name": "Công ty Mẫu 25 (DỮ LIỆU MẪU)",
+      "form": "1",
+      "series": "C26TGG",
+      "number": "300",
+      "date": "2026-11-28",
+      "total": "3300000",
+      "status": "binh-thuong",
+      "status_raw": "Hóa đơn mới",
+      "order_ref": "",
+      "voucher": "",
+      "copy_of": null
+    },
+    {
+      "ref": "ds-hoa-don-mua-vao-mau.csv:8",
+      "seller_tax": "0000000026",
+      "seller_name": "Công ty Mẫu 26 (DỮ LIỆU MẪU)",
+      "form": "1",
+      "series": "C26THH",
+      "number": "41",
+      "date": "2026-11-15",
+      "total": "1100000",
+      "status": "binh-thuong",
+      "status_raw": "Hóa đơn mới",
+      "order_ref": "",
+      "voucher": "",
+      "copy_of": null
+    }
+  ],
+  "rows_b": [
+    {
+      "ref": "so-mua-hang-mau.csv:2",
+      "seller_tax": "0000000021",
+      "seller_name": "Công ty Mẫu Thực Phẩm 21",
+      "form": "1",
+      "series": "C26TAA",
+      "number": "101",
+      "date": "2026-11-03",
+      "total": "1650000",
+      "status": "binh-thuong",
+      "status_raw": "",
+      "order_ref": "",
+      "voucher": "PN001",
+      "copy_of": null
+    },
+    {
+      "ref": "so-mua-hang-mau.csv:3",
+      "seller_tax": "0000000021",
+      "seller_name": "Công ty Mẫu Thực Phẩm 21",
+      "form": "1",
+      "series": "C26TAA",
+      "number": "101",
+      "date": "2026-11-03",
+      "total": "1650000",
+      "status": "binh-thuong",
+      "status_raw": "",
+      "order_ref": "",
+      "voucher": "PN007",
+      "copy_of": "so-mua-hang-mau.csv:2"
+    },
+    {
+      "ref": "so-mua-hang-mau.csv:4",
+      "seller_tax": "0000000022",
+      "seller_name": "Công ty Mẫu Bao Bì 22",
+      "form": "1",
+      "series": "C26TBB",
+      "number": "202",
+      "date": "2026-11-10",
+      "total": "1290000",
+      "status": "binh-thuong",
+      "status_raw": "",
+      "order_ref": "",
+      "voucher": "PN002",
+      "copy_of": null
+    },
+    {
+      "ref": "so-mua-hang-mau.csv:5",
+      "seller_tax": "0000000021",
+      "seller_name": "Công ty Mẫu Thực Phẩm 21",
+      "form": "1",
+      "series": "C26TAA",
+      "number": "105",
+      "date": "2026-11-20",
+      "total": "165000",
+      "status": "binh-thuong",
+      "status_raw": "",
+      "order_ref": "",
+      "voucher": "PN003",
+      "copy_of": null
+    },
+    {
+      "ref": "so-mua-hang-mau.csv:6",
+      "seller_tax": "0000000024",
+      "seller_name": "Công ty Mẫu 24",
+      "form": "1",
+      "series": "C26TFF",
+      "number": "7",
+      "date": "2026-11-25",
+      "total": "540000",
+      "status": "binh-thuong",
+      "status_raw": "",
+      "order_ref": "",
+      "voucher": "PN004",
+      "copy_of": null
+    },
+    {
+      "ref": "so-mua-hang-mau.csv:7",
+      "seller_tax": "0000000025",
+      "seller_name": "Công ty Mẫu 25",
+      "form": "1",
+      "series": "C26TGC",
+      "number": "300",
+      "date": "2026-11-28",
+      "total": "3300000",
+      "status": "binh-thuong",
+      "status_raw": "",
+      "order_ref": "",
+      "voucher": "PN005",
+      "copy_of": null
+    },
+    {
+      "ref": "so-mua-hang-mau.csv:8",
+      "seller_tax": "0000000026",
+      "seller_name": "Công ty Mẫu 26",
+      "form": "1",
+      "series": "C26THH",
+      "number": "41",
+      "date": "2026-11-15",
+      "total": "1110000",
+      "status": "binh-thuong",
+      "status_raw": "",
+      "order_ref": "",
+      "voucher": "PN006",
+      "copy_of": null
+    },
+    {
+      "ref": "so-mua-hang-mau.csv:9",
+      "seller_tax": "0000000027",
+      "seller_name": "Công ty Mẫu 27",
+      "form": "1",
+      "series": "C26TJJ",
+      "number": "55",
+      "date": "2026-11-18",
+      "total": "770000",
+      "status": "binh-thuong",
+      "status_raw": "",
+      "order_ref": "",
+      "voucher": "PN008",
+      "copy_of": null
+    }
+  ],
+  "issues": []
+}

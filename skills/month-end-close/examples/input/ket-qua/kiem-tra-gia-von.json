@@ -1,0 +1,285 @@
+{
+  "schema": "awesome-ke-toan/cost-of-goods-check-result@1",
+  "skill": "cost-of-goods-check",
+  "method": "binh-quan-cuoi-ky",
+  "method_label": "Bình quân gia quyền cuối kỳ",
+  "summary": {
+    "items": 4,
+    "items_ok": 1,
+    "items_mismatched": 1,
+    "items_not_recomputable": 0,
+    "issue_lines": 7,
+    "mismatched_lines": 2,
+    "cogs_booked_all": "12374999",
+    "cogs_booked_recomputed_items": "12374999",
+    "cogs_expected": "12505000",
+    "cogs_difference": "-130001",
+    "complete": true,
+    "by_warehouse": false
+  },
+  "items": [
+    {
+      "code": "HH01",
+      "warehouse": null,
+      "name": "Bánh quy bơ hộp 500g",
+      "unit": "Hộp",
+      "open_qty": "10",
+      "open_val": "500000",
+      "in_qty": "30",
+      "in_val": "1700000",
+      "out_qty": "35",
+      "out_booked": "1925000",
+      "out_expected": "1925000",
+      "difference": "0",
+      "close_qty": "5",
+      "close_booked": "275000",
+      "close_expected": "275000",
+      "period_unit_cost": "55000",
+      "mismatched_lines": 0,
+      "status": "khop",
+      "flags": []
+    },
+    {
+      "code": "HH02",
+      "warehouse": null,
+      "name": "Trà xanh túi lọc",
+      "unit": "Hộp",
+      "open_qty": "0",
+      "open_val": "0",
+      "in_qty": "3",
+      "in_val": "100000",
+      "out_qty": "3",
+      "out_booked": "99999",
+      "out_expected": "100000",
+      "difference": "-1",
+      "close_qty": "0",
+      "close_booked": "1",
+      "close_expected": "0",
+      "period_unit_cost": "33333.33",
+      "mismatched_lines": 0,
+      "status": "khop",
+      "flags": [
+        "RESIDUAL_VALUE"
+      ]
+    },
+    {
+      "code": "HH03",
+      "warehouse": null,
+      "name": "Rượu vang đỏ 750ml",
+      "unit": "Chai",
+      "open_qty": "5",
+      "open_val": "1500000",
+      "in_qty": "5",
+      "in_val": "15500000",
+      "out_qty": "6",
+      "out_booked": "10200000",
+      "out_expected": "10200000",
+      "difference": "0",
+      "close_qty": "4",
+      "close_booked": "6800000",
+      "close_expected": "6800000",
+      "period_unit_cost": "1700000",
+      "mismatched_lines": 0,
+      "status": "khop",
+      "flags": [
+        "PRICE_JUMP"
+      ]
+    },
+    {
+      "code": "HH04",
+      "warehouse": null,
+      "name": "Kẹo dừa 500g",
+      "unit": "Gói",
+      "open_qty": "0",
+      "open_val": "0",
+      "in_qty": "10",
+      "in_val": "400000",
+      "out_qty": "7",
+      "out_booked": "150000",
+      "out_expected": "280000",
+      "difference": "-130000",
+      "close_qty": "3",
+      "close_booked": "250000",
+      "close_expected": "120000",
+      "period_unit_cost": "40000",
+      "mismatched_lines": 2,
+      "status": "lech",
+      "flags": [
+        "ZERO_COST_ISSUE",
+        "NEGATIVE_AT_TIME",
+        "ISSUE_PRICE_OUT_OF_RANGE",
+        "ISSUE_COST_MISMATCH"
+      ]
+    }
+  ],
+  "issue_lines": [
+    {
+      "code": "HH01",
+      "warehouse": null,
+      "name": "Bánh quy bơ hộp 500g",
+      "date": "2026-11-05",
+      "doc": "PX01",
+      "desc": "Xuất bán",
+      "qty": "15",
+      "booked": "825000",
+      "booked_unit": "55000",
+      "expected": "825000",
+      "expected_unit": "55000",
+      "difference": "0",
+      "allowed": "7.5",
+      "status": "khop"
+    },
+    {
+      "code": "HH01",
+      "warehouse": null,
+      "name": "Bánh quy bơ hộp 500g",
+      "date": "2026-11-20",
+      "doc": "PX02",
+      "desc": "Xuất bán",
+      "qty": "20",
+      "booked": "1100000",
+      "booked_unit": "55000",
+      "expected": "1100000",
+      "expected_unit": "55000",
+      "difference": "0",
+      "allowed": "10",
+      "status": "khop"
+    },
+    {
+      "code": "HH02",
+      "warehouse": null,
+      "name": "Trà xanh túi lọc",
+      "date": "2026-11-10",
+      "doc": "PX03",
+      "desc": "Xuất bán",
+      "qty": "1",
+      "booked": "33333",
+      "booked_unit": "33333",
+      "expected": "33333",
+      "expected_unit": "33333",
+      "difference": "0",
+      "allowed": "1",
+      "status": "khop"
+    },
+    {
+      "code": "HH02",
+      "warehouse": null,
+      "name": "Trà xanh túi lọc",
+      "date": "2026-11-15",
+      "doc": "PX04",
+      "desc": "Xuất bán",
+      "qty": "2",
+      "booked": "66666",
+      "booked_unit": "33333",
+      "expected": "66667",
+      "expected_unit": "33333.5",
+      "difference": "-1",
+      "allowed": "1",
+      "status": "khop"
+    },
+    {
+      "code": "HH03",
+      "warehouse": null,
+      "name": "Rượu vang đỏ 750ml",
+      "date": "2026-11-18",
+      "doc": "PX05",
+      "desc": "Xuất bán",
+      "qty": "6",
+      "booked": "10200000",
+      "booked_unit": "1700000",
+      "expected": "10200000",
+      "expected_unit": "1700000",
+      "difference": "0",
+      "allowed": "3",
+      "status": "khop"
+    },
+    {
+      "code": "HH04",
+      "warehouse": null,
+      "name": "Kẹo dừa 500g",
+      "date": "2026-11-06",
+      "doc": "PX06",
+      "desc": "Xuất bán",
+      "qty": "4",
+      "booked": "0",
+      "booked_unit": "0",
+      "expected": "160000",
+      "expected_unit": "40000",
+      "difference": "-160000",
+      "allowed": "2",
+      "status": "lech"
+    },
+    {
+      "code": "HH04",
+      "warehouse": null,
+      "name": "Kẹo dừa 500g",
+      "date": "2026-11-25",
+      "doc": "PX07",
+      "desc": "Xuất bán",
+      "qty": "3",
+      "booked": "150000",
+      "booked_unit": "50000",
+      "expected": "120000",
+      "expected_unit": "40000",
+      "difference": "30000",
+      "allowed": "1.5",
+      "status": "lech"
+    }
+  ],
+  "invariants": {
+    "no_residue_when_empty": true,
+    "lines_sum_to_items": true
+  },
+  "method_notes": [
+    "Phương pháp người dùng khai: Bình quân gia quyền cuối kỳ. Skill không chọn hay đổi phương pháp — phương pháp do đơn vị đăng ký trong chính sách kế toán và áp dụng nhất quán",
+    "Giá xuất tính lại làm tròn tới đồng; lần xuất làm hết tồn lấy toàn bộ giá trị còn lại (không để giá trị treo)",
+    "Chênh lệch nhỏ hơn ½ đồng × số lượng (tối thiểu 1 đồng) coi là do làm tròn đơn giá, không báo lệch",
+    "Thứ tự trong ngày: theo thứ tự dòng trong file"
+  ],
+  "assumptions": [
+    "Chứng từ nhập lại hàng bán bị trả / xuất trả nhà cung cấp được tính như dòng nhập / xuất thường — phần mềm có thể định giá khác",
+    "Cách đọc số: \"500.000\" được hiểu là 500000 (dấu \".\" là phân cách hàng nghìn) (và 7 số khác đọc cùng cách)"
+  ],
+  "approval_status": "not-required: read-only; tính lại giá xuất trên sổ và điều chỉnh do kế toán thực hiện trong phần mềm sau khi được duyệt",
+  "issues": [
+    {
+      "code": "NEGATIVE_AT_TIME",
+      "severity": "error",
+      "message": "HH04 · PX06 ngày 06/11/2026: tồn âm -4 sau chứng từ này — xuất trước khi nhập (sai ngày chứng từ?)"
+    },
+    {
+      "code": "ISSUE_PRICE_OUT_OF_RANGE",
+      "severity": "error",
+      "message": "HH04 · PX07: đơn giá xuất 50000 nằm ngoài khoảng giá tồn đầu / nhập 40000–40000 — không phương pháp bình quân hay FIFO nào cho ra giá này"
+    },
+    {
+      "code": "ISSUE_COST_MISMATCH",
+      "severity": "error",
+      "message": "HH04 · PX06: giá xuất ghi 0, tính lại 160000 (lệch -160000)"
+    },
+    {
+      "code": "ISSUE_COST_MISMATCH",
+      "severity": "error",
+      "message": "HH04 · PX07: giá xuất ghi 150000, tính lại 120000 (lệch 30000)"
+    },
+    {
+      "code": "RESIDUAL_VALUE",
+      "severity": "warning",
+      "message": "HH02: tồn cuối số lượng 0 nhưng giá trị 1 theo sổ — giá trị treo, thường do làm tròn giá xuất"
+    },
+    {
+      "code": "PRICE_JUMP",
+      "severity": "warning",
+      "message": "HH03 · PN04: đơn giá nhập 3100000 so với lần trước 300000 lệch quá 30% — kiểm tra đơn vị tính / gõ nhầm"
+    },
+    {
+      "code": "ZERO_COST_ISSUE",
+      "severity": "warning",
+      "message": "HH04 · PX06: xuất 4 giá trị 0 — chưa chạy tính giá xuất?"
+    }
+  ],
+  "source": {
+    "file": "so-chi-tiet-vthh-mau.csv",
+    "sha256": "3c01b52e7c597cc717436e6285be00dfb8dc8c141fc03b62297f85c8bb075ce0"
+  }
+}

@@ -2388,9 +2388,9 @@
       "retail_depth": 2,
       "risk_level": "R1",
       "decision": "adapt",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/month-end-close",
       "approval_required": false,
       "integrations": [
         {
@@ -2401,7 +2401,7 @@
         }
       ],
       "aliases": [],
-      "notes": null,
+      "notes": "L2 2026-12-10: bảng trạng thái khóa sổ 18 mục, ghép result.json của 5 skill; không ghi bút toán, không khóa kỳ; 12 ca.",
       "review_status": "review_pending"
     },
     {

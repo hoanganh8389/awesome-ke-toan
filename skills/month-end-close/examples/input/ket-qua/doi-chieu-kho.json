@@ -1,0 +1,257 @@
+{
+  "schema": "awesome-ke-toan/inventory-reconciliation-result@1",
+  "skill": "inventory-reconciliation",
+  "summary": {
+    "items": 10,
+    "by_status": {
+      "khop": 3,
+      "thua": 2,
+      "thieu": 3,
+      "chua-kiem": 1,
+      "co-thuc-te-khong-co-so": 1,
+      "khac-dvt": 0
+    },
+    "surplus_value": "700000",
+    "shortage_value": "-289167",
+    "net_difference_value": "410833",
+    "unvalued_differences": 1,
+    "by_warehouse": false
+  },
+  "stock_book_vs_gl": [
+    {
+      "account": "152",
+      "stock_book": "900000",
+      "general_ledger": "900000",
+      "difference": "0",
+      "matched": true
+    },
+    {
+      "account": "156",
+      "stock_book": "28300000",
+      "general_ledger": "28350000",
+      "difference": "-50000",
+      "matched": false
+    }
+  ],
+  "invariants": {
+    "every_item_one_status": true
+  },
+  "method": [
+    "Chênh lệch số lượng = thực tế − sổ kho; giá trị chênh lệch = chênh lệch × giá trị tồn ÷ số lượng tồn trên sổ (giá bình quân của tồn cuối), làm tròn tới đồng ở bước cuối",
+    "Mã không có trong phiếu kiểm là \"chưa kiểm\", không coi là 0 (trừ khi người dùng xác nhận kiểm toàn bộ)",
+    "Nhiều dòng kiểm cùng mã (nhiều vị trí) được cộng lại",
+    "Không đề xuất bút toán xử lý thừa / thiếu: theo chế độ kế toán và quyết định xử lý của đơn vị"
+  ],
+  "assumptions": [
+    "Giá trị chênh lệch là ước tính theo giá bình quân tồn trên sổ, không phải giá xuất thực tế",
+    "Cách đọc số: \"150.000\" được hiểu là 150000 (dấu \".\" là phân cách hàng nghìn)",
+    "Cách đọc số: \"-400.000\" được hiểu là -400000 (dấu \".\" là phân cách hàng nghìn)",
+    "Cách đọc số: \"600.000\" được hiểu là 600000 (dấu \".\" là phân cách hàng nghìn)",
+    "Cách đọc số: \"900.000\" được hiểu là 900000 (dấu \".\" là phân cách hàng nghìn)"
+  ],
+  "approval_status": "not-required: read-only; xử lý chênh lệch cần biên bản và người có thẩm quyền duyệt",
+  "rows": [
+    {
+      "code": "HH001",
+      "name": "Bánh quy bơ hộp 500g",
+      "unit": "Hộp",
+      "warehouse": null,
+      "account": "156",
+      "book_qty": "120",
+      "book_value": "12000000",
+      "count_qty": "118",
+      "count_unit": "Hộp",
+      "diff_qty": "-2",
+      "unit_cost": "100000",
+      "diff_value": "-200000",
+      "status": "thieu",
+      "flags": []
+    },
+    {
+      "code": "HH002",
+      "name": "Nước suối 500ml",
+      "unit": "Chai",
+      "warehouse": null,
+      "account": "156",
+      "book_qty": "480",
+      "book_value": "2400000",
+      "count_qty": "480",
+      "count_unit": "Chai",
+      "diff_qty": "0",
+      "unit_cost": "5000",
+      "diff_value": "0",
+      "status": "khop",
+      "flags": []
+    },
+    {
+      "code": "HH004",
+      "name": "Rượu vang đỏ 750ml",
+      "unit": "Chai",
+      "warehouse": null,
+      "account": "156",
+      "book_qty": "36",
+      "book_value": "10800000",
+      "count_qty": "37",
+      "count_unit": "Chai",
+      "diff_qty": "1",
+      "unit_cost": "300000",
+      "diff_value": "300000",
+      "status": "thua",
+      "flags": []
+    },
+    {
+      "code": "HH005",
+      "name": "Trà xanh túi lọc",
+      "unit": "Hộp",
+      "warehouse": null,
+      "account": "156",
+      "book_qty": "50",
+      "book_value": "1750000",
+      "count_qty": "50",
+      "count_unit": "Hộp",
+      "diff_qty": "0",
+      "unit_cost": "35000",
+      "diff_value": "0",
+      "status": "khop",
+      "flags": []
+    },
+    {
+      "code": "HH006",
+      "name": "Kẹo dừa 500g",
+      "unit": "Gói",
+      "warehouse": null,
+      "account": "156",
+      "book_qty": "0",
+      "book_value": "150000",
+      "count_qty": "0",
+      "count_unit": "Gói",
+      "diff_qty": "0",
+      "unit_cost": null,
+      "diff_value": "0",
+      "status": "khop",
+      "flags": [
+        "VALUE_WITHOUT_QTY"
+      ]
+    },
+    {
+      "code": "HH007",
+      "name": "Mứt tết hộp",
+      "unit": "Hộp",
+      "warehouse": null,
+      "account": "156",
+      "book_qty": "-5",
+      "book_value": "-400000",
+      "count_qty": "0",
+      "count_unit": "Hộp",
+      "diff_qty": "5",
+      "unit_cost": "80000",
+      "diff_value": "400000",
+      "status": "thua",
+      "flags": [
+        "NEGATIVE_STOCK"
+      ]
+    },
+    {
+      "code": "HH008",
+      "name": "Hộp quà giấy",
+      "unit": "Cái",
+      "warehouse": null,
+      "account": "156",
+      "book_qty": "30",
+      "book_value": "1000000",
+      "count_qty": "28",
+      "count_unit": "Cái",
+      "diff_qty": "-2",
+      "unit_cost": "33333.33",
+      "diff_value": "-66667",
+      "status": "thieu",
+      "flags": []
+    },
+    {
+      "code": "HH009",
+      "name": "Bánh pía sầu riêng",
+      "unit": "Cái",
+      "warehouse": null,
+      "account": null,
+      "book_qty": null,
+      "book_value": null,
+      "count_qty": "10",
+      "count_unit": "Cái",
+      "diff_qty": "10",
+      "unit_cost": null,
+      "diff_value": null,
+      "status": "co-thuc-te-khong-co-so",
+      "flags": [
+        "COUNTED_NOT_IN_BOOK"
+      ]
+    },
+    {
+      "code": "HH010",
+      "name": "Nến thơm",
+      "unit": "Cái",
+      "warehouse": null,
+      "account": "156",
+      "book_qty": "12",
+      "book_value": "600000",
+      "count_qty": null,
+      "count_unit": null,
+      "diff_qty": null,
+      "unit_cost": null,
+      "diff_value": null,
+      "status": "chua-kiem",
+      "flags": []
+    },
+    {
+      "code": "VT001",
+      "name": "Túi nilon",
+      "unit": "Kg",
+      "warehouse": null,
+      "account": "152",
+      "book_qty": "20",
+      "book_value": "900000",
+      "count_qty": "19.5",
+      "count_unit": "Kg",
+      "diff_qty": "-0.5",
+      "unit_cost": "45000",
+      "diff_value": "-22500",
+      "status": "thieu",
+      "flags": []
+    }
+  ],
+  "issues": [
+    {
+      "code": "NEGATIVE_STOCK",
+      "severity": "error",
+      "message": "HH007: sổ kho âm -5 — xuất trước khi nhập hoặc thiếu chứng từ nhập; xử lý trước khi kết luận chênh lệch"
+    },
+    {
+      "code": "BOOK_GL_MISMATCH",
+      "severity": "error",
+      "message": "TK 156: tổng giá trị sổ kho 28300000 khác số dư sổ cái 28350000 (lệch -50000)"
+    },
+    {
+      "code": "VALUE_WITHOUT_QTY",
+      "severity": "warning",
+      "message": "HH006: số lượng tồn 0 nhưng giá trị 150000 — giá trị treo, kiểm tra tính giá xuất"
+    },
+    {
+      "code": "COUNTED_NOT_IN_BOOK",
+      "severity": "warning",
+      "message": "HH009: đếm được 10 Cái nhưng không có trên sổ kho — không định giá được (thiếu giá vốn)"
+    }
+  ],
+  "sources": {
+    "book": {
+      "file": "bao-cao-ton-kho-mau.csv",
+      "sha256": "4f58a3c87f3eb0947660953e3426e1a089d685110e5db72304c160137e167b5d"
+    },
+    "count": {
+      "file": "phieu-kiem-ke-mau.csv",
+      "sha256": "734b456dafba871001ab5f4af3818a828aa8ef5893f5e0581b9846ff17053314"
+    },
+    "gl": {
+      "file": "so-du-tai-khoan-mau.csv",
+      "sha256": "8bf9ac9e21cdc7200d8ad291672b7ab36184c765bc3eb6f306e0df6fca57c48a"
+    }
+  }
+}

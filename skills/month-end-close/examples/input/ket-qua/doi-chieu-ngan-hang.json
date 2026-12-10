@@ -1,0 +1,186 @@
+{
+  "schema": "awesome-ke-toan/bank-reconciliation-result@1",
+  "skill": "bank-reconciliation",
+  "summary": {
+    "bank": {
+      "total": 9,
+      "matched": 4,
+      "ambiguous": 2,
+      "unmatched": 3
+    },
+    "book": {
+      "total": 9,
+      "matched": 5,
+      "ambiguous": 2,
+      "unmatched": 2
+    },
+    "matches_by_confidence": {
+      "high": 1,
+      "medium": 2,
+      "low": 1
+    },
+    "window_days": 3,
+    "every_transaction_counted_once": true,
+    "period": {
+      "from": "2026-11-02",
+      "to": "2026-11-30"
+    },
+    "currency": "VND (theo file đầu vào)"
+  },
+  "balances": {
+    "bank": {
+      "opening": "50000000",
+      "closing": "61502250",
+      "method": "Đầu kỳ + tiền vào − tiền ra = cuối kỳ; kiểm tra số dư từng dòng"
+    },
+    "book": {
+      "opening": "50000000",
+      "closing": "54510000",
+      "method": "Đầu kỳ + tiền vào − tiền ra = cuối kỳ; kiểm tra số dư từng dòng"
+    }
+  },
+  "reconciliation_statement": {
+    "bank_closing": "61502250",
+    "book_closing": "54510000",
+    "difference": "6992250",
+    "opening_difference": "0",
+    "items_on_bank_not_in_book": "7192250",
+    "items_in_book_not_on_bank": "200000",
+    "unexplained": "0",
+    "formula": "Chênh lệch cuối kỳ = chênh lệch đầu kỳ + (khoản chỉ có trên sao kê) − (khoản chỉ có trên sổ); nhóm chưa xác định cặp được tính ở cả hai phía"
+  },
+  "matches": [
+    {
+      "match_id": "M001",
+      "type": "1:1",
+      "confidence": "high",
+      "rule": "reference+amount+date",
+      "bank_ids": [
+        "bank-L3"
+      ],
+      "book_ids": [
+        "book-L3"
+      ],
+      "amount": "-6840000",
+      "max_date_gap_days": 0
+    },
+    {
+      "match_id": "M002",
+      "type": "1:1",
+      "confidence": "medium",
+      "rule": "amount+date",
+      "bank_ids": [
+        "bank-L2"
+      ],
+      "book_ids": [
+        "book-L2"
+      ],
+      "amount": "18150000",
+      "max_date_gap_days": 0
+    },
+    {
+      "match_id": "M003",
+      "type": "1:1",
+      "confidence": "medium",
+      "rule": "amount+date",
+      "bank_ids": [
+        "bank-L8"
+      ],
+      "book_ids": [
+        "book-L8"
+      ],
+      "amount": "-12000000",
+      "max_date_gap_days": 1
+    },
+    {
+      "match_id": "M004",
+      "type": "1:2",
+      "confidence": "low",
+      "rule": "split-sum+date (cần duyệt)",
+      "bank_ids": [
+        "bank-L4"
+      ],
+      "book_ids": [
+        "book-L4",
+        "book-L5"
+      ],
+      "amount": "5000000",
+      "max_date_gap_days": 1
+    }
+  ],
+  "ambiguous": [
+    {
+      "group_id": "A001",
+      "amount": "1500000",
+      "bank_ids": [
+        "bank-L5",
+        "bank-L6"
+      ],
+      "book_ids": [
+        "book-L6",
+        "book-L7"
+      ],
+      "reason": "2 giao dịch ngân hàng và 2 chứng từ cùng số tiền trong cửa sổ 3 ngày — cần người chọn cặp (dựa vào chứng từ gốc)"
+    }
+  ],
+  "exceptions": [
+    {
+      "side": "bank",
+      "id": "bank-L7",
+      "date": "2026-11-10",
+      "amount": "-11000",
+      "description": "Phi quan ly tai khoan T11",
+      "reference": "FT006",
+      "category": "bank_fee_not_booked",
+      "suggestion": "Phí ngân hàng chưa hạch toán — đề xuất lập chứng từ phí (cần duyệt)"
+    },
+    {
+      "side": "bank",
+      "id": "bank-L9",
+      "date": "2026-11-30",
+      "amount": "4200000",
+      "description": "KH D thanh toan",
+      "reference": "FT008",
+      "category": "bank_not_in_book",
+      "suggestion": "Tìm chứng từ tương ứng hoặc lập chứng từ (cần duyệt); cùng số tiền với book-L9 (2026-11-20) nhưng lệch quá 3 ngày"
+    },
+    {
+      "side": "bank",
+      "id": "bank-L10",
+      "date": "2026-11-30",
+      "amount": "3250",
+      "description": "Tra lai tien gui",
+      "reference": "FT009",
+      "category": "interest_not_booked",
+      "suggestion": "Lãi tiền gửi chưa hạch toán — đề xuất lập chứng từ (cần duyệt)"
+    },
+    {
+      "side": "book",
+      "id": "book-L9",
+      "date": "2026-11-20",
+      "amount": "4200000",
+      "description": "Thu KH D",
+      "reference": "BC006",
+      "category": "book_not_in_bank",
+      "suggestion": "Kiểm tra giao dịch đang chuyển / chưa được ngân hàng ghi nhận; cùng số tiền với bank-L9 (2026-11-30) nhưng lệch quá 3 ngày"
+    },
+    {
+      "side": "book",
+      "id": "book-L10",
+      "date": "2026-11-28",
+      "amount": "-7000000",
+      "description": "Trả tiền NCC E (UNC chưa báo nợ)",
+      "reference": "PC0014",
+      "category": "book_not_in_bank",
+      "suggestion": "Kiểm tra giao dịch đang chuyển / chưa được ngân hàng ghi nhận"
+    }
+  ],
+  "issues": [],
+  "assumptions": [
+    "bank: cột ngày=\"Ngày giao dịch\", nội dung=\"Nội dung\", tham chiếu=\"Số tham chiếu\", tiền vào=\"Ghi có\", tiền ra=\"Ghi nợ\", số dư=\"Số dư\"",
+    "Dòng 7 (bank): \"11.000\" được hiểu là 11000 (dấu \".\" là phân cách hàng nghìn)",
+    "Dòng 10 (bank): \"3.250\" được hiểu là 3250 (dấu \".\" là phân cách hàng nghìn)",
+    "book: cột ngày=\"Ngày chứng từ\", nội dung=\"Diễn giải\", tham chiếu=\"Số chứng từ\", tiền vào=\"Thu\", tiền ra=\"Chi\""
+  ],
+  "approval_status": "not-required: read-only; mọi đề xuất bút toán cần người duyệt"
+}

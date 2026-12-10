@@ -1,0 +1,81 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "068",
+  "slug": "month-end-close",
+  "title_vi": "Khóa sổ cuối tháng: checklist, đối chiếu, vướng mắc",
+  "title_en": "Month-end close",
+  "description": "Bảng cân đối số phát sinh của tháng + tháng trước + kết quả các skill đối chiếu (ngân hàng, kho, giá vốn, tuổi nợ, hóa đơn) + xác nhận có tên người → bảng trạng thái khóa sổ 18 mục, vướng mắc để giao việc, kết luận có thể khóa sổ hay chưa. Không ghi bút toán, không khóa kỳ.",
+  "roles": [
+    "ke-toan-truong",
+    "ke-toan-vien",
+    "dich-vu-ke-toan"
+  ],
+  "jobs": [
+    "JTBD-037"
+  ],
+  "category": "ghi-so-khoa-so",
+  "supported_modes": [
+    "M2"
+  ],
+  "min_mode": "M2",
+  "tools_required": [
+    "node>=22 cho script (M2); kết quả result.json của các skill đối chiếu nếu có"
+  ],
+  "tools_optional": [],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Quy tắc dư sai bên và kết chuyển loại 5–9 là nguyên tắc chung của hệ thống tài khoản (TT 200, TT 133, TT 99 hiệu lực 01/01/2026); cần chuyên gia duyệt cho tài khoản đặc thù.",
+  "upstream_sources": [
+    "research/jtbd.md JTBD-037"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "open-ketoan",
+      "interface": "POST /api/v1/closing/preview (ai: read); /api/v1/closing/run, /api/v1/periods/locks (ai: deny)",
+      "status": "available (đọc tại packages/kernel/src/modules/closing/closing.routes.ts:89 và periods/period.routes.ts:206, commit af5305ec; bản clone không ở main)",
+      "use": "Xem trước kết chuyển; skill không bao giờ gọi API khóa sổ / khóa kỳ — chưa kiểm thử tích hợp"
+    }
+  ],
+  "known_limits": [
+    "Bảng cân đối số phát sinh phải là CSV một dòng tiêu đề; file xuất có tiêu đề hai dòng phải gộp trước",
+    "Quy tắc dư sai bên (K04, K05) và kết chuyển loại 5–9 (K06) là nguyên tắc chung; tài khoản đặc thù cần chuyên gia xem",
+    "Mục đối chiếu chỉ đọc result.json của các skill awesome-ke-toan; kết quả từ công cụ khác phải được xác nhận tay",
+    "Danh sách việc thủ công cố định 6 mục (M01–M06)",
+    "Đối chiếu ngân hàng so với TK 112 tổng: nếu chỉ đối chiếu một trong nhiều tài khoản ngân hàng sẽ báo cần xem",
+    "Không lập bút toán kết chuyển / điều chỉnh, không khóa kỳ",
+    "Chưa thử với bảng cân đối xuất thật từ MISA / Fast; chưa phỏng vấn người dùng"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}

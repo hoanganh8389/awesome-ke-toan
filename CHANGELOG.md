@@ -9,6 +9,7 @@
 - `inventory-reconciliation` (#028) L2 (đường script): phiếu kiểm kê ↔ báo cáo tồn ↔ số dư TK kho; thừa / thiếu từng mã với giá trị ước tính theo giá bình quân sổ, mã chưa kiểm không coi là 0, hàng có thực tế không có sổ, tồn âm, sổ kho lệch sổ cái. 13 ca kiểm thử.
 - `ecommerce-profit-analyzer` (#050) L2 (đường script): lãi thật theo SKU × kênh từ file đơn hàng của từng kênh, giá vốn và chi phí kênh; mọi khoản phí lấy từ file (không biểu phí dựng sẵn); SKU lỗ, đơn lỗ, kiểm tra tiền sàn trả từng đơn, phí cả đơn lặp trên từng dòng. 14 ca kiểm thử.
 - `cost-of-goods-check` (#066) L2 (đường script): tính lại giá xuất từng phiếu theo phương pháp đơn vị khai (bình quân cuối kỳ / bình quân tức thời / FIFO), so với sổ; ngoại lệ giá trị treo, xuất trước nhập, xuất giá 0, đơn giá xuất ngoài khoảng giá nhập, đơn giá nhập nhảy. 11 ca kiểm thử.
+- `month-end-close` (#068) L2 (đường script): bảng trạng thái khóa sổ 18 mục từ bảng cân đối số phát sinh, kỳ trước, kết quả của 5 skill đối chiếu và xác nhận có tên người; kết luận chưa thể khóa / chưa đủ thông tin / có thể khóa. Không ghi bút toán, không khóa kỳ. 12 ca kiểm thử.
 - `lib/einvoice-files.mjs`: đọc file/ZIP hóa đơn dùng chung (chuyển từ invoice-to-excel).
 - `lib/vndate.mjs`: đọc ngày kiểu Việt Nam dùng chung (chuyển từ bank-reconciliation, hành vi không đổi).
 - `lib/einvoice.mjs`: engine đọc hóa đơn dùng chung (chuyển từ invoice-reader, hành vi không đổi); `lib/unzip.mjs`: đọc ZIP không giải nén ra đĩa, chặn zip bomb.
