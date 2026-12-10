@@ -24,9 +24,10 @@ An open library of **AI Skills for Vietnamese accountants and business owners**,
 | 066 | [Cost of goods check](skills/cost-of-goods-check/README.vi.md) | Kiểm tra giá vốn theo chính sách | [Prompt](skills/cost-of-goods-check/PROMPT.md) · [Skill](skills/cost-of-goods-check/SKILL.md) |
 | 068 | [Month-end close](skills/month-end-close/README.vi.md) | Khóa sổ cuối tháng: checklist, đối chiếu, vướng mắc | [Prompt](skills/month-end-close/PROMPT.md) · [Skill](skills/month-end-close/SKILL.md) |
 | 077 | [Tax risk scanner](skills/tax-risk-scanner/README.vi.md) | Rà soát dấu hiệu thiếu/sai hồ sơ thuế | [Prompt](skills/tax-risk-scanner/PROMPT.md) · [Skill](skills/tax-risk-scanner/SKILL.md) |
+| 081 | [Document trace](skills/document-trace/README.vi.md) | Truy vết chứng từ đầu–cuối, liên kết thiếu | [Prompt](skills/document-trace/PROMPT.md) · [Skill](skills/document-trace/SKILL.md) |
 | 099 | [Management dashboard builder](skills/management-dashboard-builder/README.vi.md) | Báo cáo quản trị có định nghĩa chỉ số | [Prompt](skills/management-dashboard-builder/PROMPT.md) · [Skill](skills/management-dashboard-builder/SKILL.md) |
 
-**Tiến độ:** 14/100 skill đạt L2 · 86 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
+**Tiến độ:** 15/100 skill đạt L2 · 85 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
 <!-- akt:catalog:end -->
 
 "L2" means: synthetic sample data, golden cases with hand-computed expected results, every critical case passing, and an Evidence Ledger record. Only the **Node.js script path** is tested; use through the Claude or ChatGPT interfaces is not yet tested automatically. No accounting expert review yet (`review_pending`).

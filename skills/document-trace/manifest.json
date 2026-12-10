@@ -1,0 +1,90 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "081",
+  "slug": "document-trace",
+  "title_vi": "Truy vết chứng từ đầu–cuối, liên kết thiếu",
+  "title_en": "Document trace",
+  "description": "Danh sách chứng từ CSV theo loại (đơn mua, phiếu nhập, hóa đơn mua vào, chi tiền; đơn bán, phiếu xuất, hóa đơn bán ra, thu tiền) có cột Tham chiếu → đồ thị chứng từ {from, to, role} như document_links của open-silk, nhóm chứng từ liên thông, 10 quy tắc liên kết thiếu (P1–P5, S1–S4), so số tiền dọc chuỗi theo nhóm, khác đối tượng, ngày đi ngược, tham chiếu không có trong file, trùng số; tra một chứng từ hai chiều có giới hạn độ sâu / số nút. Chỉ đọc.",
+  "roles": [
+    "ke-toan-vien",
+    "ke-toan-truong",
+    "chu-chuoi"
+  ],
+  "jobs": [
+    "JTBD-029",
+    "JTBD-037"
+  ],
+  "category": "kiem-toan-truy-vet",
+  "supported_modes": [
+    "M0"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script; bản prompt dùng được không cần cài"
+  ],
+  "tools_optional": [
+    "open-silk core.trace.lookup (MCP chỉ đọc) thay cho xuất file"
+  ],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Không áp dụng quy tắc pháp lý nào (ca DT-15 chặn nhúng điều luật / ngưỡng vào skill).",
+  "upstream_sources": [
+    "research/jtbd.md JTBD-029, JTBD-037",
+    "open-silk packages/platform/src/core/trace-lookup.ts @d7b486d3"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "open-silk",
+      "interface": "MCP core.trace.lookup (GET /api/v1/trace, documents:read, ai read)",
+      "status": "available (đọc tại packages/platform/src/core/trace-lookup.ts:278–289, commit d7b486d3)",
+      "use": "Cùng dạng nút / cạnh với result.json; khi dữ liệu đã ở open-silk thì tra trực tiếp thay vì xuất file — skill không gọi MCP, chưa kiểm thử tích hợp"
+    },
+    {
+      "repo": "open-ketoan",
+      "interface": "core.document-link.list (GET /api/v1/document-links, một bước, mcp: false, ai read)",
+      "status": "available qua HTTP, không qua MCP (apps/api/src/modules/doc-refs/doc-ref.routes.ts:54, commit af5305ec; bản clone không ở main) — ghi OKG-016",
+      "use": "Chưa có truy vết nhiều bước cho AI; xem research/open-ketoan-ai-gateway-ledger.md"
+    }
+  ],
+  "known_limits": [
+    "Chỉ nối theo cột Tham chiếu; không tự ghép theo số tiền / ngày khi thiếu tham chiếu",
+    "Tham chiếu chỉ trỏ về bước trước cùng chuỗi; chứng từ điều chỉnh / trả hàng / hóa đơn thay thế chưa có loại riêng",
+    "Phiếu xuất kho mang giá vốn nên không so số tiền",
+    "Hóa đơn cần số dạng ký hiệu/số để không trùng số giữa người bán",
+    "Số tiền so theo cả nhóm; nhóm lớn (một hóa đơn gộp nhiều đơn) có thể bù trừ chênh lệch giữa các chứng từ",
+    "Chưa thử với file xuất thật từ MISA / KiotViet / Sapo; chưa phỏng vấn người dùng"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}

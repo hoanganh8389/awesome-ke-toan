@@ -2833,9 +2833,9 @@
       "title_en": "Document trace",
       "category": "kiem-toan-truy-vet",
       "supported_modes": [
-        "M2"
+        "M0"
       ],
-      "min_mode": "M2",
+      "min_mode": "M0",
       "phase": "P1",
       "score": 68,
       "scores": {
@@ -2851,20 +2851,26 @@
       "retail_depth": 2,
       "risk_level": "R1",
       "decision": "adapt",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/document-trace",
       "approval_required": false,
       "integrations": [
         {
           "repo": "open-silk",
           "interface": "MCP core.trace.lookup",
           "status": "available",
-          "ref": "platform/src/core/trace-lookup.ts:289 @58f5795b"
+          "ref": "packages/platform/src/core/trace-lookup.ts:278 @d7b486d3"
+        },
+        {
+          "repo": "open-ketoan",
+          "interface": "GET /api/v1/document-links (core.document-link.list, mcp: false)",
+          "status": "available",
+          "ref": "apps/api/src/modules/doc-refs/doc-ref.routes.ts:54 @af5305ec; OKG-016"
         }
       ],
       "aliases": [],
-      "notes": null,
+      "notes": "L2 2026-12-10: chế độ file — 8 loại chứng từ, nối theo cột Tham chiếu thành đồ thị {from,to,role} như document_links; 10 quy tắc liên kết thiếu, so số tiền theo nhóm, khác đối tượng, tra hai chiều có giới hạn như core.trace.lookup; 15 ca.",
       "review_status": "review_pending"
     },
     {

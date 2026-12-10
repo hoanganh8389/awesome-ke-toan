@@ -2,7 +2,7 @@
 
 > Tệp sinh tự động từ [catalog/skills.json](../catalog/skills.json) bằng `npm run catalog` — không sửa tay.
 
-Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 86 · L1: 0 · L2: 14 · L3: 0 · L4: 0 · L5: 0
+Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 85 · L1: 0 · L2: 15 · L3: 0 · L4: 0 · L5: 0
 
 **Điểm** = Σ(trọng số × điểm tiêu chí / 5); trọng số: tần suất 20, tiết kiệm thời gian 20, kiểm soát 15, dễ dùng 15, khả thi 15, tái sử dụng 10, cộng đồng 5. Điểm là giả thuyết ưu tiên của người nghiên cứu (desk research), chưa phải dữ liệu thị trường. Chưa có phỏng vấn.
 
@@ -132,7 +132,7 @@ Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 86 · L1: 0 · L
 
 | ID | Skill | Việc | Mode | Phase | Điểm | Bán lẻ | Rủi ro | Quyết định | Mức |
 |---|---|---|---|---|---:|---:|---|---|---|
-| 081 | `document-trace` | Truy vết chứng từ đầu–cuối, liên kết thiếu | M2 | P1 | 68 | 2 | R1 | adapt | L0 |
+| 081 | [`document-trace`](../skills/document-trace/README.vi.md) | Truy vết chứng từ đầu–cuối, liên kết thiếu — _L2 2026-12-10: chế độ file — 8 loại chứng từ, nối theo cột Tham chiếu thành đồ thị {from,to,role} như document_links; 10 quy tắc liên kết thiếu, so số tiền theo nhóm, khác đối tượng, tra hai chiều có giới hạn như core.trace.lookup; 15 ca._ | M0 | P1 | 68 | 2 | R1 | adapt | L2 |
 | 082 | `product-trace` | Truy vết item/lô/serial | M2 | P3 | 64 | 2 | R1 | adapt | L0 |
 | 083 | `ledger-trace` | Từ sổ cái về chứng từ và ngược lại | M2 | P2 | 67 | 1 | R1 | adapt | L0 |
 | 084 | `revenue-integrity-check` | Kiểm tra tính đầy đủ doanh thu | M2 | P3 | 66 | 2 | R1 | build | L0 |
