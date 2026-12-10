@@ -1,0 +1,428 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T124944-9cb39e89",
+  "skill_id": "041",
+  "skill": "retail-pos-setup",
+  "skill_version": "0.1.0",
+  "commit": "70fb7c61343ff1ebdfd7708c14a7cce851fc6ad7",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T12:49:44.142Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "cua-hang.csv",
+      "fixture_hash": "c91a7a442ec473f3b79ffa838850230da4afc03fc6a0313bd711beb143db98b7",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "hang-hoa.csv",
+      "fixture_hash": "2fbdd84beef06431169489fb4b062c4991fd4bf1e31729ff82fd0509bd9393ee",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "don-vi-quy-doi.csv",
+      "fixture_hash": "e69032548a18c23b55ba5d15918ebc382828a8335c3a5d80612789f692eb0c15",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "bang-gia.csv",
+      "fixture_hash": "416b2213d771bfab9c9e794fb89f3aa3d0110d922dae7c0b18f42f9e8d256783",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "ton-dau.csv",
+      "fixture_hash": "ec9aaa112824c45f5c349e5896e1b7b2ea346997eaa6c836ae95a110d77bb206",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "thanh-toan.csv",
+      "fixture_hash": "1a950417e27d11b4dc059e6c98f482f6906da4098403703381d1db006c08f91f",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "ly-do-thu-chi.csv",
+      "fixture_hash": "b10d9bfcfe0acb6b3db58db4d91f5057a3f78446b506df3099253d88226ef9a6",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "so-chung-tu.csv",
+      "fixture_hash": "4b99e703be9fb06c5c60926222564e62f1b03776d140038c1770439787b960b8",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "bang-gia.csv",
+      "fixture_hash": "daee4093fd15c46e9e479c0840b9a448df6ab4568b05d9708d29724d69675531",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "RP-01",
+      "title": "Bộ mẫu: 19 lỗi, 10 cảnh báo, 3 thông tin; chưa đủ điều kiện nên KHÔNG có bản dự thảo",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 17.03,
+      "error": null
+    },
+    {
+      "id": "RP-02",
+      "title": "Lỗi chặn: đúng mã, đúng đối tượng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 6.73,
+      "error": null
+    },
+    {
+      "id": "RP-03",
+      "title": "Cảnh báo bán lẻ: mã vạch sai số kiểm tra, giá 0, thùng đắt hơn lẻ, bán dưới vốn (quy đổi đơn vị), bảng giá chi nhánh thiếu hàng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 5.12,
+      "error": null
+    },
+    {
+      "id": "RP-04",
+      "title": "So với bảng giá đang dùng: đổi giá có %; giá không còn trong bản mới giữ nguyên, không đề xuất xóa",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 5.32,
+      "error": null
+    },
+    {
+      "id": "RP-05",
+      "title": "Tồn đầu: quy đổi thùng → hộp, giá trị theo kho bằng số thập phân chính xác, dòng lỗi không cộng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 5.83,
+      "error": null
+    },
+    {
+      "id": "RP-06",
+      "title": "Số dư tài khoản kho: khớp không báo; lệch là lỗi; còn dòng chưa có giá vốn thì chỉ cảnh báo chưa so được",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 10.22,
+      "error": null
+    },
+    {
+      "id": "RP-07",
+      "title": "Bộ sạch: bản dự thảo đúng dạng đầu vào core.catalog.import của open-ketoan, tiền là chuỗi thập phân",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.7,
+      "error": null
+    },
+    {
+      "id": "RP-08",
+      "title": "Thiếu file bắt buộc / thiếu cột: dừng rõ; file tùy chọn không có thì ghi \"chưa thiết lập\", không báo lỗi",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.35,
+      "error": null
+    },
+    {
+      "id": "RP-09",
+      "title": "CLI: có lỗi thì không ghi dự thảo và XÓA bản dự thảo cũ trong thư mục kết quả; bộ sạch ghi dự thảo kèm sha256; --out trùng đầu vào bị từ chối",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 568.52,
+      "error": null
+    },
+    {
+      "id": "RP-10",
+      "title": "Đánh số chứng từ: tiền tố trùng là lỗi; loại bị từ chối không bị báo \"chưa đặt\" lần nữa; thiếu loại bán lẻ là cảnh báo",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 1.78,
+      "error": null
+    },
+    {
+      "id": "RP-11",
+      "title": "Mã thuế là của người dùng: thiếu thì nhắc kế toán chọn, skill không đề xuất thuế suất; không có điều luật / thuế suất / ngưỡng trong skill",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 7.13,
+      "error": null
+    },
+    {
+      "id": "RP-12",
+      "title": "File Excel: 6 sheet; sheet Duyet có cột Người duyệt / Ngày duyệt; Can sua có cột Người sửa",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 18.44,
+      "error": null
+    },
+    {
+      "id": "RP-14",
+      "title": "Bán dưới vốn theo đơn vị quy đổi: thùng 350.000 < 48 hộp × vốn 7.500 = 360.000",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.47,
+      "error": null
+    },
+    {
+      "id": "RP-13",
+      "title": "Chỉ đọc: file đầu vào không đổi sau khi chạy",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 209.34,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "RP-01",
+      "critical": true,
+      "name": "đếm",
+      "pass": true
+    },
+    {
+      "case": "RP-01",
+      "critical": true,
+      "name": "tình trạng",
+      "pass": true
+    },
+    {
+      "case": "RP-01",
+      "critical": true,
+      "name": "danh mục kiểm tra",
+      "pass": true
+    },
+    {
+      "case": "RP-02",
+      "critical": true,
+      "name": "lỗi",
+      "pass": true
+    },
+    {
+      "case": "RP-03",
+      "critical": true,
+      "name": "cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "RP-04",
+      "critical": true,
+      "name": "đổi giá",
+      "pass": true
+    },
+    {
+      "case": "RP-04",
+      "critical": true,
+      "name": "không có trong bản mới",
+      "pass": true
+    },
+    {
+      "case": "RP-04",
+      "critical": true,
+      "name": "giá mới",
+      "pass": true
+    },
+    {
+      "case": "RP-05",
+      "critical": true,
+      "name": "theo kho",
+      "pass": true
+    },
+    {
+      "case": "RP-05",
+      "critical": true,
+      "name": "quy đổi",
+      "pass": true
+    },
+    {
+      "case": "RP-05",
+      "critical": true,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "RP-06",
+      "critical": true,
+      "name": "khớp",
+      "pass": true
+    },
+    {
+      "case": "RP-06",
+      "critical": true,
+      "name": "lệch",
+      "pass": true
+    },
+    {
+      "case": "RP-06",
+      "critical": true,
+      "name": "chưa đủ giá vốn",
+      "pass": true
+    },
+    {
+      "case": "RP-07",
+      "critical": true,
+      "name": "tình trạng",
+      "pass": true
+    },
+    {
+      "case": "RP-07",
+      "critical": true,
+      "name": "khóa",
+      "pass": true
+    },
+    {
+      "case": "RP-07",
+      "critical": true,
+      "name": "mặt hàng có đơn vị quy đổi",
+      "pass": true
+    },
+    {
+      "case": "RP-07",
+      "critical": true,
+      "name": "giá",
+      "pass": true
+    },
+    {
+      "case": "RP-07",
+      "critical": true,
+      "name": "bảng giá chung",
+      "pass": true
+    },
+    {
+      "case": "RP-07",
+      "critical": true,
+      "name": "hình thức thanh toán",
+      "pass": true
+    },
+    {
+      "case": "RP-07",
+      "critical": true,
+      "name": "không có số thực trong dự thảo",
+      "pass": true
+    },
+    {
+      "case": "RP-08",
+      "critical": true,
+      "name": "mã",
+      "pass": true
+    },
+    {
+      "case": "RP-08",
+      "critical": true,
+      "name": "tối thiểu",
+      "pass": true
+    },
+    {
+      "case": "RP-09",
+      "critical": true,
+      "name": "exit",
+      "pass": true
+    },
+    {
+      "case": "RP-09",
+      "critical": true,
+      "name": "dự thảo",
+      "pass": true
+    },
+    {
+      "case": "RP-09",
+      "critical": true,
+      "name": "sha256",
+      "pass": true
+    },
+    {
+      "case": "RP-09",
+      "critical": true,
+      "name": "chạy lại có lỗi: chỉ còn file của người dùng",
+      "pass": true
+    },
+    {
+      "case": "RP-10",
+      "critical": false,
+      "name": "mã",
+      "pass": true
+    },
+    {
+      "case": "RP-11",
+      "critical": true,
+      "name": "không có luật / thuế suất",
+      "pass": true
+    },
+    {
+      "case": "RP-11",
+      "critical": true,
+      "name": "nhắc chọn mã thuế",
+      "pass": true
+    },
+    {
+      "case": "RP-11",
+      "critical": true,
+      "name": "mọi mục có việc cần làm",
+      "pass": true
+    },
+    {
+      "case": "RP-12",
+      "critical": false,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "RP-12",
+      "critical": false,
+      "name": "dòng",
+      "pass": true
+    },
+    {
+      "case": "RP-12",
+      "critical": false,
+      "name": "duyệt khi sạch",
+      "pass": true
+    },
+    {
+      "case": "RP-12",
+      "critical": false,
+      "name": "trong file",
+      "pass": true
+    },
+    {
+      "case": "RP-12",
+      "critical": false,
+      "name": "nguồn có sha256",
+      "pass": true
+    },
+    {
+      "case": "RP-14",
+      "critical": true,
+      "name": "cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "RP-14",
+      "critical": true,
+      "name": "nội dung",
+      "pass": true
+    },
+    {
+      "case": "RP-13",
+      "critical": true,
+      "name": "không đổi",
+      "pass": true
+    }
+  ],
+  "pass_count": 39,
+  "fail_count": 0,
+  "duration_ms": 865,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R2",
+  "review_status": "review_pending",
+  "limitations": [
+    "Chỉ lập dự thảo; không gọi API / MCP ghi, không nạp, không xóa",
+    "Chưa đọc trực tiếp Excel: mỗi sheet lưu thành CSV với tên file cố định",
+    "Khuyến mại, giá theo nhóm khách, hạn mức giảm giá chưa thuộc phạm vi",
+    "Giá vốn để so bán dưới vốn chỉ lấy từ tồn đầu (bình quân theo mặt hàng, mọi kho)",
+    "Tên trường lý do thu chi trong bản dự thảo cần đối chiếu với core.posting-reason.upsert trước khi nạp",
+    "Đánh số chứng từ và tồn đầu kỳ: chưa tìm thấy cổng nạp trong Open-Kế toán, cài tay",
+    "Chưa thử nạp vào Open-Kế toán thật; chưa thử file xuất từ KiotViet / Sapo / MISA; chưa phỏng vấn người dùng"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "eec919cea490225a03f356a5e38f40dd7f0043fccee8f25a025f652e0bd47339"
+}
