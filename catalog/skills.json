@@ -1573,9 +1573,9 @@
       "title_en": "Marketplace settlement reconciliation",
       "category": "ban-hang-pos-tmdt",
       "supported_modes": [
-        "M2"
+        "M0"
       ],
-      "min_mode": "M2",
+      "min_mode": "M0",
       "phase": "P2",
       "score": 85,
       "scores": {
@@ -1591,20 +1591,26 @@
       "retail_depth": 2,
       "risk_level": "R1",
       "decision": "build",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/ecommerce-settlement-recon",
       "approval_required": false,
       "integrations": [
         {
-          "repo": "all",
+          "repo": "awesome-ke-toan",
+          "interface": "bank-statement-reader (#051) → --sao-ke",
+          "status": "available",
+          "ref": "mẫu theo cột #051"
+        },
+        {
+          "repo": "open-ketoan",
           "interface": "đối soát tiền sàn",
           "status": "not-found",
-          "ref": "capability audit 2026-12-10"
+          "ref": "không thấy trong mã @af5305ec; OKG-031"
         }
       ],
       "aliases": [],
-      "notes": null,
+      "notes": "L2 2026-12-10: báo cáo thu nhập theo đơn của từng sàn → kiểm công thức từng đơn, phân loại hoàn, so với sổ shop (chưa được trả, hủy vẫn trả, hoàn chưa ghi), phí theo kênh × cột × tháng, ví sàn, rút tiền ↔ sao kê; không có biểu phí; tên cột sàn chuyển ra lib/marketplace.mjs; 11 ca.",
       "review_status": "review_pending"
     },
     {

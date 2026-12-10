@@ -1,0 +1,93 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "046",
+  "slug": "ecommerce-settlement-recon",
+  "title_vi": "Đối soát tiền sàn: phí, hoàn, điều chỉnh, tiền treo",
+  "title_en": "Marketplace settlement reconciliation",
+  "description": "Báo cáo thu nhập / quyết toán theo đơn của từng sàn (khoản trừ ghi âm hoặc dương) → kiểm từng đơn tiền sàn trả = doanh thu − giảm giá shop − hoàn − phí − thuế, phân loại hoàn, báo đơn trả trùng; so với danh sách đơn của shop (chưa được trả kèm số ngày, sàn trả mà sổ không có, hủy vẫn được trả, sàn đã hoàn mà sổ chưa ghi, lệch tiền hàng); phí / thuế theo kênh × cột × tháng; ví sàn đầu + trả − rút = cuối; lần rút ↔ tiền vào trên sao kê. Chỉ đọc; không có biểu phí / thuế suất, không hạch toán, không gọi API sàn.",
+  "roles": [
+    "ke-toan-vien",
+    "dich-vu-ke-toan",
+    "chu-shop",
+    "chu-chuoi"
+  ],
+  "jobs": [
+    "JTBD-001",
+    "JTBD-002",
+    "JTBD-004"
+  ],
+  "category": "ban-hang-pos-tmdt",
+  "supported_modes": [
+    "M0"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script; bản prompt dùng được không cần cài"
+  ],
+  "tools_optional": [
+    "bank-statement-reader (#051) chuẩn hóa sao kê cho --sao-ke",
+    "ecommerce-profit-analyzer (#050) dùng chung tên cột sàn (lib/marketplace.mjs)"
+  ],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Không áp dụng quy tắc pháp lý nào; không có biểu phí hay thuế suất của sàn; phí / thuế là các cột có trong báo cáo người dùng đưa.",
+  "upstream_sources": [
+    "skills/ecommerce-profit-analyzer (lib/marketplace.mjs: tên cột sàn, nhận cột phí / thuế, dấu chiếm đa số — chuyển ra dùng chung, kết quả #050 trên mẫu không đổi)",
+    "research/jtbd.md JTBD-001, JTBD-002, JTBD-004"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "awesome-ke-toan",
+      "interface": "skills/bank-statement-reader (#051) — sao-ke-chuan/<số tài khoản>.csv làm --sao-ke",
+      "status": "available — mẫu sao-ke-chuan-0000000001.csv theo đúng cột #051 xuất",
+      "use": "Chuẩn hóa sao kê rồi khớp lần rút tiền sàn"
+    },
+    {
+      "repo": "open-ketoan",
+      "interface": "nhận báo cáo sàn / ví sàn / đối soát tiền sàn: chưa có",
+      "status": "không thấy trong mã @af5305ec (bản clone không ở main); 'marketplace' trong tài liệu là chợ gói định khoản (docs/00-CANON.md:190, đề xuất) — OKG-031",
+      "use": "Không có"
+    }
+  ],
+  "known_limits": [
+    "Cột nhận theo tên phổ biến (references/method.md#cot), không theo file xuất thật của sàn nào; chưa thử với báo cáo thật",
+    "Chỉ đọc CSV; báo cáo .xlsx phải lưu lại dạng CSV",
+    "Cột số không nhận ra (điều chỉnh, trợ giá…) chỉ được báo, không đưa vào công thức",
+    "Không kiểm tỷ lệ thuế sàn khấu trừ, không đọc hóa đơn phí sàn, không gợi ý tài khoản hạch toán",
+    "Khớp rút tiền theo số tiền bằng nhau trong cửa sổ ngày; tiền về gộp nhiều lần rút không được khớp",
+    "Chưa phỏng vấn người dùng"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P2",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script chỉ đọc file, không sửa, không gửi dữ liệu ra mạng. Báo cáo sàn và sao kê là dữ liệu thật của shop: khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "báo cáo sàn, danh sách đơn, rút tiền, ví, sao kê người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}

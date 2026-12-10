@@ -3,27 +3,15 @@
 // Read-only. No fee schedule is built in: every fee comes from the user's own files.
 import { parseCsv, toRecords, pickColumn, fold } from './_lib/csv.mjs';
 import { parseAmount, add, sub, mul, div, round, str, abs, ZERO, dec } from './_lib/decimal.mjs';
+import { MARKET_ALIASES, isFee, isTax, signOf } from './_lib/marketplace.mjs';
 
 export const SCHEMA = 'awesome-ke-toan/ecommerce-profit-result@1';
 const HUNDRED = dec('100');
 
-export const ALIASES = {
-  order: ['Mã đơn hàng', 'Mã đơn', 'Số đơn', 'ID đơn hàng', 'Order ID', 'Order No'],
-  date: ['Ngày hoàn thành', 'Ngày đặt hàng', 'Ngày bán', 'Ngày', 'Order date', 'Created time'],
-  sku: ['SKU phân loại hàng', 'Mã SKU', 'SKU', 'Seller SKU', 'Mã hàng', 'Mã sản phẩm'],
-  name: ['Tên sản phẩm', 'Tên hàng', 'Product name'],
-  qty: ['Số lượng', 'SL', 'Quantity'],
-  gross: ['Doanh thu trước giảm giá', 'Tổng tiền hàng', 'Thành tiền', 'Doanh thu', 'Giá bán', 'Gross sales', 'Subtotal before discount'],
-  discount: ['Mã giảm giá của Shop', 'Giảm giá người bán', 'Giảm giá của shop', 'Giảm giá', 'Chiết khấu', 'Seller discount'],
-  refund: ['Hoàn tiền', 'Số tiền hoàn', 'Tiền hoàn', 'Refund', 'Refund amount'],
-  return_qty: ['Số lượng trả', 'SL trả', 'Số lượng hoàn', 'SL hoàn', 'Returned quantity'],
-  settlement: ['Tiền sàn trả', 'Số tiền quyết toán', 'Tổng tiền quyết toán', 'Thực nhận', 'Số tiền thực nhận', 'Settlement amount'],
-};
+export const ALIASES = MARKET_ALIASES;
 const COST_ALIASES = { code: ['Mã hàng', 'Mã SKU', 'SKU', 'Mã sản phẩm', 'Mã chuẩn'], name: ['Tên hàng', 'Tên sản phẩm'], cost: ['Giá vốn', 'Giá vốn đơn vị', 'Đơn giá vốn', 'Giá nhập', 'Unit cost'] };
 const CC_ALIASES = { channel: ['Kênh', 'Kênh bán', 'Channel'], item: ['Khoản mục', 'Nội dung', 'Diễn giải', 'Item'], amount: ['Số tiền', 'Chi phí', 'Amount'], sku: ['Mã SKU', 'Mã hàng', 'SKU'] };
 const ALL_CHANNELS = new Set(['', 'tat ca', 'chung', 'all']);
-const isFee = (f) => /^phi\b/.test(f) || /\bfee\b/.test(f) || /commission|hoa hong/.test(f);
-const isTax = (f) => /^thue\b/.test(f) || /\b(tax|vat)\b/.test(f);
 
 const err = (code, message) => Object.assign(new Error(message), { code });
 
@@ -80,15 +68,6 @@ function readCosts(text, issues, num) {
     costs.set(k, { cost: v, name: c.name ? r[c.name] : '' });
   }
   return costs;
-}
-
-/** Sign convention of an amount column: the dominant sign means "cost / deduction". */
-function signOf(values, column, channel, issues) {
-  const nz = values.filter((v) => v !== null && v !== 0n);
-  const neg = nz.filter((v) => v < 0n).length;
-  const s = neg > nz.length - neg ? -1n : 1n;
-  if (neg && neg !== nz.length) issues.push({ code: 'SIGN_MIXED', severity: 'warning', message: `${channel} · cột "${column}": có cả số âm và số dương — số ngược dấu được hiểu là khoản hoàn lại (giảm chi phí)` });
-  return s;
 }
 
 function readChannel(ch, ctx, opts) {

@@ -1,0 +1,5 @@
+Order ID,Settlement date,Gross sales,Seller discount,Refund,Returned quantity,Platform commission fee,Transaction fee,Affiliate commission,Tax withheld,Settlement amount
+T1,06/11/2026,110000,10000,0,0,6000,3000,10000,1650,79350
+T2,10/11/2026,90000,0,0,0,5400,2700,0,1350,80550
+T3,15/11/2026,90000,10000,0,0,4800,2400,8000,1200,63600
+T4,25/11/2026,0,0,50000,1,0,0,0,0,-50000

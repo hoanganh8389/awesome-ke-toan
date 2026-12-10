@@ -2,7 +2,7 @@
 
 > Tệp sinh tự động từ [catalog/skills.json](../catalog/skills.json) bằng `npm run catalog` — không sửa tay.
 
-Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 79 · L1: 0 · L2: 21 · L3: 0 · L4: 0 · L5: 0
+Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 78 · L1: 0 · L2: 22 · L3: 0 · L4: 0 · L5: 0
 
 **Điểm** = Σ(trọng số × điểm tiêu chí / 5); trọng số: tần suất 20, tiết kiệm thời gian 20, kiểm soát 15, dễ dùng 15, khả thi 15, tái sử dụng 10, cộng đồng 5. Điểm là giả thuyết ưu tiên của người nghiên cứu (desk research), chưa phải dữ liệu thị trường. Chưa có phỏng vấn.
 
@@ -74,7 +74,7 @@ Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 79 · L1: 0 · L
 | 043 | `sales-price-policy` | Bảng giá bán, chiết khấu, hiệu lực | M3 | P3 | 59 | 2 | R2 | build | L0 |
 | 044 | `shopee-order-sync` | Đồng bộ đơn Shopee — _Cần tài khoản đối tác Shopee Open Platform; bản đầu dùng file xuất._ | M2 | P2 | 66 | 2 | R1 | adapt | L0 |
 | 045 | `tiktok-shop-sync` | Đồng bộ đơn TikTok Shop — _Cần tài khoản đối tác TikTok Shop; bản đầu dùng file xuất._ | M2 | P2 | 66 | 2 | R1 | adapt | L0 |
-| 046 | `ecommerce-settlement-recon` | Đối soát tiền sàn: phí, hoàn, điều chỉnh, tiền treo | M2 | P2 | 85 | 2 | R1 | build | L0 |
+| 046 | [`ecommerce-settlement-recon`](../skills/ecommerce-settlement-recon/README.vi.md) | Đối soát tiền sàn: phí, hoàn, điều chỉnh, tiền treo — _L2 2026-12-10: báo cáo thu nhập theo đơn của từng sàn → kiểm công thức từng đơn, phân loại hoàn, so với sổ shop (chưa được trả, hủy vẫn trả, hoàn chưa ghi), phí theo kênh × cột × tháng, ví sàn, rút tiền ↔ sao kê; không có biểu phí; tên cột sàn chuyển ra lib/marketplace.mjs; 11 ca._ | M0 | P2 | 85 | 2 | R1 | build | L2 |
 | 047 | `cod-reconciliation` | Đối soát COD với đơn vị vận chuyển | M1 | P2 | 85 | 2 | R1 | build | L0 |
 | 048 | `sales-return-automation` | Dự thảo trả hàng, hoàn tiền, điều chỉnh | M3 | P3 | 67 | 2 | R2 | build | L0 |
 | 049 | `loyalty-program-setup` | Tích điểm, đổi điểm, hết hạn | M3 | P3 | 51 | 2 | R2 | build | L0 |
