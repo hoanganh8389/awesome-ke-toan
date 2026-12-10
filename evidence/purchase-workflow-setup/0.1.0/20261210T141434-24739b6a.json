@@ -1,0 +1,383 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T141434-24739b6a",
+  "skill_id": "011",
+  "skill": "purchase-workflow-setup",
+  "skill_version": "0.1.0",
+  "commit": "6321937c63894fcdf461cf2b165e297b6d899239",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T14:14:34.670Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "han-muc-duyet.csv",
+      "fixture_hash": "8bef0b9fb2dadd7b5128772934ef4fc95044829f1cab37d49ea2f4e08522d4bd",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "phan-cong.csv",
+      "fixture_hash": "fad5273133430e30225a2baf1dba996f947ddfa35ebc88dfd9f97ca3774be991",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "quy-trinh.csv",
+      "fixture_hash": "5f9e8c2965401e8d7764f39f7002853227ffbc5750e0f86097b72ccda9f8089a",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "de-nghi.csv",
+      "fixture_hash": "da1abc208aafcf463eb6f72919033b0eb1b8f179831f703275365c992ffbb777",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "don-dat.csv",
+      "fixture_hash": "45d62fc1fe0616279462e9d0d2a2786abc8ab039d7394e3bd9c0729ad7286cca",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "hoa-don.csv",
+      "fixture_hash": "c8bbb52c048d07563f3136018b01c655cba70f6916f1a47e4e2891e1c93cf997",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "phieu-nhap.csv",
+      "fixture_hash": "60cd5bafc25727038390340336bc7246203a8ab3385436794feb309a8a0fdc0a",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "PW-01",
+      "title": "Mẫu: 5 bước dùng, 3 cấp, 5 người; cấu hình 3 lỗi 1 cảnh báo; chạy thử 21 chứng từ: 6 sẽ bị chặn, 4 cần xem; chưa lập dự thảo",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.07,
+      "error": null
+    },
+    {
+      "id": "PW-02",
+      "title": "Cấu hình: chưa khai bước, thiếu sai lệch (không số mặc định), người duyệt duy nhất tự đề nghị, kiêm nhiệm có / không chấp nhận",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.06,
+      "error": null
+    },
+    {
+      "id": "PW-03",
+      "title": "Chạy thử trên chứng từ cũ: thiếu cấp duyệt, tự duyệt, người duyệt không có quyền, thiếu / sai chứng từ trước, lệch quá sai lệch, chia nhỏ né hạn mức, một người khép vòng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.12,
+      "error": null
+    },
+    {
+      "id": "PW-04",
+      "title": "Cấp duyệt: vai trò cấp cao duyệt được cấp thấp; quyền dự thảo theo vai trò",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.07,
+      "error": null
+    },
+    {
+      "id": "PW-05",
+      "title": "Cấu hình hết lỗi → dự thảo workflow đúng khuôn runtime (levels nối tiếp, sod, trả lại cần lý do), bảng ngưỡng; --phan-he đổi tiền tố",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 6.63,
+      "error": null
+    },
+    {
+      "id": "PW-06",
+      "title": "Một cấp duyệt → chuyển thường (không levels); không có bước đề nghị → duyệt đơn đặt hàng; bộ kiểm khuôn bắt lỗi",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.55,
+      "error": null
+    },
+    {
+      "id": "PW-07",
+      "title": "Sai lệch cho phép: đúng bằng ngưỡng không báo, vượt 1 đồng thì báo; 0% thì lệch là báo",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 5.56,
+      "error": null
+    },
+    {
+      "id": "PW-08",
+      "title": "Hạn mức sai: cấp 1 không từ 0, ngưỡng không tăng, cấp không liên tục, vai trò không ai giữ, không có cấp; bước / giá trị lạ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.85,
+      "error": null
+    },
+    {
+      "id": "PW-09",
+      "title": "Phân công: bước không ai làm, giao bước không dùng, trả hàng không có nhận hàng, thanh toán không có hóa đơn",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.35,
+      "error": null
+    },
+    {
+      "id": "PW-10",
+      "title": "Trả hàng cộng dồn vượt phiếu nhập; file của bước không dùng thì không kiểm; chia nhỏ chỉ tính cùng người, cùng NCC, cùng ngày",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.04,
+      "error": null
+    },
+    {
+      "id": "PW-11",
+      "title": "Excel: 7 sheet; còn lỗi thì không có thư mục dự thảo (bản cũ bị xóa); hết lỗi thì có YAML + ngưỡng + quyền kèm SHA-256",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 255.54,
+      "error": null
+    },
+    {
+      "id": "PW-12",
+      "title": "CLI: mẫu trống không có số tiền / sai lệch mặc định và không ghi đè; thiếu file / --out trong thư mục đầu vào → exit 2; không sửa đầu vào",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 662.32,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "PW-01",
+      "critical": true,
+      "name": "cấu hình",
+      "pass": true
+    },
+    {
+      "case": "PW-01",
+      "critical": true,
+      "name": "chạy thử",
+      "pass": true
+    },
+    {
+      "case": "PW-02",
+      "critical": true,
+      "name": "vấn đề",
+      "pass": true
+    },
+    {
+      "case": "PW-02",
+      "critical": true,
+      "name": "lời nhắn",
+      "pass": true
+    },
+    {
+      "case": "PW-03",
+      "critical": true,
+      "name": "vấn đề",
+      "pass": true
+    },
+    {
+      "case": "PW-03",
+      "critical": true,
+      "name": "số",
+      "pass": true
+    },
+    {
+      "case": "PW-04",
+      "critical": true,
+      "name": "cấp",
+      "pass": true
+    },
+    {
+      "case": "PW-04",
+      "critical": true,
+      "name": "quyền",
+      "pass": true
+    },
+    {
+      "case": "PW-05",
+      "critical": true,
+      "name": "đã lập",
+      "pass": true
+    },
+    {
+      "case": "PW-05",
+      "critical": true,
+      "name": "đúng khuôn",
+      "pass": true
+    },
+    {
+      "case": "PW-05",
+      "critical": true,
+      "name": "cấp",
+      "pass": true
+    },
+    {
+      "case": "PW-05",
+      "critical": true,
+      "name": "tách nhiệm, lý do",
+      "pass": true
+    },
+    {
+      "case": "PW-05",
+      "critical": true,
+      "name": "yaml",
+      "pass": true
+    },
+    {
+      "case": "PW-05",
+      "critical": true,
+      "name": "ngưỡng",
+      "pass": true
+    },
+    {
+      "case": "PW-05",
+      "critical": true,
+      "name": "tiền tố",
+      "pass": true
+    },
+    {
+      "case": "PW-06",
+      "critical": true,
+      "name": "một cấp",
+      "pass": true
+    },
+    {
+      "case": "PW-06",
+      "critical": true,
+      "name": "đơn đặt",
+      "pass": true
+    },
+    {
+      "case": "PW-06",
+      "critical": true,
+      "name": "bắt lỗi",
+      "pass": true
+    },
+    {
+      "case": "PW-07",
+      "critical": true,
+      "name": "ngưỡng 2% / 0%",
+      "pass": true
+    },
+    {
+      "case": "PW-08",
+      "critical": true,
+      "name": "ngưỡng bằng nhau",
+      "pass": true
+    },
+    {
+      "case": "PW-08",
+      "critical": true,
+      "name": "đúng bằng ngưỡng cấp 2 cần 2 cấp",
+      "pass": true
+    },
+    {
+      "case": "PW-08",
+      "critical": true,
+      "name": "hạn mức",
+      "pass": true
+    },
+    {
+      "case": "PW-08",
+      "critical": true,
+      "name": "không cấp",
+      "pass": true
+    },
+    {
+      "case": "PW-08",
+      "critical": true,
+      "name": "giá trị lạ",
+      "pass": true
+    },
+    {
+      "case": "PW-08",
+      "critical": true,
+      "name": "dừng",
+      "pass": true
+    },
+    {
+      "case": "PW-09",
+      "critical": true,
+      "name": "vấn đề",
+      "pass": true
+    },
+    {
+      "case": "PW-10",
+      "critical": true,
+      "name": "trả vượt",
+      "pass": true
+    },
+    {
+      "case": "PW-10",
+      "critical": true,
+      "name": "bước tắt",
+      "pass": true
+    },
+    {
+      "case": "PW-10",
+      "critical": true,
+      "name": "không chia nhỏ",
+      "pass": true
+    },
+    {
+      "case": "PW-11",
+      "critical": true,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "PW-11",
+      "critical": true,
+      "name": "dự thảo",
+      "pass": true
+    },
+    {
+      "case": "PW-11",
+      "critical": true,
+      "name": "còn lỗi thì xóa bản cũ",
+      "pass": true
+    },
+    {
+      "case": "PW-12",
+      "critical": true,
+      "name": "exit",
+      "pass": true
+    },
+    {
+      "case": "PW-12",
+      "critical": true,
+      "name": "mẫu",
+      "pass": true
+    },
+    {
+      "case": "PW-12",
+      "critical": true,
+      "name": "không sửa",
+      "pass": true
+    },
+    {
+      "case": "PW-12",
+      "critical": true,
+      "name": "mẫu khớp TEMPLATES",
+      "pass": true
+    }
+  ],
+  "pass_count": 36,
+  "fail_count": 0,
+  "duration_ms": 939,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R2",
+  "review_status": "review_pending",
+  "limitations": [
+    "Bản dự thảo chỉ là quy trình duyệt đề nghị mua (hoặc đơn đặt hàng nếu không dùng bước đề nghị); open-ketoan chưa có chứng từ đề nghị mua và chưa tính số cấp theo số tiền (OKG-027, OKG-028)",
+    "Quyền <phân hệ>:approve-k là tên đề xuất, phải khai trong manifest phân hệ; levelsRequired do phân hệ tính từ han-muc-duyet.json",
+    "Chạy thử so mỗi chứng từ với một chứng từ trước theo cột Tham chiếu; không đối chiếu từng dòng hàng (#017); chia nhỏ chỉ xét cùng người, cùng NCC, cùng ngày",
+    "Cặp tách nhiệm cố định (đặt–nhận, hóa đơn–thanh toán, nhận–thanh toán); người dùng chấp nhận kiêm nhiệm bằng cột lý do",
+    "research/jtbd.md chưa có JTBD riêng cho duyệt mua hàng; JTBD-040 (dựng thiết lập) là gần nhất",
+    "Không cấu hình phần mềm, không duyệt, không ghi sổ; chưa thử với quy trình mua hàng thật; chưa phỏng vấn người dùng"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "a569624707a9e38d2d3bdf33dc4e8c3b8ac96426a663902d2ac14d1e42ca7978"
+}
