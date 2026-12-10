@@ -1,0 +1,385 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T134428-808dadd7",
+  "skill_id": "095",
+  "skill": "excel-to-erp",
+  "skill_version": "0.1.0",
+  "commit": "f382f59279284dbd102311c20e91e4a3245d445c",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T13:44:28.805Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "so-cua-hang-2026.xlsx",
+      "fixture_hash": "b27cc4d9c552e49a90901c06e27a0e43abbd65d3ac77a002194ea75b350a2b79",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "EE-01",
+      "title": "File mẫu: 9 sheet, 8 bảng, 37 dòng, 6 liên kết, 4 cột công thức, 3 ứng dụng; 2 lỗi, 6 cảnh báo; 10 câu hỏi (6 cao)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.21,
+      "error": null
+    },
+    {
+      "id": "EE-02",
+      "title": "Từng bảng: đúng loại, ứng dụng, số dòng (dòng tiêu đề sau tiêu đề gộp, bỏ dòng cộng), khóa, chứng từ nhiều dòng, bảng tính ra",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.82,
+      "error": null
+    },
+    {
+      "id": "EE-03",
+      "title": "Vấn đề: mã trùng, mã không có trong danh mục (lỗi); số / ngày lưu dạng chữ, MST sai dạng, cột trỏ nhiều bảng, dòng cộng, sheet ẩn",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.44,
+      "error": null
+    },
+    {
+      "id": "EE-04",
+      "title": "Liên kết: tìm theo giá trị (không theo tên cột); cột Đối tượng trỏ hai bảng; mã lạ là mồ côi",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.18,
+      "error": null
+    },
+    {
+      "id": "EE-05",
+      "title": "Cột công thức đọc theo tên cột (kể cả SUMIFS sang sheet khác); giá trị lưu sẵn không tính lại",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.53,
+      "error": null
+    },
+    {
+      "id": "EE-06",
+      "title": "routing-plan.json đúng schema excel_to_anything_routing_plan@1: mỗi bảng một chủ, chỉ nhận sự kiện có người phát",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.27,
+      "error": null
+    },
+    {
+      "id": "EE-07",
+      "title": "Câu hỏi: giá vốn, thuế, số dư đầu, phân quyền để người dùng trả lời; skill không chọn phương pháp, không điền thuế suất / tài khoản",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.04,
+      "error": null
+    },
+    {
+      "id": "EE-08",
+      "title": "Tổng để đối chiếu khi chuyển dữ liệu (số chính xác); dòng cộng lệch thì báo LỆCH; sai số dấu phẩy động của Excel (0.30000000000000004) vẫn là khớp",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 4.23,
+      "error": null
+    },
+    {
+      "id": "EE-09",
+      "title": "Bộ đọc .xlsx: kiểu ngày theo định dạng ô, mốc 1900 / 1904, chuỗi dùng chung có định dạng, chuỗi trong ô, đúng sai, số giữ nguyên chữ Excel ghi",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 7.97,
+      "error": null
+    },
+    {
+      "id": "EE-10",
+      "title": "Thư mục CSV: mỗi file một bảng; số / ngày đọc từ chữ, không báo \"số lưu dạng chữ\"; liên kết và mồ côi vẫn tìm",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.22,
+      "error": null
+    },
+    {
+      "id": "EE-11",
+      "title": "Sheet lạ: hai vùng dữ liệu, cột công thức có ô gõ tay, sheet trống, không có bảng nào → dừng; macro / liên kết ngoài → báo không hỗ trợ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.97,
+      "error": null
+    },
+    {
+      "id": "EE-12",
+      "title": "Excel ra: 6 sheet; cau-hoi.md có đủ câu hỏi, ô trả lời để trống, lệnh bước sau",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.75,
+      "error": null
+    },
+    {
+      "id": "EE-13",
+      "title": "CLI: chạy exit 0, ghi 4 tệp, routing-plan.json bằng kết quả; .xls / thiếu file / --out trong thư mục CSV → exit 2; không sửa file Excel",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3952.06,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "EE-01",
+      "critical": true,
+      "name": "bảng",
+      "pass": true
+    },
+    {
+      "case": "EE-01",
+      "critical": true,
+      "name": "ứng dụng / câu hỏi",
+      "pass": true
+    },
+    {
+      "case": "EE-01",
+      "critical": true,
+      "name": "mức",
+      "pass": true
+    },
+    {
+      "case": "EE-02",
+      "critical": true,
+      "name": "bảng",
+      "pass": true
+    },
+    {
+      "case": "EE-02",
+      "critical": true,
+      "name": "cột nửa chữ nửa số là chữ",
+      "pass": true
+    },
+    {
+      "case": "EE-03",
+      "critical": true,
+      "name": "vấn đề",
+      "pass": true
+    },
+    {
+      "case": "EE-03",
+      "critical": true,
+      "name": "chi tiết",
+      "pass": true
+    },
+    {
+      "case": "EE-04",
+      "critical": true,
+      "name": "liên kết",
+      "pass": true
+    },
+    {
+      "case": "EE-05",
+      "critical": true,
+      "name": "công thức",
+      "pass": true
+    },
+    {
+      "case": "EE-06",
+      "critical": true,
+      "name": "hợp lệ",
+      "pass": true
+    },
+    {
+      "case": "EE-06",
+      "critical": true,
+      "name": "ứng dụng",
+      "pass": true
+    },
+    {
+      "case": "EE-06",
+      "critical": true,
+      "name": "sự kiện",
+      "pass": true
+    },
+    {
+      "case": "EE-06",
+      "critical": true,
+      "name": "chưa xếp ghi trong note",
+      "pass": true
+    },
+    {
+      "case": "EE-07",
+      "critical": true,
+      "name": "thứ tự",
+      "pass": true
+    },
+    {
+      "case": "EE-07",
+      "critical": true,
+      "name": "không tự quyết",
+      "pass": true
+    },
+    {
+      "case": "EE-07",
+      "critical": true,
+      "name": "có cột tài khoản thì hỏi",
+      "pass": true
+    },
+    {
+      "case": "EE-08",
+      "critical": true,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "EE-08",
+      "critical": true,
+      "name": "dòng cộng mẫu khớp",
+      "pass": true
+    },
+    {
+      "case": "EE-08",
+      "critical": true,
+      "name": "lệch / khớp",
+      "pass": true
+    },
+    {
+      "case": "EE-09",
+      "critical": true,
+      "name": "ô",
+      "pass": true
+    },
+    {
+      "case": "EE-09",
+      "critical": true,
+      "name": "1904",
+      "pass": true
+    },
+    {
+      "case": "EE-09",
+      "critical": true,
+      "name": "định dạng",
+      "pass": true
+    },
+    {
+      "case": "EE-09",
+      "critical": true,
+      "name": "ô / cột",
+      "pass": true
+    },
+    {
+      "case": "EE-09",
+      "critical": true,
+      "name": "không phải xlsx",
+      "pass": true
+    },
+    {
+      "case": "EE-10",
+      "critical": true,
+      "name": "kiểu",
+      "pass": true
+    },
+    {
+      "case": "EE-10",
+      "critical": true,
+      "name": "vấn đề",
+      "pass": true
+    },
+    {
+      "case": "EE-10",
+      "critical": true,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "EE-11",
+      "critical": true,
+      "name": "vấn đề",
+      "pass": true
+    },
+    {
+      "case": "EE-11",
+      "critical": true,
+      "name": "vùng đầu",
+      "pass": true
+    },
+    {
+      "case": "EE-11",
+      "critical": true,
+      "name": "không bảng",
+      "pass": true
+    },
+    {
+      "case": "EE-11",
+      "critical": true,
+      "name": "không hỗ trợ",
+      "pass": true
+    },
+    {
+      "case": "EE-12",
+      "critical": true,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "EE-12",
+      "critical": true,
+      "name": "ô trả lời",
+      "pass": true
+    },
+    {
+      "case": "EE-12",
+      "critical": true,
+      "name": "md",
+      "pass": true
+    },
+    {
+      "case": "EE-13",
+      "critical": true,
+      "name": "exit",
+      "pass": true
+    },
+    {
+      "case": "EE-13",
+      "critical": true,
+      "name": "tệp",
+      "pass": true
+    },
+    {
+      "case": "EE-13",
+      "critical": true,
+      "name": "plan = result",
+      "pass": true
+    },
+    {
+      "case": "EE-13",
+      "critical": true,
+      "name": "nguồn",
+      "pass": true
+    },
+    {
+      "case": "EE-13",
+      "critical": true,
+      "name": "trong file",
+      "pass": true
+    },
+    {
+      "case": "EE-13",
+      "critical": true,
+      "name": "không sửa",
+      "pass": true
+    }
+  ],
+  "pass_count": 40,
+  "fail_count": 0,
+  "duration_ms": 3986,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R2",
+  "review_status": "review_pending",
+  "limitations": [
+    "Mỗi sheet đọc một bảng; sheet nhiều vùng chỉ phân tích vùng đầu (MULTI_REGION); excel-to-anything đặt tên bảng khác khi sheet có nhiều bảng",
+    "Đọc giá trị Excel đã lưu, không tính lại công thức; macro, Power Query, PivotTable, liên kết ngoài chỉ được báo có",
+    "Loại bảng đoán theo tên sheet / tên cột tiếng Việt; liên kết chỉ tìm tới bảng danh mục",
+    "Tên ứng dụng, cách chia và tên sự kiện là dự thảo cố định (Bán hàng / Kho và mua hàng / Kế toán); người dùng sửa trước khi duyệt",
+    "File .xls, .xlsb, .xlsm, .xlsx có mật khẩu hoặc ZIP64 chưa đọc được",
+    "Không dựng ứng dụng, không chuyển dữ liệu; chưa thử với sổ Excel thật của cửa hàng; chưa phỏng vấn người dùng"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "5b7c6875650f6abeb3f274e3f7acac3763ce0b90c1677adc17145a15780df865"
+}
