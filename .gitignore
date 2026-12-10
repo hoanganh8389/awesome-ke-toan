@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.tmp/
+ket-qua-*/
+*.log
+.env
+.env.*
+!.env.example

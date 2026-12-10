@@ -1,0 +1,20 @@
+{
+  "name": "awesome-ke-toan",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Thư viện mở AI Skills cho kế toán và chủ doanh nghiệp Việt Nam, trọng tâm kế toán bán lẻ — có kiểm thử và bằng chứng.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "sync-lib": "node scripts/sync-lib.mjs",
+    "validate": "node scripts/validate.mjs",
+    "evidence": "node scripts/evidence.mjs",
+    "evidence:check": "node scripts/evidence.mjs --check",
+    "catalog": "node scripts/build-catalog-docs.mjs",
+    "catalog:check": "node scripts/build-catalog-docs.mjs --check",
+    "packs": "node scripts/build-packs.mjs",
+    "check": "npm test && npm run evidence:check && npm run catalog:check && npm run validate"
+  }
+}
