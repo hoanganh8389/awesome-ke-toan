@@ -72,7 +72,7 @@ id,slug,phase,score,frequency,time_value,control,ease,feasibility,reuse,communit
 074,corporate-income-tax-prep,P3,55,1,4,4,3,2,3,2,low,0,M1,R2,build,L0
 075,personal-income-tax-prep,P3,52,2,3,3,3,2,3,2,low,0,M1,R2,build,L0
 076,e-invoice-issuance-setup,P3,56,3,3,4,2,2,3,2,low,2,M3,R3,build,L0
-077,tax-risk-scanner,P1,70,3,3,5,4,3,3,4,low,1,M0,R1,build,L0
+077,tax-risk-scanner,P1,70,3,3,5,4,3,3,4,low,1,M0,R1,build,L2
 078,deductible-expense-check,P1,67,3,3,4,4,3,3,4,low,1,M0,R1,build,L0
 079,tax-deadline-monitor,P3,62,3,2,4,4,3,3,3,low,1,M2,R1,build,L0
 080,tax-inspection-preparation,P1,66,2,4,5,3,3,3,3,medium,1,M1,R1,build,L0

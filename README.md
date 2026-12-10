@@ -33,9 +33,10 @@ Thư viện mở các **AI Skill cho kế toán và chủ doanh nghiệp Việt 
 | 054 | [Receivable aging](skills/receivable-aging/README.vi.md) | Tuổi nợ phải thu | [Prompt](skills/receivable-aging/PROMPT.md) · [Skill](skills/receivable-aging/SKILL.md) |
 | 066 | [Cost of goods check](skills/cost-of-goods-check/README.vi.md) | Kiểm tra giá vốn theo chính sách | [Prompt](skills/cost-of-goods-check/PROMPT.md) · [Skill](skills/cost-of-goods-check/SKILL.md) |
 | 068 | [Month-end close](skills/month-end-close/README.vi.md) | Khóa sổ cuối tháng: checklist, đối chiếu, vướng mắc | [Prompt](skills/month-end-close/PROMPT.md) · [Skill](skills/month-end-close/SKILL.md) |
+| 077 | [Tax risk scanner](skills/tax-risk-scanner/README.vi.md) | Rà soát dấu hiệu thiếu/sai hồ sơ thuế | [Prompt](skills/tax-risk-scanner/PROMPT.md) · [Skill](skills/tax-risk-scanner/SKILL.md) |
 | 099 | [Management dashboard builder](skills/management-dashboard-builder/README.vi.md) | Báo cáo quản trị có định nghĩa chỉ số | [Prompt](skills/management-dashboard-builder/PROMPT.md) · [Skill](skills/management-dashboard-builder/SKILL.md) |
 
-**Tiến độ:** 13/100 skill đạt L2 · 87 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
+**Tiến độ:** 14/100 skill đạt L2 · 86 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
 <!-- akt:catalog:end -->
 
 "L2" nghĩa là: có dữ liệu mẫu, có ca kiểm thử với kết quả mong đợi tính tay, mọi ca quan trọng đạt, có bản ghi bằng chứng. Mới kiểm thử đường **script Node.js**; việc dùng qua giao diện Claude/ChatGPT chưa được kiểm thử tự động. Chưa có chuyên gia nghiệp vụ duyệt (`review_pending`).

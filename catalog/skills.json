@@ -2708,13 +2708,20 @@
       "retail_depth": 1,
       "risk_level": "R1",
       "decision": "build",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/tax-risk-scanner",
       "approval_required": false,
-      "integrations": [],
+      "integrations": [
+        {
+          "repo": "open-ketoan",
+          "interface": "/api/v1/invoice-risks, /api/v1/risky-taxpayers",
+          "status": "available",
+          "ref": "authority-invoice.routes.ts:114"
+        }
+      ],
       "aliases": [],
-      "notes": null,
+      "notes": "L2 2026-12-10: 12 dấu hiệu từ dữ liệu người dùng (sổ, cổng, bán ra, POS, trạng thái MST, tờ khai); không kết luận pháp lý, không ngưỡng / thuế suất / điều luật (TR-12 chặn); 14 ca.",
       "review_status": "review_pending"
     },
     {

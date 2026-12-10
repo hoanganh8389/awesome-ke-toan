@@ -1,0 +1,84 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "077",
+  "slug": "tax-risk-scanner",
+  "title_vi": "Rà soát dấu hiệu thiếu/sai hồ sơ thuế",
+  "title_en": "Tax risk scanner",
+  "description": "Sổ mua vào / chi phí của kỳ + (nếu có) danh sách hóa đơn cổng, hóa đơn bán ra, doanh thu POS, danh sách trạng thái MST người bán do người dùng tra, số liệu tờ khai, ngưỡng tiền mặt do người dùng nhập → 12 kiểm tra (R01–R12), danh sách dấu hiệu có số tiền, thuế GTGT liên quan và việc cần làm, bảng kiểm tra nào chưa chạy vì thiếu dữ liệu. Không kết luận pháp lý, không chứa thuế suất / ngưỡng / hạn nộp / số điều luật.",
+  "roles": [
+    "ke-toan-vien",
+    "ke-toan-truong",
+    "dich-vu-ke-toan"
+  ],
+  "jobs": [
+    "JTBD-030"
+  ],
+  "category": "thue-tuan-thu",
+  "supported_modes": [
+    "M0"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script; bản prompt dùng được không cần cài"
+  ],
+  "tools_optional": [
+    "Sổ hóa đơn của #003 làm danh sách cổng"
+  ],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Không áp dụng quy tắc pháp lý nào: Country Pack Việt Nam chưa có quy tắc đã thẩm định; ngưỡng tiền mặt do người dùng / chuyên gia nhập (ca TR-12 chặn nhúng điều luật / ngưỡng vào skill).",
+  "upstream_sources": [
+    "research/jtbd.md JTBD-030",
+    "country-packs/vietnam/README.md"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "open-ketoan",
+      "interface": "GET /api/v1/invoice-risks?from&to (reports:read); GET /api/v1/authority-invoices/reconcile; GET /api/v1/risky-taxpayers (catalog:read)",
+      "status": "available (đọc tại apps/api/src/phan-he/thue/authority-invoices/authority-invoice.routes.ts:99–154, commit af5305ec; bản clone không ở main)",
+      "use": "Nguồn thay thế cho danh sách cổng / người nộp thuế rủi ro — skill không gọi API, chưa kiểm thử tích hợp"
+    }
+  ],
+  "known_limits": [
+    "Chỉ nêu dấu hiệu; không kết luận khấu trừ / chi phí được trừ / vi phạm",
+    "Không có ngưỡng tiền mặt mặc định: R07 chỉ chạy khi người dùng nhập ngưỡng đã được chuyên gia xác nhận",
+    "Trạng thái MST lấy từ danh sách người dùng tra; skill không tra cứu",
+    "Số liệu tờ khai nhập dạng bảng hai cột (Chỉ tiêu, Số tiền); chưa đọc tờ khai XML",
+    "R11 so theo ngày; hóa đơn tổng hợp lập cho nhiều ngày sẽ hiện chênh ở từng ngày",
+    "Thuế suất không phải số (KCT, KKKNT) không kiểm R08",
+    "Chưa thử với sổ xuất thật từ MISA / Fast; chưa phỏng vấn người dùng"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}
