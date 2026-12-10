@@ -1,0 +1,354 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T105146-07417915",
+  "skill_id": "028",
+  "skill": "inventory-reconciliation",
+  "skill_version": "0.1.0",
+  "commit": "3b601cae521b66983768378cfceba75b6bc6c487",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T10:51:46.941Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "bao-cao-ton-kho-mau.csv",
+      "fixture_hash": "4f58a3c87f3eb0947660953e3426e1a089d685110e5db72304c160137e167b5d",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "phieu-kiem-ke-mau.csv",
+      "fixture_hash": "734b456dafba871001ab5f4af3818a828aa8ef5893f5e0581b9846ff17053314",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "so-du-tai-khoan-mau.csv",
+      "fixture_hash": "8bf9ac9e21cdc7200d8ad291672b7ab36184c765bc3eb6f306e0df6fca57c48a",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "KK-01",
+      "title": "File mẫu: trạng thái từng mã, giá trị thừa / thiếu / ròng đúng phép tính tay",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 6.43,
+      "error": null
+    },
+    {
+      "id": "KK-02",
+      "title": "Nhiều dòng kiểm cùng mã (kho + quầy) được cộng; \"19,5\" đọc là 19.5",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.32,
+      "error": null
+    },
+    {
+      "id": "KK-03",
+      "title": "Mã không có trong phiếu kiểm là \"chưa kiểm\", không bị coi là 0",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.56,
+      "error": null
+    },
+    {
+      "id": "KK-04",
+      "title": "Người dùng xác nhận kiểm hết: mã thiếu trên phiếu coi là 0 và ghi giả định",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.84,
+      "error": null
+    },
+    {
+      "id": "KK-05",
+      "title": "Hàng đếm được nhưng không có trên sổ: báo, không tự định giá",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.65,
+      "error": null
+    },
+    {
+      "id": "KK-06",
+      "title": "Sổ kho âm và giá trị treo trên số lượng 0 được báo",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.89,
+      "error": null
+    },
+    {
+      "id": "KK-07",
+      "title": "Sổ kho ↔ sổ cái: TK 152 khớp, TK 156 lệch −50.000",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.45,
+      "error": null
+    },
+    {
+      "id": "KK-08",
+      "title": "Số dư nhập tay dạng đối tượng; thiếu TK thì cảnh báo, không coi là khớp",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 1.85,
+      "error": null
+    },
+    {
+      "id": "KK-09",
+      "title": "Khác ĐVT giữa phiếu kiểm và sổ kho: không so, báo lỗi",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.44,
+      "error": null
+    },
+    {
+      "id": "KK-10",
+      "title": "\"1.200\" đọc là 1.200 đơn vị và ghi giả định cách đọc số; ô trống là chưa kiểm",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.67,
+      "error": null
+    },
+    {
+      "id": "KK-11",
+      "title": "Số âm giữ dấu trong câu giả định; mã lặp trên sổ kho bị báo",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 0.58,
+      "error": null
+    },
+    {
+      "id": "KK-12",
+      "title": "Thiếu cột bắt buộc: dừng với mã lỗi rõ ràng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.49,
+      "error": null
+    },
+    {
+      "id": "KK-13",
+      "title": "File Excel: các sheet, mã khớp nhưng có cờ vẫn nằm trong sheet Chênh lệch, số là số",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 9.38,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "KK-01",
+      "critical": true,
+      "name": "trạng thái",
+      "pass": true
+    },
+    {
+      "case": "KK-01",
+      "critical": true,
+      "name": "giá trị",
+      "pass": true
+    },
+    {
+      "case": "KK-01",
+      "critical": true,
+      "name": "từng mã",
+      "pass": true
+    },
+    {
+      "case": "KK-01",
+      "critical": true,
+      "name": "bất biến",
+      "pass": true
+    },
+    {
+      "case": "KK-02",
+      "critical": true,
+      "name": "HH001 = 100 + 18",
+      "pass": true
+    },
+    {
+      "case": "KK-02",
+      "critical": true,
+      "name": "VT001",
+      "pass": true
+    },
+    {
+      "case": "KK-03",
+      "critical": true,
+      "name": "HH010",
+      "pass": true
+    },
+    {
+      "case": "KK-03",
+      "critical": true,
+      "name": "không vào giá trị thiếu",
+      "pass": true
+    },
+    {
+      "case": "KK-04",
+      "critical": true,
+      "name": "HH010",
+      "pass": true
+    },
+    {
+      "case": "KK-04",
+      "critical": true,
+      "name": "thiếu",
+      "pass": true
+    },
+    {
+      "case": "KK-04",
+      "critical": true,
+      "name": "giả định",
+      "pass": true
+    },
+    {
+      "case": "KK-04",
+      "critical": true,
+      "name": "cờ",
+      "pass": true
+    },
+    {
+      "case": "KK-05",
+      "critical": true,
+      "name": "HH009",
+      "pass": true
+    },
+    {
+      "case": "KK-05",
+      "critical": true,
+      "name": "cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "KK-06",
+      "critical": true,
+      "name": "HH007 âm",
+      "pass": true
+    },
+    {
+      "case": "KK-06",
+      "critical": true,
+      "name": "HH006 treo",
+      "pass": true
+    },
+    {
+      "case": "KK-06",
+      "critical": true,
+      "name": "lỗi đứng đầu",
+      "pass": true
+    },
+    {
+      "case": "KK-07",
+      "critical": true,
+      "name": "đối chiếu",
+      "pass": true
+    },
+    {
+      "case": "KK-07",
+      "critical": true,
+      "name": "lỗi",
+      "pass": true
+    },
+    {
+      "case": "KK-08",
+      "critical": false,
+      "name": "156 khớp",
+      "pass": true
+    },
+    {
+      "case": "KK-08",
+      "critical": false,
+      "name": "152 thiếu",
+      "pass": true
+    },
+    {
+      "case": "KK-09",
+      "critical": true,
+      "name": "A1",
+      "pass": true
+    },
+    {
+      "case": "KK-09",
+      "critical": true,
+      "name": "lỗi",
+      "pass": true
+    },
+    {
+      "case": "KK-10",
+      "critical": true,
+      "name": "A1",
+      "pass": true
+    },
+    {
+      "case": "KK-10",
+      "critical": true,
+      "name": "A2",
+      "pass": true
+    },
+    {
+      "case": "KK-10",
+      "critical": true,
+      "name": "giả định",
+      "pass": true
+    },
+    {
+      "case": "KK-10",
+      "critical": true,
+      "name": "ô trống",
+      "pass": true
+    },
+    {
+      "case": "KK-11",
+      "critical": false,
+      "name": "dấu âm",
+      "pass": true
+    },
+    {
+      "case": "KK-11",
+      "critical": false,
+      "name": "mã lặp, cộng dồn",
+      "pass": true
+    },
+    {
+      "case": "KK-12",
+      "critical": true,
+      "name": "mã lỗi",
+      "pass": true
+    },
+    {
+      "case": "KK-13",
+      "critical": false,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "KK-13",
+      "critical": false,
+      "name": "dòng chênh lệch",
+      "pass": true
+    },
+    {
+      "case": "KK-13",
+      "critical": false,
+      "name": "ô số",
+      "pass": true
+    }
+  ],
+  "pass_count": 33,
+  "fail_count": 0,
+  "duration_ms": 34,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Chỉ đọc CSV (UTF-8); file Excel phải lưu thành CSV trước",
+    "Không quy đổi đơn vị tính: khác ĐVT thì báo lỗi, không so",
+    "Giá trị chênh lệch là ước tính theo giá bình quân tồn trên sổ, không phải giá xuất thực tế theo phương pháp của đơn vị",
+    "Mã trên phiếu kiểm phải trùng mã sổ kho (chuẩn hóa trước bằng #022 nếu dùng mã POS)",
+    "Không đọc phiếu nhập / xuất để tìm nguyên nhân chênh lệch hay tồn âm",
+    "Không đề xuất bút toán, không lập biên bản kiểm kê",
+    "Chưa phỏng vấn người dùng; JTBD từ nghiên cứu tài liệu"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "ff8e0d883f837f60ce17b1f6f6a2d92331964f8bbeb470ad7e7c1edcfb442100"
+}
