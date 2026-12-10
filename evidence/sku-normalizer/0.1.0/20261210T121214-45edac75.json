@@ -1,0 +1,236 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T121214-45edac75",
+  "skill_id": "022",
+  "skill": "sku-normalizer",
+  "skill_version": "0.1.0",
+  "commit": "6bd2c6a93bb0c9b8513895b2903dac5665194387",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T12:12:14.041Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "danh-muc-ke-toan-mau.csv",
+      "fixture_hash": "5ccffa1fcbe2d1e035766a67dd51372eb53fd73078310052b28ecba4e67845df",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "kiotviet-hang-hoa-mau.csv",
+      "fixture_hash": "8d0ad181e990437cc377fd738b14c5e9d5f642795b73e036a2459f53fa961548",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "SK-01",
+      "title": "Ánh xạ kênh POS → danh mục kế toán theo thứ tự tin cậy, không tự chọn khi nhiều ứng viên",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 13.33,
+      "error": null
+    },
+    {
+      "id": "SK-02",
+      "title": "Khác đơn vị tính (Thùng ↔ Chai): cảnh báo, không tự quy đổi",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 6.08,
+      "error": null
+    },
+    {
+      "id": "SK-03",
+      "title": "Chưa khớp: gợi ý theo độ giống tên, không tự ghép",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.6,
+      "error": null
+    },
+    {
+      "id": "SK-04",
+      "title": "Trong danh mục chuẩn: HH006 / HH-006 trùng sau chuẩn hóa; mã vạch sai số kiểm tra",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.38,
+      "error": null
+    },
+    {
+      "id": "SK-05",
+      "title": "Cùng mã khác hàng, một mã vạch hai mã hàng, cùng tên hai mã: lỗi / cảnh báo đúng loại",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.02,
+      "error": null
+    },
+    {
+      "id": "SK-06",
+      "title": "Ánh xạ đã duyệt được dùng lại; chọn tay giải quyết ca nhiều ứng viên",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 5.29,
+      "error": null
+    },
+    {
+      "id": "SK-07",
+      "title": "Ánh xạ đã duyệt trỏ tới mã chuẩn không còn: lỗi, quay về khớp tự động",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.48,
+      "error": null
+    },
+    {
+      "id": "SK-08",
+      "title": "File ánh xạ xuất ra đọc lại được (vòng duyệt khép kín)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 9.12,
+      "error": null
+    },
+    {
+      "id": "SK-09",
+      "title": "Chuẩn hóa: mã, tên có khoảng cách đơn vị, mã vạch GS1",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.37,
+      "error": null
+    },
+    {
+      "id": "SK-10",
+      "title": "Thiếu cột mã / tên: lỗi rõ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.5,
+      "error": null
+    },
+    {
+      "id": "SK-11",
+      "title": "Nhiều mã kênh cùng trỏ một mã chuẩn: thông tin để kiểm tra biến thể (kèm cảnh báo trùng mã trong kênh)",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 1.1,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "SK-01",
+      "critical": true,
+      "name": "ánh xạ",
+      "pass": true
+    },
+    {
+      "case": "SK-01",
+      "critical": true,
+      "name": "mỗi mã kênh một dòng",
+      "pass": true
+    },
+    {
+      "case": "SK-01",
+      "critical": true,
+      "name": "phải duyệt",
+      "pass": true
+    },
+    {
+      "case": "SK-02",
+      "critical": true,
+      "name": "cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "SK-03",
+      "critical": true,
+      "name": "gợi ý SP-QUA",
+      "pass": true
+    },
+    {
+      "case": "SK-03",
+      "critical": true,
+      "name": "SP-MOI không gợi ý",
+      "pass": true
+    },
+    {
+      "case": "SK-04",
+      "critical": true,
+      "name": "trùng sau chuẩn hóa",
+      "pass": true
+    },
+    {
+      "case": "SK-04",
+      "critical": true,
+      "name": "mã vạch sai",
+      "pass": true
+    },
+    {
+      "case": "SK-05",
+      "critical": true,
+      "name": "phát hiện",
+      "pass": true
+    },
+    {
+      "case": "SK-06",
+      "critical": true,
+      "name": "ánh xạ",
+      "pass": true
+    },
+    {
+      "case": "SK-06",
+      "critical": true,
+      "name": "đếm",
+      "pass": true
+    },
+    {
+      "case": "SK-07",
+      "critical": true,
+      "name": "lỗi",
+      "pass": true
+    },
+    {
+      "case": "SK-07",
+      "critical": true,
+      "name": "vẫn khớp mã vạch",
+      "pass": true
+    },
+    {
+      "case": "SK-08",
+      "critical": true,
+      "name": "SP-TRA đã duyệt",
+      "pass": true
+    },
+    {
+      "case": "SK-09",
+      "critical": true,
+      "name": "kết quả",
+      "pass": true
+    },
+    {
+      "case": "SK-10",
+      "critical": true,
+      "name": "lỗi",
+      "pass": true
+    },
+    {
+      "case": "SK-11",
+      "critical": false,
+      "name": "phát hiện",
+      "pass": true
+    }
+  ],
+  "pass_count": 17,
+  "fail_count": 0,
+  "duration_ms": 48,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Chỉ đọc CSV; tên cột chưa đối chiếu với file xuất chính thức của từng phần mềm POS / sàn / kế toán",
+    "So tên theo từ sau khi bỏ dấu (Jaccard) — không hiểu từ đồng nghĩa, không hiểu quy cách",
+    "Không đọc biến thể / phân loại lồng nhau của sàn; mỗi dòng là một mã",
+    "Không đề xuất hệ số quy đổi ĐVT",
+    "Không sửa danh mục trong hệ thống nào",
+    "JTBD-040 độ tin cậy thấp (một phần là giả thuyết), chưa phỏng vấn"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "f085e0ec6db95b4247bf1f255d5c80fe32b6f48f08b02c00a3aebeacbffd54f9"
+}

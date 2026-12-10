@@ -1,0 +1,407 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T121212-3cecaef0",
+  "skill_id": "003",
+  "skill": "input-invoice-sync",
+  "skill_version": "0.1.0",
+  "commit": "6bd2c6a93bb0c9b8513895b2903dac5665194387",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T12:12:12.317Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "so-hoa-don-mua-vao.csv",
+      "fixture_hash": "d8e379358c4265bdb52ce7bb5e6a782ace64b5750a1035aa8b555b4ded0f6e01",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "lo-cong-thue-11-2026.csv",
+      "fixture_hash": "ac908bb2d6064d08ee950f6a33173e7c088e7947c92c14712ef3ed9f147a14a8",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "hd-101.xml",
+      "fixture_hash": "61b14fb0b91ad6c30bd040b23a6d27dad25f7898ce94b14baf913fa80244b0c6",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "hd-130-dieu-chinh.xml",
+      "fixture_hash": "9bbdae51e749f380f6a3476087d632ca584c67a5d6090dfe430401ee74372306",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "IS-01",
+      "title": "Lô mẫu: thêm 4, đổi trạng thái 2, xung đột 1, bỏ qua 3, không đổi 1; sổ 4 → 8 dòng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 107.72,
+      "error": null
+    },
+    {
+      "id": "IS-02",
+      "title": "Trạng thái đi tiến; hóa đơn đã hạch toán bị thay thế là lỗi, bị điều chỉnh là cảnh báo",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 24.72,
+      "error": null
+    },
+    {
+      "id": "IS-03",
+      "title": "Số tiền khác sổ: giữ số trong sổ, báo xung đột, không tự sửa",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 15.37,
+      "error": null
+    },
+    {
+      "id": "IS-04",
+      "title": "Bỏ qua: hóa đơn của công ty khác, dòng thiếu MST người bán; dòng lặp trong lô nhận một lần",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 17.86,
+      "error": null
+    },
+    {
+      "id": "IS-05",
+      "title": "Chạy lại cùng lô: sổ giống hệt từng byte, không thêm / đổi gì, nhận ra lô đã đồng bộ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 56.21,
+      "error": null
+    },
+    {
+      "id": "IS-06",
+      "title": "Cột của người dùng (số chứng từ, ghi chú, cột tự thêm \"Bộ phận\") không bị ghi",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 18.51,
+      "error": null
+    },
+    {
+      "id": "IS-07",
+      "title": "Hóa đơn chưa hạch toán xếp theo số ngày, không gồm hóa đơn đã hủy",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 17,
+      "error": null
+    },
+    {
+      "id": "IS-08",
+      "title": "Chỉ có XML: hóa đơn điều chỉnh được nối với hóa đơn gốc; gốc chưa cập nhật trạng thái thì nhắc tải lại từ cổng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 15.69,
+      "error": null
+    },
+    {
+      "id": "IS-09",
+      "title": "Lần đầu (chưa có sổ), chưa nhập MST công ty: lập sổ từ lô, cảnh báo không lọc được",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 8.27,
+      "error": null
+    },
+    {
+      "id": "IS-10",
+      "title": "Lô cũ hơn sổ giữ sổ; hai trạng thái cuối khác nhau là xung đột",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 8.57,
+      "error": null
+    },
+    {
+      "id": "IS-11",
+      "title": "Hai file trong lô ghi số tiền khác nhau cho một hóa đơn: không nhận, báo xung đột",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.96,
+      "error": null
+    },
+    {
+      "id": "IS-12",
+      "title": "Sổ bị Excel bỏ số 0 đầu MST: bù lại, vẫn khớp (không thêm trùng)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 13.06,
+      "error": null
+    },
+    {
+      "id": "IS-13",
+      "title": "Người bán là chính công ty; sổ có hai dòng cùng hóa đơn: không cập nhật",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 5.87,
+      "error": null
+    },
+    {
+      "id": "IS-14",
+      "title": "Thiếu lô / ngày sai / sổ thiếu cột: dừng với mã lỗi rõ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 8.43,
+      "error": null
+    },
+    {
+      "id": "IS-15",
+      "title": "Nhãn trạng thái ghi vào sổ đọc lại ra đúng trạng thái; chữ trên cổng được nhận",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.39,
+      "error": null
+    },
+    {
+      "id": "IS-16",
+      "title": "File Excel: 8 sheet, xung đột có cột người xử lý, ngày là ngày thật",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 37.57,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "IS-01",
+      "critical": true,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "IS-01",
+      "critical": true,
+      "name": "thêm",
+      "pass": true
+    },
+    {
+      "case": "IS-02",
+      "critical": true,
+      "name": "đổi",
+      "pass": true
+    },
+    {
+      "case": "IS-02",
+      "critical": true,
+      "name": "ghi sổ",
+      "pass": true
+    },
+    {
+      "case": "IS-02",
+      "critical": true,
+      "name": "cần điều chỉnh sổ",
+      "pass": true
+    },
+    {
+      "case": "IS-03",
+      "critical": true,
+      "name": "xung đột",
+      "pass": true
+    },
+    {
+      "case": "IS-03",
+      "critical": true,
+      "name": "sổ giữ nguyên",
+      "pass": true
+    },
+    {
+      "case": "IS-04",
+      "critical": true,
+      "name": "bỏ qua",
+      "pass": true
+    },
+    {
+      "case": "IS-04",
+      "critical": true,
+      "name": "301 một dòng",
+      "pass": true
+    },
+    {
+      "case": "IS-05",
+      "critical": true,
+      "name": "giống hệt",
+      "pass": true
+    },
+    {
+      "case": "IS-05",
+      "critical": true,
+      "name": "không đổi",
+      "pass": true
+    },
+    {
+      "case": "IS-05",
+      "critical": true,
+      "name": "đã đồng bộ",
+      "pass": true
+    },
+    {
+      "case": "IS-05",
+      "critical": true,
+      "name": "ngày khác",
+      "pass": true
+    },
+    {
+      "case": "IS-05",
+      "critical": true,
+      "name": "nhật ký",
+      "pass": true
+    },
+    {
+      "case": "IS-06",
+      "critical": true,
+      "name": "bất biến",
+      "pass": true
+    },
+    {
+      "case": "IS-06",
+      "critical": true,
+      "name": "giá trị",
+      "pass": true
+    },
+    {
+      "case": "IS-06",
+      "critical": true,
+      "name": "cột",
+      "pass": true
+    },
+    {
+      "case": "IS-07",
+      "critical": false,
+      "name": "chưa hạch toán",
+      "pass": true
+    },
+    {
+      "case": "IS-08",
+      "critical": true,
+      "name": "thêm",
+      "pass": true
+    },
+    {
+      "case": "IS-08",
+      "critical": true,
+      "name": "nhắc",
+      "pass": true
+    },
+    {
+      "case": "IS-08",
+      "critical": true,
+      "name": "gốc giữ",
+      "pass": true
+    },
+    {
+      "case": "IS-09",
+      "critical": false,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "IS-09",
+      "critical": false,
+      "name": "cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "IS-10",
+      "critical": true,
+      "name": "lô cũ",
+      "pass": true
+    },
+    {
+      "case": "IS-10",
+      "critical": true,
+      "name": "xung đột",
+      "pass": true
+    },
+    {
+      "case": "IS-10",
+      "critical": true,
+      "name": "sổ giữ",
+      "pass": true
+    },
+    {
+      "case": "IS-11",
+      "critical": true,
+      "name": "kết quả",
+      "pass": true
+    },
+    {
+      "case": "IS-12",
+      "critical": true,
+      "name": "khớp",
+      "pass": true
+    },
+    {
+      "case": "IS-12",
+      "critical": true,
+      "name": "báo + sửa ô",
+      "pass": true
+    },
+    {
+      "case": "IS-13",
+      "critical": false,
+      "name": "mã",
+      "pass": true
+    },
+    {
+      "case": "IS-13",
+      "critical": false,
+      "name": "sổ giữ",
+      "pass": true
+    },
+    {
+      "case": "IS-14",
+      "critical": true,
+      "name": "mã lỗi",
+      "pass": true
+    },
+    {
+      "case": "IS-15",
+      "critical": true,
+      "name": "vòng",
+      "pass": true
+    },
+    {
+      "case": "IS-15",
+      "critical": true,
+      "name": "cổng",
+      "pass": true
+    },
+    {
+      "case": "IS-16",
+      "critical": false,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "IS-16",
+      "critical": false,
+      "name": "dòng",
+      "pass": true
+    },
+    {
+      "case": "IS-16",
+      "critical": false,
+      "name": "ngày",
+      "pass": true
+    }
+  ],
+  "pass_count": 37,
+  "fail_count": 0,
+  "duration_ms": 363,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Lô CSV phải là CSV UTF-8 một dòng tiêu đề; chưa đọc trực tiếp file Excel (.xlsx) tải từ cổng",
+    "Chưa thử với file tải thật từ cổng hoadondientu.gdt.gov.vn; tên cột / chữ trạng thái nhận theo danh sách thông dụng",
+    "Danh sách CSV không cho số hóa đơn gốc của hóa đơn thay thế / điều chỉnh; chỉ XML (TTHDLQuan) mới nối được",
+    "Không tra trạng thái MST người bán (dùng #008), không tải từ cổng thay người dùng",
+    "Sổ mở bằng Excel có thể mất số 0 đầu MST (skill bù lại thành 10 số) hoặc đổi định dạng ngày; nên mở bằng Data › From Text",
+    "Ô bắt đầu bằng = + - @ trong cột ghi chú được thêm dấu ' khi ghi CSV (chống chèn công thức)",
+    "Không hạch toán, không xóa dòng, không ghi đè sổ gốc"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "e036ca59e4e265f0eceffa52631f6efdfca2995d28df19bd28a64d7695482e33"
+}
