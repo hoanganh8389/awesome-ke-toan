@@ -1,0 +1,371 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T122046-fcc80bc5",
+  "skill_id": "099",
+  "skill": "management-dashboard-builder",
+  "skill_version": "0.1.0",
+  "commit": "6b00a64e7057a949cfbc77324d68d52452edd764",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T12:20:46.961Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "ban-hang-pos-mau.csv",
+      "fixture_hash": "5993b561b22b8d4d4c7fdd59e4bf0ac7efc2ff308d9541fb634cc40390310d7f",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "tien-ve-mau.csv",
+      "fixture_hash": "d384f6e4271c9329c0c364f11b3a846954b311740dac8d4010858df1d9beac74",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "MD-01",
+      "title": "Cả chuỗi: doanh thu thuần, đơn, lãi gộp (chưa đủ), trả hàng, hủy, tiền về, lệch",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 15.95,
+      "error": null
+    },
+    {
+      "id": "MD-02",
+      "title": "Theo cửa hàng: Q1 trừ phiếu trả cả doanh thu lẫn giá vốn; Q3 dòng thiếu giá vốn không coi là 0",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 5.93,
+      "error": null
+    },
+    {
+      "id": "MD-03",
+      "title": "Lệch tiền theo từng hình thức: chỉ thẻ thiếu 2.000 (phiếu trả tiền mặt đã trừ khỏi tiền mặt phải nộp)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 4.32,
+      "error": null
+    },
+    {
+      "id": "MD-04",
+      "title": "Theo ngày và theo mặt hàng cộng lại đúng bằng cả chuỗi",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.97,
+      "error": null
+    },
+    {
+      "id": "MD-05",
+      "title": "Cảnh báo: thiếu tiền nghiêm trọng đứng đầu, bán dưới giá vốn, trả hàng / hủy vượt ngưỡng, thiếu giá vốn",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.75,
+      "error": null
+    },
+    {
+      "id": "MD-06",
+      "title": "Ngưỡng do người dùng đặt: trả hàng 15%, hủy 25%, sai số tiền 2.000 → chỉ còn cảnh báo giá vốn",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 3.38,
+      "error": null
+    },
+    {
+      "id": "MD-07",
+      "title": "Không có file tiền về: tiền về / lệch để trống, không đoán; ghi giả định",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.64,
+      "error": null
+    },
+    {
+      "id": "MD-08",
+      "title": "File không có cột giá vốn: lãi gộp null (không phải 0), báo NO_COST_COLUMN",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.62,
+      "error": null
+    },
+    {
+      "id": "MD-09",
+      "title": "Trả hàng nhận theo số âm khi không có trạng thái; cột giảm giá chỉ trừ khi người dùng yêu cầu",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.32,
+      "error": null
+    },
+    {
+      "id": "MD-10",
+      "title": "Nhiều file không có cột cửa hàng: mỗi file là một cửa hàng; tiền về không có cột hình thức so tổng",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 1,
+      "error": null
+    },
+    {
+      "id": "MD-11",
+      "title": "Hình thức thanh toán lạ không tính vào phải thu ngay; tiền về sai cửa hàng / thiếu cửa hàng được báo",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 1.35,
+      "error": null
+    },
+    {
+      "id": "MD-15",
+      "title": "Nhận hình thức thanh toán theo nguyên từ: \"Other\" không bị hiểu là \"thẻ\"",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.11,
+      "error": null
+    },
+    {
+      "id": "MD-12",
+      "title": "Thiếu cột bắt buộc / không có dòng / ngày sai: dừng hoặc báo rõ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.77,
+      "error": null
+    },
+    {
+      "id": "MD-13",
+      "title": "HTML tự chứa: không tải gì từ ngoài, số định dạng Việt Nam, tên cửa hàng được thoát ký tự",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 6.62,
+      "error": null
+    },
+    {
+      "id": "MD-14",
+      "title": "File Excel: 7 sheet, dòng cả chuỗi, lệch tiền theo hình thức, cảnh báo có cột người xử lý",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 12.26,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "MD-01",
+      "critical": true,
+      "name": "chuỗi",
+      "pass": true
+    },
+    {
+      "case": "MD-01",
+      "critical": true,
+      "name": "kỳ",
+      "pass": true
+    },
+    {
+      "case": "MD-02",
+      "critical": true,
+      "name": "Q1",
+      "pass": true
+    },
+    {
+      "case": "MD-02",
+      "critical": true,
+      "name": "Q3",
+      "pass": true
+    },
+    {
+      "case": "MD-03",
+      "critical": true,
+      "name": "Q1",
+      "pass": true
+    },
+    {
+      "case": "MD-04",
+      "critical": true,
+      "name": "ngày",
+      "pass": true
+    },
+    {
+      "case": "MD-04",
+      "critical": true,
+      "name": "mặt hàng",
+      "pass": true
+    },
+    {
+      "case": "MD-04",
+      "critical": true,
+      "name": "bất biến",
+      "pass": true
+    },
+    {
+      "case": "MD-05",
+      "critical": true,
+      "name": "cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "MD-05",
+      "critical": true,
+      "name": "lời",
+      "pass": true
+    },
+    {
+      "case": "MD-06",
+      "critical": false,
+      "name": "cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "MD-06",
+      "critical": false,
+      "name": "ngưỡng",
+      "pass": true
+    },
+    {
+      "case": "MD-07",
+      "critical": true,
+      "name": "chuỗi",
+      "pass": true
+    },
+    {
+      "case": "MD-07",
+      "critical": true,
+      "name": "không cảnh báo lệch",
+      "pass": true
+    },
+    {
+      "case": "MD-07",
+      "critical": true,
+      "name": "giả định",
+      "pass": true
+    },
+    {
+      "case": "MD-08",
+      "critical": true,
+      "name": "lãi gộp",
+      "pass": true
+    },
+    {
+      "case": "MD-08",
+      "critical": true,
+      "name": "mã",
+      "pass": true
+    },
+    {
+      "case": "MD-08",
+      "critical": true,
+      "name": "cửa hàng = tên file",
+      "pass": true
+    },
+    {
+      "case": "MD-09",
+      "critical": true,
+      "name": "trừ giảm giá",
+      "pass": true
+    },
+    {
+      "case": "MD-09",
+      "critical": true,
+      "name": "mặc định",
+      "pass": true
+    },
+    {
+      "case": "MD-10",
+      "critical": false,
+      "name": "cửa hàng",
+      "pass": true
+    },
+    {
+      "case": "MD-10",
+      "critical": false,
+      "name": "so tổng",
+      "pass": true
+    },
+    {
+      "case": "MD-11",
+      "critical": false,
+      "name": "mã",
+      "pass": true
+    },
+    {
+      "case": "MD-11",
+      "critical": false,
+      "name": "A phải thu ngay",
+      "pass": true
+    },
+    {
+      "case": "MD-15",
+      "critical": true,
+      "name": "phân loại",
+      "pass": true
+    },
+    {
+      "case": "MD-12",
+      "critical": true,
+      "name": "mã lỗi",
+      "pass": true
+    },
+    {
+      "case": "MD-13",
+      "critical": true,
+      "name": "không tài nguyên ngoài",
+      "pass": true
+    },
+    {
+      "case": "MD-13",
+      "critical": true,
+      "name": "số",
+      "pass": true
+    },
+    {
+      "case": "MD-13",
+      "critical": true,
+      "name": "thoát ký tự",
+      "pass": true
+    },
+    {
+      "case": "MD-13",
+      "critical": true,
+      "name": "định dạng",
+      "pass": true
+    },
+    {
+      "case": "MD-14",
+      "critical": false,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "MD-14",
+      "critical": false,
+      "name": "dòng",
+      "pass": true
+    },
+    {
+      "case": "MD-14",
+      "critical": false,
+      "name": "trong file",
+      "pass": true
+    },
+    {
+      "case": "MD-14",
+      "critical": false,
+      "name": "ngày là ngày",
+      "pass": true
+    }
+  ],
+  "pass_count": 34,
+  "fail_count": 0,
+  "duration_ms": 66,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "File bán hàng là CSV một dòng tiêu đề, một dòng = một mặt hàng trong đơn",
+    "Doanh thu là số trong file POS: không tách thuế GTGT, không gồm phí sàn TMĐT (dùng #050)",
+    "Cột Giảm giá mặc định không bị trừ (coi doanh thu đã trừ giảm giá); file có giá trước giảm phải chạy với --tru-giam-gia",
+    "Hình thức thanh toán nhận theo từ khóa thông dụng; hình thức lạ được báo và không tính vào tiền phải thu ngay",
+    "Lệch tiền so theo cửa hàng × hình thức trên cả kỳ, không theo từng ngày; tiền về trễ ngày sau kỳ sẽ hiện là thiếu",
+    "Biểu đồ theo ngày hiện tối đa 16 nhãn ngày; kỳ dài nên xem bảng",
+    "Chưa thử với file xuất thật từ KiotViet, Sapo, MISA eShop, Haravan; chưa phỏng vấn người dùng"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "3cc42e19b54d6c3ef2bd1660e947b8ed7c6eed7d5a8b32862945982ff8532140"
+}

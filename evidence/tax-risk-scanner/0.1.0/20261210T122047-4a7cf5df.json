@@ -1,0 +1,341 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T122047-4a7cf5df",
+  "skill_id": "077",
+  "skill": "tax-risk-scanner",
+  "skill_version": "0.1.0",
+  "commit": "6b00a64e7057a949cfbc77324d68d52452edd764",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T12:20:47.243Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "so-mua-vao-11-2026.csv",
+      "fixture_hash": "cf8552f74a560c97f7e9eb1fe1eea6f80e7b47f2b8b52c2c7ea152a684abbb0e",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "hoa-don-mua-vao-cong-11-2026.csv",
+      "fixture_hash": "4a58b8ba06d21fc43fe8641975d1bb0907d60f016a4670e4981a1341a1264e9f",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "hoa-don-ban-ra-11-2026.csv",
+      "fixture_hash": "3ed48055edafc9389f3644c4f792a994a975b50e039ac093bbce8f8b70999a82",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "doanh-thu-pos-11-2026.csv",
+      "fixture_hash": "f66cd79610ab2c2d36936437d7bd0132bb415922df3c23d583607c7231b23dfa",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "trang-thai-mst-ncc.csv",
+      "fixture_hash": "51f43838573db7291c6bc2f1b7a376d07b336b5146c73bb09d8bcd24c08ba424",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "to-khai-11-2026.csv",
+      "fixture_hash": "c332cbc740a11c1f49716ef1bcccc8872ee48050ae6d146bf82da6f884ddb685",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "TR-01",
+      "title": "Đủ dữ liệu: 13 dấu hiệu (6 lỗi, 6 cảnh báo, 1 thông tin), 12/12 kiểm tra đã chạy",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 19.26,
+      "error": null
+    },
+    {
+      "id": "TR-02",
+      "title": "Số trong từng dấu hiệu đúng như tính tay",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 6.97,
+      "error": null
+    },
+    {
+      "id": "TR-03",
+      "title": "Chỉ có sổ: chỉ 4 kiểm tra chạy, các kiểm tra khác ghi rõ thiếu gì (không coi là \"không có rủi ro\")",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.98,
+      "error": null
+    },
+    {
+      "id": "TR-04",
+      "title": "Không có ngưỡng thì R07 không chạy; ngưỡng do người dùng nhập, bằng ngưỡng thì báo",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 18.39,
+      "error": null
+    },
+    {
+      "id": "TR-05",
+      "title": "Hình thức thanh toán: \"Tiền mặt\", \"TM\" là tiền mặt; \"TM/CK\", \"Chuyển khoản\" không phải",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 1.01,
+      "error": null
+    },
+    {
+      "id": "TR-06",
+      "title": "Một hóa đơn tách nhiều dòng cùng chứng từ không bị coi là hạch toán trùng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.95,
+      "error": null
+    },
+    {
+      "id": "TR-07",
+      "title": "R02 chỉ xét hóa đơn trong khoảng ngày của danh sách cổng (hóa đơn tháng 10 không bị báo \"không có trên cổng\")",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 5.58,
+      "error": null
+    },
+    {
+      "id": "TR-08",
+      "title": "R06: chỉ trạng thái rủi ro của người bán có trong sổ; \"đang hoạt động\" không báo",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 5.81,
+      "error": null
+    },
+    {
+      "id": "TR-09",
+      "title": "Tờ khai: phần đầu ra khớp hóa đơn thì không báo; khai doanh thu khác thì báo",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 9.49,
+      "error": null
+    },
+    {
+      "id": "TR-10",
+      "title": "Hóa đơn bán ra nhiều hơn doanh thu trong ngày: chỉ là thông tin",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 7.46,
+      "error": null
+    },
+    {
+      "id": "TR-11",
+      "title": "Lọc theo kỳ: dòng hạch toán ngoài kỳ không được xét",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 1.2,
+      "error": null
+    },
+    {
+      "id": "TR-12",
+      "title": "Không có điều luật, văn bản, thuế suất mặc định hay ngưỡng theo luật trong skill (luật AGENTS.md)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.4,
+      "error": null
+    },
+    {
+      "id": "TR-13",
+      "title": "Thiếu sổ / kỳ sai / thiếu cột / ngưỡng sai: dừng với mã lỗi rõ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.34,
+      "error": null
+    },
+    {
+      "id": "TR-14",
+      "title": "File Excel: 4 sheet; dấu hiệu có cột Người xử lý / Kết luận; bảng 12 kiểm tra",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 11.65,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "TR-01",
+      "critical": true,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "TR-01",
+      "critical": true,
+      "name": "dấu hiệu",
+      "pass": true
+    },
+    {
+      "case": "TR-02",
+      "critical": true,
+      "name": "R05",
+      "pass": true
+    },
+    {
+      "case": "TR-02",
+      "critical": true,
+      "name": "R08",
+      "pass": true
+    },
+    {
+      "case": "TR-02",
+      "critical": true,
+      "name": "R10",
+      "pass": true
+    },
+    {
+      "case": "TR-02",
+      "critical": true,
+      "name": "R11",
+      "pass": true
+    },
+    {
+      "case": "TR-02",
+      "critical": true,
+      "name": "R12",
+      "pass": true
+    },
+    {
+      "case": "TR-02",
+      "critical": true,
+      "name": "R03",
+      "pass": true
+    },
+    {
+      "case": "TR-03",
+      "critical": true,
+      "name": "đã chạy",
+      "pass": true
+    },
+    {
+      "case": "TR-03",
+      "critical": true,
+      "name": "thiếu",
+      "pass": true
+    },
+    {
+      "case": "TR-03",
+      "critical": true,
+      "name": "dấu hiệu",
+      "pass": true
+    },
+    {
+      "case": "TR-04",
+      "critical": true,
+      "name": "không ngưỡng",
+      "pass": true
+    },
+    {
+      "case": "TR-04",
+      "critical": true,
+      "name": "bằng / trên",
+      "pass": true
+    },
+    {
+      "case": "TR-05",
+      "critical": false,
+      "name": "R07",
+      "pass": true
+    },
+    {
+      "case": "TR-06",
+      "critical": true,
+      "name": "R12",
+      "pass": true
+    },
+    {
+      "case": "TR-07",
+      "critical": true,
+      "name": "290 không ở R02",
+      "pass": true
+    },
+    {
+      "case": "TR-07",
+      "critical": true,
+      "name": "R02",
+      "pass": true
+    },
+    {
+      "case": "TR-08",
+      "critical": true,
+      "name": "R06",
+      "pass": true
+    },
+    {
+      "case": "TR-09",
+      "critical": true,
+      "name": "khớp",
+      "pass": true
+    },
+    {
+      "case": "TR-09",
+      "critical": true,
+      "name": "lệch",
+      "pass": true
+    },
+    {
+      "case": "TR-10",
+      "critical": false,
+      "name": "R11",
+      "pass": true
+    },
+    {
+      "case": "TR-11",
+      "critical": false,
+      "name": "dòng",
+      "pass": true
+    },
+    {
+      "case": "TR-12",
+      "critical": true,
+      "name": "không có",
+      "pass": true
+    },
+    {
+      "case": "TR-13",
+      "critical": true,
+      "name": "mã",
+      "pass": true
+    },
+    {
+      "case": "TR-14",
+      "critical": false,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "TR-14",
+      "critical": false,
+      "name": "dòng",
+      "pass": true
+    },
+    {
+      "case": "TR-14",
+      "critical": false,
+      "name": "trong file",
+      "pass": true
+    }
+  ],
+  "pass_count": 27,
+  "fail_count": 0,
+  "duration_ms": 98,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Chỉ nêu dấu hiệu; không kết luận khấu trừ / chi phí được trừ / vi phạm",
+    "Không có ngưỡng tiền mặt mặc định: R07 chỉ chạy khi người dùng nhập ngưỡng đã được chuyên gia xác nhận",
+    "Trạng thái MST lấy từ danh sách người dùng tra; skill không tra cứu",
+    "Số liệu tờ khai nhập dạng bảng hai cột (Chỉ tiêu, Số tiền); chưa đọc tờ khai XML",
+    "R11 so theo ngày; hóa đơn tổng hợp lập cho nhiều ngày sẽ hiện chênh ở từng ngày",
+    "Thuế suất không phải số (KCT, KKKNT) không kiểm R08",
+    "Chưa thử với sổ xuất thật từ MISA / Fast; chưa phỏng vấn người dùng"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "210e3d7f390e8fa6a8ef6f07f39e6dbd8e6228dc3fd06d143c99f3b831f2878a"
+}
