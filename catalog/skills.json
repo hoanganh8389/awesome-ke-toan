@@ -1722,9 +1722,9 @@
       "retail_depth": 2,
       "risk_level": "R1",
       "decision": "build",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/ecommerce-profit-analyzer",
       "approval_required": false,
       "integrations": [],
       "aliases": [
@@ -1733,7 +1733,7 @@
           "slug": "omnichannel-sales-report"
         }
       ],
-      "notes": null,
+      "notes": "L2 2026-12-10: lãi SKU × kênh từ file của người dùng, không biểu phí dựng sẵn; kiểm tra tiền sàn trả; 14 ca. Chưa thử file sàn thật.",
       "review_status": "review_pending"
     },
     {

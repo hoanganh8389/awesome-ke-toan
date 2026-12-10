@@ -1,0 +1,4 @@
+﻿Order ID,Created time,Seller SKU,Product name,Quantity,Gross sales,Seller discount,Refund,Returned quantity,Platform commission fee,Transaction fee,Affiliate commission,Settlement amount
+T1,04/11/2026,SP01,Bánh quy bơ hộp 500g (DỮ LIỆU MẪU),1,110000,10000,0,0,6000,3000,10000,81000
+T2,09/11/2026,SP02,Trà xanh túi lọc (DỮ LIỆU MẪU),2,90000,0,0,0,5400,2700,0,81900
+T3,15/11/2026,SP03,Kẹo dừa 500g (DỮ LIỆU MẪU),2,90000,10000,0,0,4800,2400,8000,64800

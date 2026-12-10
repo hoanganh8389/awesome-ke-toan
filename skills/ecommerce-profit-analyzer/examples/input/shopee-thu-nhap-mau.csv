@@ -1,0 +1,6 @@
+﻿Mã đơn hàng,Ngày hoàn thành,SKU phân loại hàng,Tên sản phẩm,Số lượng,Doanh thu trước giảm giá,Mã giảm giá của Shop,Hoàn tiền,Số lượng trả,Phí cố định,Phí thanh toán,Phí dịch vụ,Thuế sàn khấu trừ,Tiền sàn trả,Ghi chú
+O1,03/11/2026,SP01,Bánh quy bơ hộp 500g,2,200.000,-20.000,0,0,-10.800,-4.000,-5.000,-2.700,157.500,Dữ liệu mẫu
+O2,05/11/2026,SP02,Trà xanh túi lọc,4,160.000,0,0,0,-9.600,-3.200,0,-2.400,144.800,Dữ liệu mẫu
+O3,08/11/2026,SP01,Bánh quy bơ hộp 500g,1,100.000,-10.000,-90.000,1,0,-2.000,0,0,-2.000,Dữ liệu mẫu — khách trả hàng
+O4,12/11/2026,SP05,Mứt tết hộp,1,120.000,0,0,0,-7.200,-2.400,0,-1.800,108.600,Dữ liệu mẫu
+O5,20/11/2026,SP03,Kẹo dừa 500g,3,135.000,-15.000,0,0,-7.200,-2.400,-3.000,-1.800,104.600,Dữ liệu mẫu

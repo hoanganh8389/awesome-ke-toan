@@ -7,6 +7,7 @@
 - `duplicate-invoice-check` (#006) L2 (đường script): trùng / nghi trùng / một đơn nhiều hóa đơn trong một danh sách; đối chiếu hai danh sách (cổng thuế ↔ sổ) có giải thích toàn bộ chênh lệch tổng tiền. 11 ca kiểm thử.
 - `sku-normalizer` (#022) L2 (đường script): lỗi danh mục hàng (trùng mã, trùng sau chuẩn hóa, mã vạch gắn nhiều hàng, mã vạch sai số kiểm tra GS1) và bảng ánh xạ mã kênh → mã chuẩn có vòng duyệt. 11 ca kiểm thử.
 - `inventory-reconciliation` (#028) L2 (đường script): phiếu kiểm kê ↔ báo cáo tồn ↔ số dư TK kho; thừa / thiếu từng mã với giá trị ước tính theo giá bình quân sổ, mã chưa kiểm không coi là 0, hàng có thực tế không có sổ, tồn âm, sổ kho lệch sổ cái. 13 ca kiểm thử.
+- `ecommerce-profit-analyzer` (#050) L2 (đường script): lãi thật theo SKU × kênh từ file đơn hàng của từng kênh, giá vốn và chi phí kênh; mọi khoản phí lấy từ file (không biểu phí dựng sẵn); SKU lỗ, đơn lỗ, kiểm tra tiền sàn trả từng đơn, phí cả đơn lặp trên từng dòng. 14 ca kiểm thử.
 - `lib/einvoice-files.mjs`: đọc file/ZIP hóa đơn dùng chung (chuyển từ invoice-to-excel).
 - `lib/vndate.mjs`: đọc ngày kiểu Việt Nam dùng chung (chuyển từ bank-reconciliation, hành vi không đổi).
 - `lib/einvoice.mjs`: engine đọc hóa đơn dùng chung (chuyển từ invoice-reader, hành vi không đổi); `lib/unzip.mjs`: đọc ZIP không giải nén ra đĩa, chặn zip bomb.

@@ -2,7 +2,7 @@
 
 > Tệp sinh tự động từ [catalog/skills.json](../catalog/skills.json) bằng `npm run catalog` — không sửa tay.
 
-Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 92 · L1: 0 · L2: 8 · L3: 0 · L4: 0 · L5: 0
+Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 91 · L1: 0 · L2: 9 · L3: 0 · L4: 0 · L5: 0
 
 **Điểm** = Σ(trọng số × điểm tiêu chí / 5); trọng số: tần suất 20, tiết kiệm thời gian 20, kiểm soát 15, dễ dùng 15, khả thi 15, tái sử dụng 10, cộng đồng 5. Điểm là giả thuyết ưu tiên của người nghiên cứu (desk research), chưa phải dữ liệu thị trường. Chưa có phỏng vấn.
 
@@ -78,7 +78,7 @@ Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 92 · L1: 0 · L
 | 047 | `cod-reconciliation` | Đối soát COD với đơn vị vận chuyển | M1 | P2 | 85 | 2 | R1 | build | L0 |
 | 048 | `sales-return-automation` | Dự thảo trả hàng, hoàn tiền, điều chỉnh | M3 | P3 | 67 | 2 | R2 | build | L0 |
 | 049 | `loyalty-program-setup` | Tích điểm, đổi điểm, hết hạn | M3 | P3 | 51 | 2 | R2 | build | L0 |
-| 050 | `ecommerce-profit-analyzer` | Lãi thật theo SKU/kênh, doanh thu đa kênh | M0 | P1 | 80 | 2 | R1 | build | L0 |
+| 050 | [`ecommerce-profit-analyzer`](../skills/ecommerce-profit-analyzer/README.vi.md) | Lãi thật theo SKU/kênh, doanh thu đa kênh — _L2 2026-12-10: lãi SKU × kênh từ file của người dùng, không biểu phí dựng sẵn; kiểm tra tiền sàn trả; 14 ca. Chưa thử file sàn thật._ | M0 | P1 | 80 | 2 | R1 | build | L2 |
 | 101 | `pos-shift-close` | Chốt ca POS: tiền mặt, QR, thẻ khớp doanh thu ca — _Thêm từ JTBD-015 (đứng đầu tần suất × mức đau)._ | M0 | P2 | 85 | 2 | R1 | build | L0 |
 | 102 | `pos-einvoice-match` | Hóa đơn điện tử máy tính tiền khớp đơn POS — _Thêm từ JTBD-026._ | M1 | P2 | 74 | 2 | R1 | build | L0 |
 

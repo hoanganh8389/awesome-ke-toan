@@ -1,0 +1,78 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "050",
+  "slug": "ecommerce-profit-analyzer",
+  "title_vi": "Lãi thật theo SKU/kênh, doanh thu đa kênh",
+  "title_en": "E-commerce profit analyzer",
+  "description": "File đơn hàng / báo cáo thu nhập của từng kênh (sàn, POS) + giá vốn + chi phí kênh → lãi thật theo SKU × kênh: doanh thu thuần, mọi cột phí trong file, giá vốn trừ hàng trả, chi phí kênh phân bổ, SKU lỗ, đơn lỗ, kiểm tra tiền sàn trả từng đơn. Không dùng biểu phí dựng sẵn.",
+  "roles": [
+    "chu-shop",
+    "chu-chuoi",
+    "ke-toan-vien",
+    "ke-toan-truong"
+  ],
+  "jobs": [
+    "JTBD-010"
+  ],
+  "category": "ban-hang-pos-tmdt",
+  "supported_modes": [
+    "M0",
+    "M1"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script (M1); không cần cho M0 chat"
+  ],
+  "tools_optional": [],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Không phụ thuộc văn bản pháp luật (phép tính quản trị). Phí sàn lấy từ file của người dùng, không gắn biểu phí của kỳ nào.",
+  "upstream_sources": [
+    "research/jtbd.md S9–S15 (mô tả file sàn, chưa đủ tên cột)"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [],
+  "known_limits": [
+    "Chỉ đọc CSV (UTF-8); file Excel phải lưu thành CSV trước",
+    "Chưa kiểm thử với file xuất thật của Shopee / TikTok Shop / Lazada; tên cột dò theo danh sách bí danh, file thật có thể cần đổi tên cột",
+    "Không có biểu phí dựng sẵn: thiếu cột phí trong file thì lãi bị tính cao",
+    "Một giá vốn đơn vị cho mỗi mã trong kỳ; không tính theo lô / ngày",
+    "Hàng trả coi như nhập lại kho; hàng trả hỏng / mất không được tính",
+    "Không tách thuế GTGT; thuế sàn khấu trừ tách riêng, không trừ vào lãi",
+    "Chi phí kênh chia cho từng mã theo doanh thu hoặc số lượng — là giả định",
+    "Không đối chiếu tiền sàn về ngân hàng; không tính thuế phải nộp",
+    "Chưa phỏng vấn người dùng; JTBD từ nghiên cứu tài liệu"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}
