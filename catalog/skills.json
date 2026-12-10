@@ -2806,9 +2806,9 @@
       "title_en": "Tax inspection pack",
       "category": "thue-tuan-thu",
       "supported_modes": [
-        "M1"
+        "M0"
       ],
-      "min_mode": "M1",
+      "min_mode": "M0",
       "phase": "P1",
       "score": 66,
       "scores": {
@@ -2824,13 +2824,20 @@
       "retail_depth": 1,
       "risk_level": "R1",
       "decision": "build",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/tax-inspection-preparation",
       "approval_required": false,
-      "integrations": [],
+      "integrations": [
+        {
+          "repo": "open-ketoan",
+          "interface": "GET /api/v1/reports/account-ledger, journal, voucher-listing (route thường); core.document-attachment.list; core.evidence.get",
+          "status": "available",
+          "ref": "apps/api/src/phan-he/ke-toan/reports/report.routes.ts @af5305ec; OKG-023, OKG-024"
+        }
+      ],
       "aliases": [],
-      "notes": null,
+      "notes": "L2 2026-12-10: đối chiếu danh mục tài liệu người dùng đưa với thư mục hồ sơ — mục thiếu, kỳ thiếu (tháng / quý / năm đọc từ tên tệp), tệp rỗng / tạm / trùng nội dung, vấn đề còn mở từ result.json của skill khác, danh sách tệp SHA-256; chỉ đọc, không danh mục dựng sẵn; 13 ca.",
       "review_status": "review_pending"
     },
     {

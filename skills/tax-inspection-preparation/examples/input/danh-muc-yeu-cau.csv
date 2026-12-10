@@ -1,0 +1,10 @@
+﻿STT,Tài liệu yêu cầu,Mẫu tên file,Theo,Từ kỳ,Đến kỳ,Bắt buộc,Ghi chú
+1,Sổ cái,so-cai*,,,,Có,
+2,Bảng cân đối số phát sinh,bang-can-doi*,,,,Có,
+3,Tờ khai thuế GTGT,to-khai-gtgt*,tháng,01/2026,12/2026,Có,
+4,Danh sách hóa đơn mua vào,hoa-don-mua-vao*,quý,Q1/2026,Q4/2026,Có,
+5,Hợp đồng thuê mặt bằng,hop-dong-thue*,,,,Có,
+6,Báo cáo tài chính năm,bao-cao-tai-chinh*,năm,2025,2025,Có,
+7,Bảng lương,bang-luong*,,,,Có,
+8,Biên bản kiểm kê,bien-ban-kiem-ke*,,,,Không,
+9,Hợp đồng dịch vụ,hop-dong-dich-vu*,,,,Không,

@@ -1,0 +1,85 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "080",
+  "slug": "tax-inspection-preparation",
+  "title_vi": "Bộ hồ sơ phục vụ kiểm tra thuế",
+  "title_en": "Tax inspection pack",
+  "description": "danh-muc-yeu-cau.csv (tài liệu phải xuất trình, chép từ thông báo / quyết định kiểm tra; mẫu tên tệp, theo tháng / quý / năm, từ kỳ – đến kỳ, bắt buộc) + thư mục hồ sơ + result.json của các skill đã chạy → mục thiếu, kỳ thiếu, tệp rỗng / tạm / trùng nội dung / không thuộc mục nào, vấn đề còn mở và kiểm tra chưa chạy, danh sách tệp kèm SHA-256. Chỉ đọc; không danh mục dựng sẵn theo quy định; không nén, không gửi hồ sơ.",
+  "roles": [
+    "ke-toan-vien",
+    "ke-toan-truong",
+    "dich-vu-ke-toan"
+  ],
+  "jobs": [
+    "JTBD-039",
+    "JTBD-037"
+  ],
+  "category": "thue-tuan-thu",
+  "supported_modes": [
+    "M0"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script; bản prompt dùng được không cần cài"
+  ],
+  "tools_optional": [
+    "Mẫu danh mục để sửa: --mau-danh-muc",
+    "result.json của #077, #078, #068… qua --ket-qua"
+  ],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Không áp dụng quy tắc pháp lý nào: danh mục tài liệu do người dùng đưa (mẫu --mau-danh-muc chỉ có tên tài liệu thường gặp, không có kỳ, không có cờ bắt buộc).",
+  "upstream_sources": [
+    "research/jtbd.md JTBD-039, JTBD-037",
+    "country-packs/vietnam/README.md"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "open-ketoan",
+      "interface": "Báo cáo sổ cái / nhật ký / bảng kê chứng từ (GET /api/v1/reports/account-ledger, journal, voucher-listing, tax-summary); core.document-attachment.list + tải tệp đính kèm; core.evidence.get",
+      "status": "available qua HTTP; các báo cáo trên là route thường, không có MCP (apps/api/src/phan-he/ke-toan/reports/report.routes.ts; MCP chỉ có trial-balance, income-statement, cash.balances, partner-balances — report.actions.ts:49–94); document-attachment.list mcp: false (doc-ref.routes.ts:65); core.evidence.get MCP read (evidence.routes.ts:33); commit af5305ec, bản clone không ở main — OKG-023, OKG-024",
+      "use": "Người dùng xuất sổ, báo cáo, tệp đính kèm từ open-ketoan vào thư mục hồ sơ rồi chạy skill — skill không gọi API"
+    }
+  ],
+  "known_limits": [
+    "Chỉ xét tên, kích thước và SHA-256 của tệp; không mở nội dung, không đọc ảnh scan — \"đủ\" không có nghĩa là nội dung đúng",
+    "Kỳ đọc từ tên tệp (năm-tháng, tháng-năm, quý, năm); tệp ghi khoảng kỳ chỉ được đếm kỳ cuối",
+    "Không có danh mục tài liệu, thời hạn hay căn cứ pháp lý dựng sẵn; danh mục do người dùng chép từ thông báo",
+    "Không nén, không gửi, không chia sẻ hồ sơ; không ghi biên bản giao nhận",
+    "Vấn đề còn mở chỉ đọc từ result.json có schema awesome-ke-toan; kết quả của phần mềm khác chưa đọc",
+    "Chưa thử với thư mục hồ sơ thật; chưa phỏng vấn người dùng"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script chỉ đọc thư mục hồ sơ, không gửi dữ liệu ra mạng, không sửa tệp nào. Khi dùng qua AI chat, chỉ cần gửi tên tệp; file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file và thư mục người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}

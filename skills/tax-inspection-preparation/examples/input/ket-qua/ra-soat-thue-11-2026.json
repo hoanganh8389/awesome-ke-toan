@@ -1,0 +1,274 @@
+{
+  "schema": "awesome-ke-toan/tax-risk-scanner-result@1",
+  "skill": "tax-risk-scanner",
+  "period": "11/2026",
+  "own_tax": "0000000009",
+  "summary": {
+    "book_rows": 9,
+    "book_invoices": 7,
+    "findings": 9,
+    "by_level": {
+      "error": 4,
+      "warning": 4,
+      "info": 1
+    },
+    "checks_ran": 8,
+    "checks_total": 12,
+    "cash_threshold": null
+  },
+  "checks": [
+    {
+      "id": "R01",
+      "title": "Chi phí / mua vào không có hóa đơn",
+      "ran": true,
+      "missing": [],
+      "findings": 1,
+      "amount": "450000",
+      "action": "Bổ sung hóa đơn hoặc chứng từ thay thế; ghi lý do nếu không có"
+    },
+    {
+      "id": "R02",
+      "title": "Hóa đơn trong sổ không có trên danh sách cổng",
+      "ran": true,
+      "missing": [],
+      "findings": 1,
+      "amount": "19800000",
+      "action": "Tra hóa đơn trên cổng hóa đơn điện tử; xin người bán gửi lại nếu không tồn tại"
+    },
+    {
+      "id": "R03",
+      "title": "Hóa đơn trên cổng chưa có trong sổ",
+      "ran": true,
+      "missing": [],
+      "findings": 2,
+      "amount": "5170000",
+      "action": "Hạch toán, hoặc ghi lý do (không phải của công ty, đã trả lại…)"
+    },
+    {
+      "id": "R04",
+      "title": "Đã hạch toán hóa đơn bị hủy / bị thay thế",
+      "ran": true,
+      "missing": [],
+      "findings": 1,
+      "amount": "3300000",
+      "action": "Điều chỉnh sổ theo hóa đơn thay thế; xem lại thuế GTGT đầu vào đã kê khai"
+    },
+    {
+      "id": "R05",
+      "title": "Số tiền trong sổ khác cổng",
+      "ran": true,
+      "missing": [],
+      "findings": 1,
+      "amount": "2200000",
+      "action": "Đối chiếu bản gốc hóa đơn; sửa sổ hoặc xin hóa đơn điều chỉnh"
+    },
+    {
+      "id": "R06",
+      "title": "Người bán có trạng thái rủi ro (theo danh sách bạn cung cấp)",
+      "ran": false,
+      "missing": [
+        "danh sách trạng thái MST người bán"
+      ],
+      "findings": 0,
+      "amount": "0",
+      "action": "Kế toán trưởng / chuyên gia xem hóa đơn của người bán này trước khi kê khai"
+    },
+    {
+      "id": "R07",
+      "title": "Thanh toán tiền mặt từ ngưỡng bạn đặt",
+      "ran": false,
+      "missing": [
+        "ngưỡng tiền mặt (--nguong-tien-mat)"
+      ],
+      "findings": 0,
+      "amount": "0",
+      "action": "Kiểm tra chứng từ thanh toán; ngưỡng do kế toán trưởng / chuyên gia xác nhận"
+    },
+    {
+      "id": "R08",
+      "title": "Thuế GTGT không khớp tiền hàng × thuế suất",
+      "ran": true,
+      "missing": [],
+      "findings": 1,
+      "amount": "880000",
+      "action": "Đối chiếu hóa đơn gốc; sửa lỗi nhập sổ"
+    },
+    {
+      "id": "R09",
+      "title": "Hóa đơn khác tháng hạch toán",
+      "ran": true,
+      "missing": [],
+      "findings": 1,
+      "amount": "1100000",
+      "action": "Kiểm tra kỳ kê khai của hóa đơn này"
+    },
+    {
+      "id": "R10",
+      "title": "Tờ khai khác sổ / hóa đơn",
+      "ran": false,
+      "missing": [
+        "số liệu tờ khai"
+      ],
+      "findings": 0,
+      "amount": "0",
+      "action": "Tìm chênh lệch trước khi nộp / khai bổ sung"
+    },
+    {
+      "id": "R11",
+      "title": "Doanh thu bán hàng chưa có hóa đơn bán ra tương ứng",
+      "ran": false,
+      "missing": [
+        "doanh thu bán hàng (POS)",
+        "danh sách hóa đơn bán ra"
+      ],
+      "findings": 0,
+      "amount": "0",
+      "action": "Kiểm tra hóa đơn tổng hợp cuối ngày / hóa đơn chưa lập"
+    },
+    {
+      "id": "R12",
+      "title": "Một hóa đơn hạch toán ở nhiều chứng từ",
+      "ran": true,
+      "missing": [],
+      "findings": 1,
+      "amount": "36300000",
+      "action": "Xóa bút toán trùng hoặc giải thích (hạch toán tách dòng cùng chứng từ thì không bị báo)"
+    }
+  ],
+  "findings": [
+    {
+      "check": "R02",
+      "level": "error",
+      "ref": "dòng 6",
+      "voucher": "PN-1104",
+      "invoice": "0000000008 1C26TKK/88",
+      "amount": "19800000",
+      "vat": "1800000",
+      "message": "0000000008 1C26TKK/88 ngày 14/11/2026 (PN-1104, 19.800.000 đ) không có trên danh sách cổng 05/11/2026–25/11/2026",
+      "no": 1,
+      "action": "Tra hóa đơn trên cổng hóa đơn điện tử; xin người bán gửi lại nếu không tồn tại"
+    },
+    {
+      "check": "R04",
+      "level": "error",
+      "ref": "dòng 3",
+      "voucher": "PN-1102",
+      "invoice": "0000000002 1C26TBB/55",
+      "amount": "3300000",
+      "vat": "300000",
+      "message": "0000000002 1C26TBB/55 hạch toán ở PN-1102 nhưng trên cổng là \"Hóa đơn đã bị thay thế\"",
+      "no": 2,
+      "action": "Điều chỉnh sổ theo hóa đơn thay thế; xem lại thuế GTGT đầu vào đã kê khai"
+    },
+    {
+      "check": "R05",
+      "level": "error",
+      "ref": "dòng 10",
+      "voucher": "PN-1109",
+      "invoice": "0000000003 1C26TCC/12",
+      "amount": "2200000",
+      "vat": "200000",
+      "portal_amount": "2420000",
+      "message": "0000000003 1C26TCC/12: sổ 2.200.000 đ, cổng 2.420.000 đ (lệch −220.000)",
+      "no": 3,
+      "action": "Đối chiếu bản gốc hóa đơn; sửa sổ hoặc xin hóa đơn điều chỉnh"
+    },
+    {
+      "check": "R12",
+      "level": "error",
+      "ref": "dòng 2, dòng 8",
+      "voucher": "PN-1101, PN-1107",
+      "invoice": "0000000001 1C26TAA/101",
+      "amount": "36300000",
+      "vat": "3300000",
+      "message": "0000000001 1C26TAA/101 hạch toán ở 2 chứng từ (PN-1101, PN-1107), tổng 36.300.000 đ, thuế 3.300.000 đ",
+      "no": 4,
+      "action": "Xóa bút toán trùng hoặc giải thích (hạch toán tách dòng cùng chứng từ thì không bị báo)"
+    },
+    {
+      "check": "R01",
+      "level": "warning",
+      "ref": "dòng 4",
+      "voucher": "PC-1105",
+      "invoice": null,
+      "amount": "450000",
+      "vat": null,
+      "message": "PC-1105 10/11/2026 \"Mua văn phòng phẩm\" 450.000 đ: không có số / ký hiệu hóa đơn",
+      "no": 5,
+      "action": "Bổ sung hóa đơn hoặc chứng từ thay thế; ghi lý do nếu không có"
+    },
+    {
+      "check": "R03",
+      "level": "warning",
+      "ref": "hoa-don-mua-vao-cong-11-2026.csv:6",
+      "voucher": "",
+      "invoice": "0000000002 1C26TBB/61",
+      "amount": "3520000",
+      "vat": null,
+      "message": "0000000002 1C26TBB/61 ngày 15/11/2026 3.520.000 đ (Hóa đơn thay thế) chưa có trong sổ",
+      "no": 6,
+      "action": "Hạch toán, hoặc ghi lý do (không phải của công ty, đã trả lại…)"
+    },
+    {
+      "check": "R03",
+      "level": "warning",
+      "ref": "hoa-don-mua-vao-cong-11-2026.csv:8",
+      "voucher": "",
+      "invoice": "0000000005 1C26TEE/301",
+      "amount": "1650000",
+      "vat": null,
+      "message": "0000000005 1C26TEE/301 ngày 25/11/2026 1.650.000 đ (Hóa đơn mới) chưa có trong sổ",
+      "no": 7,
+      "action": "Hạch toán, hoặc ghi lý do (không phải của công ty, đã trả lại…)"
+    },
+    {
+      "check": "R08",
+      "level": "warning",
+      "ref": "dòng 5",
+      "voucher": "PN-1103",
+      "invoice": "0000000004 1C26TDD/7",
+      "amount": "880000",
+      "vat": "80000",
+      "message": "PN-1103: thuế 80.000 đ, tiền hàng 800.000 × 8% = 64.000 đ (lệch 16.000)",
+      "no": 8,
+      "action": "Đối chiếu hóa đơn gốc; sửa lỗi nhập sổ"
+    },
+    {
+      "check": "R09",
+      "level": "info",
+      "ref": "dòng 9",
+      "voucher": "PN-1108",
+      "invoice": "0000000005 1C26TEE/290",
+      "amount": "1100000",
+      "vat": "100000",
+      "message": "0000000005 1C26TEE/290 lập 28/10/2026, hạch toán 03/11/2026 (PN-1108)",
+      "no": 9,
+      "action": "Kiểm tra kỳ kê khai của hóa đơn này"
+    }
+  ],
+  "assumptions": [
+    "Skill chỉ nêu dấu hiệu và chênh lệch trong dữ liệu bạn đưa; không kết luận được / không được khấu trừ, không nêu thuế suất, hạn nộp hay ngưỡng theo luật",
+    "Ngưỡng tiền mặt (R07) do bạn nhập; không có ngưỡng thì R07 không chạy",
+    "Trạng thái MST người bán (R06) lấy từ danh sách bạn cung cấp; skill không tra cứu",
+    "Sai số so sánh 10 đ",
+    "Cách đọc số: \"300.000\" được hiểu là 300000 (dấu \".\" là phân cách hàng nghìn)"
+  ],
+  "approval_status": "not-required: chỉ đọc; mọi kết luận thuế do kế toán trưởng / chuyên gia",
+  "issues": [],
+  "sources": {
+    "book": {
+      "file": "so-mua-vao-11-2026.csv",
+      "sha256": "cf8552f74a560c97f7e9eb1fe1eea6f80e7b47f2b8b52c2c7ea152a684abbb0e"
+    },
+    "portal": [
+      {
+        "file": "hoa-don-mua-vao-cong-11-2026.csv",
+        "sha256": "4a58b8ba06d21fc43fe8641975d1bb0907d60f016a4670e4981a1341a1264e9f"
+      }
+    ],
+    "sales": [],
+    "revenue": null,
+    "statuses": null,
+    "tax_return": null
+  }
+}

@@ -1,0 +1,772 @@
+{
+  "schema": "awesome-ke-toan/deductible-expense-check-result@1",
+  "period": {
+    "from": "01/01/2026",
+    "to": "31/12/2026"
+  },
+  "summary": {
+    "lines": 15,
+    "amount": "101700000",
+    "out_of_period_lines": 1,
+    "out_of_period_amount": "2000000",
+    "by_status": {
+      "du-ho-so": {
+        "lines": 5,
+        "amount": "46200000"
+      },
+      "thieu-ho-so": {
+        "lines": 5,
+        "amount": "52000000"
+      },
+      "ban-khai-khong-duoc-tru": {
+        "lines": 1,
+        "amount": "500000"
+      },
+      "chua-xet-duoc": {
+        "lines": 4,
+        "amount": "3000000"
+      }
+    },
+    "rules_applied": 6,
+    "rules_rejected": 2,
+    "over_cap": "3000000"
+  },
+  "invariants": {
+    "statuses_sum_to_total": true,
+    "every_line_has_status": true
+  },
+  "rules": [
+    {
+      "group": "Thuê mặt bằng",
+      "applied": true,
+      "needInvoice": true,
+      "needContract": true,
+      "threshold": "15000000",
+      "thresholdBase": "total",
+      "cap": null,
+      "excluded": false,
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "confirmedBy": "Kế toán trưởng Mẫu (DỮ LIỆU MẪU)",
+      "confirmedAt": "01/12/2026"
+    },
+    {
+      "group": "Điện nước",
+      "applied": true,
+      "needInvoice": true,
+      "needContract": false,
+      "threshold": "15000000",
+      "thresholdBase": "total",
+      "cap": null,
+      "excluded": false,
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "confirmedBy": "Kế toán trưởng Mẫu (DỮ LIỆU MẪU)",
+      "confirmedAt": "01/12/2026"
+    },
+    {
+      "group": "Quảng cáo",
+      "applied": true,
+      "needInvoice": true,
+      "needContract": false,
+      "threshold": "15000000",
+      "thresholdBase": "total",
+      "cap": "10000000",
+      "excluded": false,
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "confirmedBy": "Kế toán trưởng Mẫu (DỮ LIỆU MẪU)",
+      "confirmedAt": "01/12/2026"
+    },
+    {
+      "group": "Tiếp khách",
+      "applied": true,
+      "needInvoice": true,
+      "needContract": false,
+      "threshold": "15000000",
+      "thresholdBase": "total",
+      "cap": null,
+      "excluded": false,
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "confirmedBy": "Kế toán trưởng Mẫu (DỮ LIỆU MẪU)",
+      "confirmedAt": "01/12/2026"
+    },
+    {
+      "group": "Phạt vi phạm",
+      "applied": true,
+      "needInvoice": false,
+      "needContract": false,
+      "threshold": null,
+      "thresholdBase": null,
+      "cap": null,
+      "excluded": true,
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "confirmedBy": "Kế toán trưởng Mẫu (DỮ LIỆU MẪU)",
+      "confirmedAt": "01/12/2026"
+    },
+    {
+      "group": "Mua hàng của cá nhân",
+      "applied": true,
+      "needInvoice": false,
+      "needContract": false,
+      "threshold": null,
+      "thresholdBase": null,
+      "cap": null,
+      "excluded": false,
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "confirmedBy": "Kế toán trưởng Mẫu (DỮ LIỆU MẪU)",
+      "confirmedAt": "01/12/2026"
+    },
+    {
+      "group": "Văn phòng phẩm",
+      "applied": false,
+      "needInvoice": null,
+      "needContract": null,
+      "threshold": null,
+      "thresholdBase": null,
+      "cap": null,
+      "excluded": null,
+      "source": "",
+      "confirmedBy": "",
+      "confirmedAt": ""
+    },
+    {
+      "group": "Vận chuyển",
+      "applied": false,
+      "needInvoice": true,
+      "needContract": false,
+      "threshold": "15000000",
+      "thresholdBase": null,
+      "cap": null,
+      "excluded": false,
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "confirmedBy": "Kế toán trưởng Mẫu (DỮ LIỆU MẪU)",
+      "confirmedAt": "01/12/2026"
+    }
+  ],
+  "rule_problems": [
+    {
+      "code": "RULE_UNCONFIRMED",
+      "level": "warning",
+      "group": "Văn phòng phẩm",
+      "line": 8,
+      "message": "dieu-kien.csv dòng 8 (Văn phòng phẩm): chưa ghi Nguồn và Người xác nhận — quy tắc KHÔNG được áp dụng"
+    },
+    {
+      "code": "RULE_BAD",
+      "level": "error",
+      "group": "Vận chuyển",
+      "line": 9,
+      "message": "dieu-kien.csv dòng 9 (Vận chuyển): có ngưỡng tiền mặt nhưng cột Ngưỡng tính trên chưa ghi \"tổng thanh toán\" hoặc \"chưa thuế\" (skill không tự chọn) — quy tắc KHÔNG được áp dụng"
+    }
+  ],
+  "groups": [
+    {
+      "group": "Thuê mặt bằng",
+      "lines": 3,
+      "amount": "65000000",
+      "over_cap": null,
+      "by_status": {
+        "du-ho-so": "30000000",
+        "thieu-ho-so": "35000000"
+      }
+    },
+    {
+      "group": "Điện nước",
+      "lines": 1,
+      "amount": "2000000",
+      "over_cap": null,
+      "by_status": {
+        "du-ho-so": "2000000"
+      }
+    },
+    {
+      "group": "Quảng cáo",
+      "lines": 2,
+      "amount": "13000000",
+      "over_cap": "3000000",
+      "by_status": {
+        "du-ho-so": "13000000"
+      }
+    },
+    {
+      "group": "Tiếp khách",
+      "lines": 3,
+      "amount": "17000000",
+      "over_cap": null,
+      "by_status": {
+        "thieu-ho-so": "17000000"
+      }
+    },
+    {
+      "group": "Phạt vi phạm",
+      "lines": 1,
+      "amount": "500000",
+      "over_cap": null,
+      "by_status": {
+        "ban-khai-khong-duoc-tru": "500000"
+      }
+    },
+    {
+      "group": "Mua hàng của cá nhân",
+      "lines": 1,
+      "amount": "1200000",
+      "over_cap": null,
+      "by_status": {
+        "du-ho-so": "1200000"
+      }
+    },
+    {
+      "group": "Văn phòng phẩm",
+      "lines": 1,
+      "amount": "800000",
+      "over_cap": null,
+      "by_status": {
+        "chua-xet-duoc": "800000"
+      }
+    },
+    {
+      "group": "Vận chuyển",
+      "lines": 1,
+      "amount": "400000",
+      "over_cap": null,
+      "by_status": {
+        "chua-xet-duoc": "400000"
+      }
+    },
+    {
+      "group": "Sửa chữa",
+      "lines": 1,
+      "amount": "1500000",
+      "over_cap": null,
+      "by_status": {
+        "chua-xet-duoc": "1500000"
+      }
+    },
+    {
+      "group": "(trống)",
+      "lines": 1,
+      "amount": "300000",
+      "over_cap": null,
+      "by_status": {
+        "chua-xet-duoc": "300000"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "line": 2,
+      "date": "2026-01-05",
+      "voucher": "PC-001",
+      "desc": "Thuê mặt bằng tháng 1",
+      "group": "Thuê mặt bằng",
+      "net": "30000000",
+      "vat": "3000000",
+      "total": "33000000",
+      "invoice": "1C26TAA/11",
+      "method": "Chuyển khoản",
+      "payDoc": "UNC-001",
+      "contract": "HĐ-THUE-01",
+      "status": "du-ho-so",
+      "status_vi": "Đủ hồ sơ theo điều kiện đã khai",
+      "reason": "",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "checks": [
+        {
+          "id": "D1",
+          "ok": true
+        },
+        {
+          "id": "D2",
+          "ok": true
+        },
+        {
+          "id": "D3",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "date": "2026-02-05",
+      "voucher": "PC-014",
+      "desc": "Thuê mặt bằng tháng 2",
+      "group": "Thuê mặt bằng",
+      "net": "30000000",
+      "vat": "3000000",
+      "total": "33000000",
+      "invoice": "1C26TAA/25",
+      "method": "Tiền mặt",
+      "payDoc": "",
+      "contract": "HĐ-THUE-01",
+      "status": "thieu-ho-so",
+      "status_vi": "Thiếu hồ sơ",
+      "reason": "tổng thanh toán 33.000.000 từ ngưỡng 15.000.000, trả tiền mặt",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "checks": [
+        {
+          "id": "D1",
+          "ok": true
+        },
+        {
+          "id": "D2",
+          "ok": true
+        },
+        {
+          "id": "D3",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "date": "2026-03-05",
+      "voucher": "PC-021",
+      "desc": "Thuê kho phụ tháng 3",
+      "group": "Thuê mặt bằng",
+      "net": "5000000",
+      "vat": "500000",
+      "total": "5500000",
+      "invoice": "1C26TCC/3",
+      "method": "Chuyển khoản",
+      "payDoc": "UNC-021",
+      "contract": "",
+      "status": "thieu-ho-so",
+      "status_vi": "Thiếu hồ sơ",
+      "reason": "không có số hợp đồng",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "checks": [
+        {
+          "id": "D1",
+          "ok": true
+        },
+        {
+          "id": "D2",
+          "ok": false
+        },
+        {
+          "id": "D3",
+          "ok": true,
+          "na": true
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "date": "2026-01-10",
+      "voucher": "PC-002",
+      "desc": "Điện tháng 12/2025",
+      "group": "Điện nước",
+      "net": "2000000",
+      "vat": "200000",
+      "total": "2200000",
+      "invoice": "1C26TEE/301",
+      "method": "Tiền mặt",
+      "payDoc": "",
+      "contract": "",
+      "status": "du-ho-so",
+      "status_vi": "Đủ hồ sơ theo điều kiện đã khai",
+      "reason": "",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "checks": [
+        {
+          "id": "D1",
+          "ok": true
+        },
+        {
+          "id": "D3",
+          "ok": true,
+          "na": true
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "date": "2026-01-15",
+      "voucher": "PC-003",
+      "desc": "Quảng cáo mạng xã hội",
+      "group": "Quảng cáo",
+      "net": "6000000",
+      "vat": "600000",
+      "total": "6600000",
+      "invoice": "1C26TQQ/5",
+      "method": "Chuyển khoản",
+      "payDoc": "UNC-003",
+      "contract": "",
+      "status": "du-ho-so",
+      "status_vi": "Đủ hồ sơ theo điều kiện đã khai",
+      "reason": "",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "checks": [
+        {
+          "id": "D1",
+          "ok": true
+        },
+        {
+          "id": "D3",
+          "ok": true,
+          "na": true
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "date": "2026-03-20",
+      "voucher": "PC-020",
+      "desc": "In tờ rơi",
+      "group": "Quảng cáo",
+      "net": "7000000",
+      "vat": "700000",
+      "total": "7700000",
+      "invoice": "1C26TQQ/9",
+      "method": "Chuyển khoản",
+      "payDoc": "UNC-020",
+      "contract": "",
+      "status": "du-ho-so",
+      "status_vi": "Đủ hồ sơ theo điều kiện đã khai",
+      "reason": "",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "checks": [
+        {
+          "id": "D1",
+          "ok": true
+        },
+        {
+          "id": "D3",
+          "ok": true,
+          "na": true
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "date": "2026-01-25",
+      "voucher": "PC-004",
+      "desc": "Tiếp khách đối tác",
+      "group": "Tiếp khách",
+      "net": "3000000",
+      "vat": "300000",
+      "total": "3300000",
+      "invoice": "",
+      "method": "Tiền mặt",
+      "payDoc": "",
+      "contract": "",
+      "status": "thieu-ho-so",
+      "status_vi": "Thiếu hồ sơ",
+      "reason": "không có số hóa đơn",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "checks": [
+        {
+          "id": "D1",
+          "ok": false
+        },
+        {
+          "id": "D3",
+          "ok": true,
+          "na": true
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "date": "2026-02-12",
+      "voucher": "PC-010",
+      "desc": "Tiệc khách hàng (phần 1)",
+      "group": "Tiếp khách",
+      "net": "8000000",
+      "vat": "800000",
+      "total": "8800000",
+      "invoice": "1C26TBB/77",
+      "method": "Tiền mặt",
+      "payDoc": "",
+      "contract": "",
+      "status": "thieu-ho-so",
+      "status_vi": "Thiếu hồ sơ",
+      "reason": "hóa đơn 1C26TBB/77 gộp 2 dòng tổng thanh toán 15.400.000 từ ngưỡng 15.000.000, trả tiền mặt",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "checks": [
+        {
+          "id": "D1",
+          "ok": true
+        },
+        {
+          "id": "D3",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "date": "2026-02-12",
+      "voucher": "PC-011",
+      "desc": "Tiệc khách hàng (phần 2)",
+      "group": "Tiếp khách",
+      "net": "6000000",
+      "vat": "600000",
+      "total": "6600000",
+      "invoice": "1C26TBB/77",
+      "method": "Tiền mặt",
+      "payDoc": "",
+      "contract": "",
+      "status": "thieu-ho-so",
+      "status_vi": "Thiếu hồ sơ",
+      "reason": "hóa đơn 1C26TBB/77 gộp 2 dòng tổng thanh toán 15.400.000 từ ngưỡng 15.000.000, trả tiền mặt",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "checks": [
+        {
+          "id": "D1",
+          "ok": true
+        },
+        {
+          "id": "D3",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "date": "2026-01-26",
+      "voucher": "PC-005",
+      "desc": "Tiền phạt chậm nộp",
+      "group": "Phạt vi phạm",
+      "net": "500000",
+      "vat": "0",
+      "total": "500000",
+      "invoice": "",
+      "method": "Tiền mặt",
+      "payDoc": "",
+      "contract": "",
+      "status": "ban-khai-khong-duoc-tru",
+      "status_vi": "Nhóm bạn khai là không được trừ",
+      "reason": "Theo dieu-kien.csv (nguồn: MẪU — chuyên gia ghi văn bản thật ở đây)",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "checks": []
+    },
+    {
+      "line": 12,
+      "date": "2026-01-28",
+      "voucher": "PC-006",
+      "desc": "Mua rau của người trồng",
+      "group": "Mua hàng của cá nhân",
+      "net": "1200000",
+      "vat": "0",
+      "total": "1200000",
+      "invoice": "",
+      "method": "Tiền mặt",
+      "payDoc": "",
+      "contract": "",
+      "status": "du-ho-so",
+      "status_vi": "Đủ hồ sơ theo điều kiện đã khai",
+      "reason": "",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây",
+      "checks": []
+    },
+    {
+      "line": 13,
+      "date": "2026-02-02",
+      "voucher": "PC-007",
+      "desc": "Văn phòng phẩm",
+      "group": "Văn phòng phẩm",
+      "net": "800000",
+      "vat": "80000",
+      "total": "880000",
+      "invoice": "1C26TDD/7",
+      "method": "Tiền mặt",
+      "payDoc": "",
+      "contract": "",
+      "status": "chua-xet-duoc",
+      "status_vi": "Chưa xét được",
+      "reason": "Quy tắc nhóm \"Văn phòng phẩm\" chưa được áp dụng (xem lỗi quy tắc)",
+      "source": "",
+      "checks": []
+    },
+    {
+      "line": 14,
+      "date": "2026-02-03",
+      "voucher": "PC-008",
+      "desc": "Phí giao hàng",
+      "group": "Vận chuyển",
+      "net": "400000",
+      "vat": "40000",
+      "total": "440000",
+      "invoice": "1C26TGG/12",
+      "method": "Tiền mặt",
+      "payDoc": "",
+      "contract": "",
+      "status": "chua-xet-duoc",
+      "status_vi": "Chưa xét được",
+      "reason": "Quy tắc nhóm \"Vận chuyển\" chưa được áp dụng (xem lỗi quy tắc)",
+      "source": "",
+      "checks": []
+    },
+    {
+      "line": 15,
+      "date": "2026-02-04",
+      "voucher": "PC-009",
+      "desc": "Sửa máy lạnh",
+      "group": "Sửa chữa",
+      "net": "1500000",
+      "vat": "150000",
+      "total": "1650000",
+      "invoice": "1C26THH/4",
+      "method": "Tiền mặt",
+      "payDoc": "",
+      "contract": "",
+      "status": "chua-xet-duoc",
+      "status_vi": "Chưa xét được",
+      "reason": "Nhóm \"Sửa chữa\" chưa có trong dieu-kien.csv",
+      "source": "",
+      "checks": []
+    },
+    {
+      "line": 16,
+      "date": "2026-02-15",
+      "voucher": "PC-012",
+      "desc": "Chi khác",
+      "group": "",
+      "net": "300000",
+      "vat": "0",
+      "total": "300000",
+      "invoice": "",
+      "method": "Tiền mặt",
+      "payDoc": "",
+      "contract": "",
+      "status": "chua-xet-duoc",
+      "status_vi": "Chưa xét được",
+      "reason": "Dòng chưa ghi nhóm chi phí",
+      "source": "",
+      "checks": []
+    }
+  ],
+  "findings": [
+    {
+      "check": "D1",
+      "level": "warning",
+      "group": "Tiếp khách",
+      "voucher": "PC-004",
+      "line": 8,
+      "date": "2026-01-25",
+      "amount": "3000000",
+      "message": "PC-004 Tiếp khách đối tác: không có số hóa đơn",
+      "action": "Xin hóa đơn của người bán, hoặc chứng từ thay thế mà quy tắc chấp nhận",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây"
+    },
+    {
+      "check": "D2",
+      "level": "warning",
+      "group": "Thuê mặt bằng",
+      "voucher": "PC-021",
+      "line": 4,
+      "date": "2026-03-05",
+      "amount": "5000000",
+      "message": "PC-021 Thuê kho phụ tháng 3: không có số hợp đồng",
+      "action": "Bổ sung số hợp đồng / thỏa thuận",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây"
+    },
+    {
+      "check": "D3",
+      "level": "warning",
+      "group": "Thuê mặt bằng",
+      "voucher": "PC-014",
+      "line": 3,
+      "date": "2026-02-05",
+      "amount": "30000000",
+      "message": "PC-014 Thuê mặt bằng tháng 2: tổng thanh toán 33.000.000 từ ngưỡng 15.000.000, trả tiền mặt",
+      "action": "Bổ sung chứng từ thanh toán qua ngân hàng; trả tiền mặt thì người xác nhận quy tắc xem lại",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây"
+    },
+    {
+      "check": "D3",
+      "level": "warning",
+      "group": "Tiếp khách",
+      "voucher": "PC-010",
+      "line": 9,
+      "date": "2026-02-12",
+      "amount": "8000000",
+      "message": "PC-010 Tiệc khách hàng (phần 1): hóa đơn 1C26TBB/77 gộp 2 dòng tổng thanh toán 15.400.000 từ ngưỡng 15.000.000, trả tiền mặt",
+      "action": "Bổ sung chứng từ thanh toán qua ngân hàng; trả tiền mặt thì người xác nhận quy tắc xem lại",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây"
+    },
+    {
+      "check": "D3",
+      "level": "warning",
+      "group": "Tiếp khách",
+      "voucher": "PC-011",
+      "line": 10,
+      "date": "2026-02-12",
+      "amount": "6000000",
+      "message": "PC-011 Tiệc khách hàng (phần 2): hóa đơn 1C26TBB/77 gộp 2 dòng tổng thanh toán 15.400.000 từ ngưỡng 15.000.000, trả tiền mặt",
+      "action": "Bổ sung chứng từ thanh toán qua ngân hàng; trả tiền mặt thì người xác nhận quy tắc xem lại",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây"
+    },
+    {
+      "check": "D4",
+      "level": "warning",
+      "group": "Quảng cáo",
+      "voucher": "",
+      "line": null,
+      "date": null,
+      "amount": "3000000",
+      "message": "Nhóm Quảng cáo: tổng 13.000.000 vượt mức tối đa đã khai 10.000.000 — vượt 3.000.000",
+      "action": "Phần vượt mức: kế toán trưởng / chuyên gia quyết định cách xử lý",
+      "source": "MẪU — chuyên gia ghi văn bản thật ở đây"
+    },
+    {
+      "check": "D0",
+      "level": "info",
+      "group": "Văn phòng phẩm",
+      "voucher": "PC-007",
+      "line": 13,
+      "date": "2026-02-02",
+      "amount": "800000",
+      "message": "PC-007 Văn phòng phẩm: Quy tắc nhóm \"Văn phòng phẩm\" chưa được áp dụng (xem lỗi quy tắc)",
+      "action": "Kế toán trưởng / chuyên gia khai quy tắc cho nhóm (có Nguồn, Người xác nhận) rồi chạy lại",
+      "source": ""
+    },
+    {
+      "check": "D0",
+      "level": "info",
+      "group": "Vận chuyển",
+      "voucher": "PC-008",
+      "line": 14,
+      "date": "2026-02-03",
+      "amount": "400000",
+      "message": "PC-008 Phí giao hàng: Quy tắc nhóm \"Vận chuyển\" chưa được áp dụng (xem lỗi quy tắc)",
+      "action": "Kế toán trưởng / chuyên gia khai quy tắc cho nhóm (có Nguồn, Người xác nhận) rồi chạy lại",
+      "source": ""
+    },
+    {
+      "check": "D0",
+      "level": "info",
+      "group": "Sửa chữa",
+      "voucher": "PC-009",
+      "line": 15,
+      "date": "2026-02-04",
+      "amount": "1500000",
+      "message": "PC-009 Sửa máy lạnh: Nhóm \"Sửa chữa\" chưa có trong dieu-kien.csv",
+      "action": "Kế toán trưởng / chuyên gia khai quy tắc cho nhóm (có Nguồn, Người xác nhận) rồi chạy lại",
+      "source": ""
+    },
+    {
+      "check": "D0",
+      "level": "info",
+      "group": "",
+      "voucher": "PC-012",
+      "line": 16,
+      "date": "2026-02-15",
+      "amount": "300000",
+      "message": "PC-012 Chi khác: Dòng chưa ghi nhóm chi phí",
+      "action": "Kế toán trưởng / chuyên gia khai quy tắc cho nhóm (có Nguồn, Người xác nhận) rồi chạy lại",
+      "source": ""
+    }
+  ],
+  "issues": [],
+  "disclaimer": "Đây là danh sách kiểm hồ sơ theo điều kiện bạn / chuyên gia khai trong dieu-kien.csv, không phải kết luận chi phí được trừ hay không được trừ.",
+  "sources": {
+    "expenses": {
+      "file": "chi-phi-2026.csv",
+      "sha256": "9be7fa55a79248fd059445aa01267a8e0edcc7888dc4ae5320e1d4297d94757f"
+    },
+    "rules": {
+      "file": "dieu-kien.csv",
+      "sha256": "9a50199ce919307f0d67e5dde2bbb680cec676b1a67fd2c553498d668e70f67d"
+    }
+  }
+}
