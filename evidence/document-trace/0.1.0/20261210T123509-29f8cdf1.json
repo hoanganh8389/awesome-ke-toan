@@ -1,0 +1,424 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T123509-29f8cdf1",
+  "skill_id": "081",
+  "skill": "document-trace",
+  "skill_version": "0.1.0",
+  "commit": "44c888620beaddc7af58af9649930615bfcd0522",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T12:35:09.880Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "don-mua.csv",
+      "fixture_hash": "2aa09457a0b389d2f5e8b4ff370c489ccb65cb2b142d90c0c7d1c589d39ca87f",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "phieu-nhap.csv",
+      "fixture_hash": "e94820aedbef0e3dbc8a0fe3c21f7b39e97dc578b650f9725f715f623810944d",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "hoa-don-mua.csv",
+      "fixture_hash": "43bbdc9f9d7d1c5ff7c6655b4f80daf7ebf986c8901a652b755e00686d49d8bc",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "chi-tien.csv",
+      "fixture_hash": "a02be663e52987d3bbc691ea46dd7154ac86286925b2bfdb355e7a82e88d8e93",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "don-ban.csv",
+      "fixture_hash": "a204f55a295dada7429ff5c94ad3333fdd030d552c32def31bb69b6d9534c2b0",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "phieu-xuat.csv",
+      "fixture_hash": "8309987dc7306644f96bc06c00c5173fab2034c472758acf7b56754eb9690839",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "hoa-don-ban.csv",
+      "fixture_hash": "bc448f9946e8be12b748a71c4bc686e3efc7fa7eb8e807e18fe5b34ceda16782",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "thu-tien.csv",
+      "fixture_hash": "6668d58066c500d81a68a845796e336f88aa3cbd0dbec207d74d1aa972d44e85",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "DT-01",
+      "title": "Đủ 8 danh sách: 28 chứng từ, 16 liên kết, 13 nhóm (2 đủ và khớp); 3 lỗi, 10 cảnh báo, 6 thông tin",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 51.2,
+      "error": null
+    },
+    {
+      "id": "DT-02",
+      "title": "Chuỗi chứng từ dựng đúng theo tham chiếu, mỗi nhóm một dòng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 5.86,
+      "error": null
+    },
+    {
+      "id": "DT-03",
+      "title": "Liên kết thiếu: đúng quy tắc, đúng chứng từ, đúng mức",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 6.99,
+      "error": null
+    },
+    {
+      "id": "DT-04",
+      "title": "So số tiền dọc chuỗi theo nhóm (nhiều–nhiều), tính bằng số thập phân chính xác",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 5.78,
+      "error": null
+    },
+    {
+      "id": "DT-05",
+      "title": "Khác đối tượng trong một nhóm là lỗi; chứng từ sau có ngày sớm hơn chứng từ trước là thông tin",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 5.54,
+      "error": null
+    },
+    {
+      "id": "DT-06",
+      "title": "Trùng số chứng từ: dòng giống hệt đếm một lần (cảnh báo); khác nội dung là lỗi và chỉ dùng dòng đầu",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 6.84,
+      "error": null
+    },
+    {
+      "id": "DT-07",
+      "title": "Tham chiếu: ngoài file thành nút ngoài; trỏ sai chiều không nối; trùng số ở hai bước nối bước gần nhất",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 8.41,
+      "error": null
+    },
+    {
+      "id": "DT-08",
+      "title": "Thiếu loại danh sách: quy tắc cần nó không chạy và được nêu rõ, không báo sai",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.71,
+      "error": null
+    },
+    {
+      "id": "DT-09",
+      "title": "Tra một chứng từ hai chiều (như core.trace.lookup): độ sâu, số nút tối đa, cờ bị cắt",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 7.13,
+      "error": null
+    },
+    {
+      "id": "DT-10",
+      "title": "Sai số cho phép: chênh lệch không vượt sai số thì không báo",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 6.53,
+      "error": null
+    },
+    {
+      "id": "DT-11",
+      "title": "Tiền lẻ cộng chính xác (0,1 + 0,2 = 0,3), không dùng số thực",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.19,
+      "error": null
+    },
+    {
+      "id": "DT-12",
+      "title": "Đầu vào sai: dừng với mã lỗi rõ; dòng lỗi được ghi lại",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.59,
+      "error": null
+    },
+    {
+      "id": "DT-13",
+      "title": "File Excel: 8 sheet khi có tra cứu; liên kết thiếu và chênh lệch có cột Người xử lý / Kết luận",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 23.27,
+      "error": null
+    },
+    {
+      "id": "DT-14",
+      "title": "CLI: chạy đủ thì exit 0 và ghi xlsx + result.json; tham số sai exit 2; không sửa file đầu vào",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 642.24,
+      "error": null
+    },
+    {
+      "id": "DT-15",
+      "title": "Mỗi quy tắc có việc cần làm; skill không chứa điều luật, thuế suất, hạn hay ngưỡng (luật AGENTS.md)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.57,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "DT-01",
+      "critical": true,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "DT-01",
+      "critical": true,
+      "name": "bất biến",
+      "pass": true
+    },
+    {
+      "case": "DT-01",
+      "critical": true,
+      "name": "mọi quy tắc đã chạy",
+      "pass": true
+    },
+    {
+      "case": "DT-02",
+      "critical": true,
+      "name": "nhóm",
+      "pass": true
+    },
+    {
+      "case": "DT-03",
+      "critical": true,
+      "name": "liên kết thiếu",
+      "pass": true
+    },
+    {
+      "case": "DT-04",
+      "critical": true,
+      "name": "lệch",
+      "pass": true
+    },
+    {
+      "case": "DT-05",
+      "critical": true,
+      "name": "đối tượng + ngày",
+      "pass": true
+    },
+    {
+      "case": "DT-06",
+      "critical": true,
+      "name": "giống hệt",
+      "pass": true
+    },
+    {
+      "case": "DT-06",
+      "critical": true,
+      "name": "M01 vẫn khớp (PN-02 không cộng hai lần)",
+      "pass": true
+    },
+    {
+      "case": "DT-06",
+      "critical": true,
+      "name": "khác nội dung",
+      "pass": true
+    },
+    {
+      "case": "DT-07",
+      "critical": true,
+      "name": "ngoài file",
+      "pass": true
+    },
+    {
+      "case": "DT-07",
+      "critical": true,
+      "name": "sai chiều / khác chuỗi",
+      "pass": true
+    },
+    {
+      "case": "DT-07",
+      "critical": true,
+      "name": "trùng số hai bước",
+      "pass": true
+    },
+    {
+      "case": "DT-08",
+      "critical": true,
+      "name": "không báo P1 khi không có hóa đơn mua vào",
+      "pass": true
+    },
+    {
+      "case": "DT-08",
+      "critical": true,
+      "name": "quy tắc chưa chạy",
+      "pass": true
+    },
+    {
+      "case": "DT-08",
+      "critical": true,
+      "name": "nêu thiếu gì",
+      "pass": true
+    },
+    {
+      "case": "DT-08",
+      "critical": true,
+      "name": "chi chỉ có tham chiếu ngoài file vẫn là P4",
+      "pass": true
+    },
+    {
+      "case": "DT-09",
+      "critical": true,
+      "name": "khoảng cách",
+      "pass": true
+    },
+    {
+      "case": "DT-09",
+      "critical": true,
+      "name": "không bị cắt",
+      "pass": true
+    },
+    {
+      "case": "DT-09",
+      "critical": true,
+      "name": "tra theo khóa",
+      "pass": true
+    },
+    {
+      "case": "DT-09",
+      "critical": true,
+      "name": "độ sâu 1",
+      "pass": true
+    },
+    {
+      "case": "DT-09",
+      "critical": true,
+      "name": "tối đa 2 nút",
+      "pass": true
+    },
+    {
+      "case": "DT-09",
+      "critical": true,
+      "name": "không có",
+      "pass": true
+    },
+    {
+      "case": "DT-10",
+      "critical": false,
+      "name": "không còn lệch tiền",
+      "pass": true
+    },
+    {
+      "case": "DT-10",
+      "critical": false,
+      "name": "vẫn báo khác đối tượng",
+      "pass": true
+    },
+    {
+      "case": "DT-11",
+      "critical": true,
+      "name": "không lệch",
+      "pass": true
+    },
+    {
+      "case": "DT-12",
+      "critical": true,
+      "name": "mã",
+      "pass": true
+    },
+    {
+      "case": "DT-12",
+      "critical": true,
+      "name": "dòng lỗi",
+      "pass": true
+    },
+    {
+      "case": "DT-13",
+      "critical": false,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "DT-13",
+      "critical": false,
+      "name": "dòng",
+      "pass": true
+    },
+    {
+      "case": "DT-13",
+      "critical": false,
+      "name": "trong file",
+      "pass": true
+    },
+    {
+      "case": "DT-13",
+      "critical": false,
+      "name": "nguồn có sha256",
+      "pass": true
+    },
+    {
+      "case": "DT-14",
+      "critical": true,
+      "name": "exit",
+      "pass": true
+    },
+    {
+      "case": "DT-14",
+      "critical": true,
+      "name": "file",
+      "pass": true
+    },
+    {
+      "case": "DT-14",
+      "critical": true,
+      "name": "số tiền trong JSON là chuỗi chính xác",
+      "pass": true
+    },
+    {
+      "case": "DT-14",
+      "critical": true,
+      "name": "đầu vào không đổi",
+      "pass": true
+    },
+    {
+      "case": "DT-15",
+      "critical": true,
+      "name": "không có luật",
+      "pass": true
+    },
+    {
+      "case": "DT-15",
+      "critical": true,
+      "name": "có việc cần làm",
+      "pass": true
+    }
+  ],
+  "pass_count": 38,
+  "fail_count": 0,
+  "duration_ms": 778,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Chỉ nối theo cột Tham chiếu; không tự ghép theo số tiền / ngày khi thiếu tham chiếu",
+    "Tham chiếu chỉ trỏ về bước trước cùng chuỗi; chứng từ điều chỉnh / trả hàng / hóa đơn thay thế chưa có loại riêng",
+    "Phiếu xuất kho mang giá vốn nên không so số tiền",
+    "Hóa đơn cần số dạng ký hiệu/số để không trùng số giữa người bán",
+    "Số tiền so theo cả nhóm; nhóm lớn (một hóa đơn gộp nhiều đơn) có thể bù trừ chênh lệch giữa các chứng từ",
+    "Chưa thử với file xuất thật từ MISA / KiotViet / Sapo; chưa phỏng vấn người dùng"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "d1fea6ef5f12862c6614cef66999c234b64ebd367fff1fd47209b48618adafb5"
+}
