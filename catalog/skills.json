@@ -1940,7 +1940,7 @@
         }
       ],
       "aliases": [],
-      "notes": "Sổ 131 hoặc danh sách HĐ còn nợ; phân bổ chỉ định/FIFO; đối chiếu số dư 131. Dùng chung lib/vndate.mjs với bank-reconciliation.",
+      "notes": "Sổ 131 hoặc danh sách HĐ còn nợ; phân bổ chỉ định/FIFO; đối chiếu số dư 131. Dùng chung lib/vndate.mjs với bank-reconciliation; lõi tuổi nợ lib/aging.mjs chung với #055 (2026-12-11), bỏ dòng cộng của file.",
       "review_status": "review_pending"
     },
     {
@@ -1968,20 +1968,20 @@
       "retail_depth": 1,
       "risk_level": "R1",
       "decision": "build",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/payable-aging",
       "approval_required": false,
       "integrations": [
         {
           "repo": "open-ketoan",
-          "interface": "GET /api/v1/reports/aging (TK 331)",
-          "status": "available",
-          "ref": "report.routes.ts:211"
+          "interface": "GET /api/v1/reports/aging (TK 331), /aging-due, /purchase/due — route thường; MCP chỉ có số dư 331",
+          "status": "partial",
+          "ref": "report.routes.ts:211, :221; mua-hang/routes.ts:83; report.actions.ts:69 @af5305ec; OKG-034"
         }
       ],
       "aliases": [],
-      "notes": null,
+      "notes": "L2 2026-12-11: sổ 331 / HĐ mua còn nợ → tuổi nợ theo nhà cung cấp, sắp đến hạn 7 / 8–30 / sau 30 ngày, lịch trả, điều khoản từng nhà cung cấp, đối chiếu 331; lõi chung lib/aging.mjs với #054; 11 ca.",
       "review_status": "review_pending"
     },
     {

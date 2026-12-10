@@ -1,0 +1,14 @@
+Mã NCC,Tên nhà cung cấp,Ngày CT,Số CT,Diễn giải,Hạn TT,PS Nợ,PS Có,HĐ áp dụng
+NCC01,Công ty A (DỮ LIỆU MẪU),,,Số dư đầu kỳ,,0,5.000.000,
+NCC01,Công ty A (DỮ LIỆU MẪU),05/10/2026,A101,Mua hàng,04/11/2026,0,10.000.000,
+NCC01,Công ty A (DỮ LIỆU MẪU),20/10/2026,PC001,Trả tiền,,8.000.000,0,
+NCC01,Công ty A (DỮ LIỆU MẪU),15/11/2026,A102,Mua hàng,,0,6.000.000,
+NCC02,Công ty B (DỮ LIỆU MẪU),01/08/2026,B201,Mua hàng,31/08/2026,0,20.000.000,
+NCC02,Công ty B (DỮ LIỆU MẪU),10/09/2026,B202,Mua hàng,10/10/2026,0,4.000.000,
+NCC02,Công ty B (DỮ LIỆU MẪU),25/11/2026,PC002,Trả tiền HĐ B202,,4.000.000,0,B202
+NCC02,Công ty B (DỮ LIỆU MẪU),28/11/2026,B203,Mua hàng,02/12/2026,0,3.000.000,
+NCC03,Công ty C (DỮ LIỆU MẪU),10/11/2026,UNC003,Ứng trước tiền hàng,,15.000.000,0,
+NCC03,Công ty C (DỮ LIỆU MẪU),20/11/2026,C301,Mua hàng,,0,9.000.000,
+NCC04,Công ty D (DỮ LIỆU MẪU),01/11/2026,D401,Mua hàng,,0,2.500.000,
+NCC04,Công ty D (DỮ LIỆU MẪU),02/12/2026,D402,Mua hàng,,0,1.000.000,
+,Tổng cộng,,,,,35.000.000,60.500.000,

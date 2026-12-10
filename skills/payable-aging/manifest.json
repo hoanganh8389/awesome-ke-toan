@@ -1,0 +1,90 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "055",
+  "slug": "payable-aging",
+  "title_vi": "Tuổi nợ phải trả",
+  "title_en": "Payable aging",
+  "description": "Sổ chi tiết công nợ phải trả (TK 331) hoặc danh sách hóa đơn mua còn nợ → tuổi nợ theo nhà cung cấp tại một ngày: 7 nhóm quá hạn + \"không rõ tuổi\"; phần chưa đến hạn chia theo số ngày còn lại (trong 7 ngày, 8–30, sau 30) và lịch trả theo hạn; hạn lấy từ hóa đơn → bảng điều khoản từng nhà cung cấp → số ngày chung; khoản trả trừ hóa đơn chỉ định rồi FIFO; ứng trước tách riêng; đối chiếu số dư TK 331; bỏ dòng cộng của file. Chỉ đọc; không lập lệnh chi, không ghi sổ.",
+  "roles": [
+    "ke-toan-vien",
+    "ke-toan-truong",
+    "chu-shop",
+    "chu-chuoi",
+    "dich-vu-ke-toan"
+  ],
+  "jobs": [
+    "JTBD-037"
+  ],
+  "category": "tien-ngan-hang-cong-no",
+  "supported_modes": [
+    "M0"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script; bản prompt dùng được không cần cài"
+  ],
+  "tools_optional": [],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Không phụ thuộc văn bản pháp luật (phép tính quản trị). Không có điều khoản thanh toán dựng sẵn; mốc 7 / 30 ngày của lịch đến hạn là lựa chọn trình bày, không phải quy định.",
+  "upstream_sources": [
+    "lib/aging.mjs (lõi chung với receivable-aging #054)"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input",
+    "examples/dieu-khoan-ncc.csv"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "awesome-ke-toan",
+      "interface": "lib/aging.mjs — cùng lõi với receivable-aging (#054)",
+      "status": "available — đầu ra #054 giữ nguyên từng byte sau khi tách lõi (ngoài luật bỏ dòng cộng mới)",
+      "use": "Một phép tính tuổi nợ cho cả phải thu và phải trả"
+    },
+    {
+      "repo": "open-ketoan",
+      "interface": "GET /api/v1/reports/aging?account=331, GET /api/v1/reports/aging-due, GET /api/v1/purchase/due (route thường); MCP accounting.debts.partner-balances (số dư 331, không theo tuổi)",
+      "status": "route: apps/api/src/phan-he/ke-toan/reports/report.routes.ts:211, :221; apps/api/src/phan-he/mua-hang/routes.ts:83–84; partner-balances mcp: true, ai: 'read' — apps/api/src/phan-he/ke-toan/reports/report.actions.ts:69 @af5305ec (bản clone không ở main) — OKG-034",
+      "use": "Đối chiếu kết quả với báo cáo của Open-Kế toán; lấy số dư 331 làm --so-du-331 — chưa kiểm thử tích hợp, skill không gọi API"
+    }
+  ],
+  "known_limits": [
+    "Chỉ đọc CSV (UTF-8); file Excel phải lưu thành CSV trước",
+    "Một đơn vị tiền cho cả file; không quy đổi ngoại tệ",
+    "Khoản trả không ghi hóa đơn được trừ theo FIFO — là giả định, có thể khác thực tế",
+    "Điều khoản là số ngày lịch tính từ ngày hóa đơn; chưa hỗ trợ \"cuối tháng + N\", trả nhiều đợt, chiết khấu thanh toán sớm",
+    "Lịch trả chỉ liệt kê theo hạn, không đề xuất thứ tự chi, không xét số dư tiền",
+    "Dòng cộng chỉ nhận khi ở cột mã / tên nhà cung cấp, không có ngày, và đúng chữ Tổng cộng / Cộng / Tổng / Total",
+    "Chưa có JTBD riêng cho tuổi nợ phải trả trong research/jtbd.md (gắn với JTBD-037 khóa sổ); chưa phỏng vấn người dùng"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P2",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-11",
+  "data_handling": "Chạy cục bộ; script chỉ đọc file, không sửa, không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "sổ chi tiết công nợ phải trả / danh sách hóa đơn mua còn nợ, bảng điều khoản người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}

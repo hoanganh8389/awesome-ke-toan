@@ -105,4 +105,8 @@ export const cases = [
     ['số dư âm KH04', (b) => unzipEntry(b, 'xl/worksheets/sheet2.xml').includes('<v>-1700000</v>'), true],
     ['ngày', (b) => /<c r="D2" s="2"><v>\d+<\/v><\/c>/.test(unzipEntry(b, 'xl/worksheets/sheet3.xml')), true],
   ] },
+  { id: 'RA-14', title: 'Dòng "Tổng cộng" / "Cộng" không có ngày ở cột khách được bỏ qua (info TOTAL_ROW), báo cáo vẫn đầy đủ', critical: true,
+    run: () => age(H + 'KH1,Khách 1,01/11/2026,HD1,Bán hàng,15/11/2026,100,0,\n,Tổng cộng,,,,,100,0,\nCộng,,,,,,100,0,\n', { asOf: '30/11/2026' }), checks: [
+    ['dòng cộng', (r) => [codes(r), r.summary.customers, r.summary.net_receivable, r.summary.complete], [['TOTAL_ROW', 'TOTAL_ROW'], 1, '100', true]],
+  ] },
 ];

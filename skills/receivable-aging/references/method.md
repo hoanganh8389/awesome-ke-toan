@@ -54,4 +54,5 @@ Với mỗi khách và tổng: **hóa đơn còn nợ − trả trước = Σ PS
 | `DUPLICATE_DOC` | Cảnh báo | Số chứng từ lặp trong cùng khách |
 | `BAD_DUE_DATE`, `MISSING_DOC` | Cảnh báo | Hạn không đọc được / tăng nợ không có số chứng từ |
 | `CUSTOMER_ADVANCE` | Thông tin | Khách trả trước / trả thừa |
+| `TOTAL_ROW` | Thông tin | Dòng cộng của file ("Tổng cộng", "Cộng", "Tổng", "Total" ở cột khách, không có ngày) — bỏ qua; dòng có ngày luôn được tính |
 | `AFTER_AS_OF`, `MISSING_CUSTOMER` | Thông tin | Dòng sau ngày tính / dòng không có khách (thường là dòng cộng) |

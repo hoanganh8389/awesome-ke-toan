@@ -23,7 +23,7 @@
 | Thứ tự | ID | Skill | Điểm | Bán lẻ | Mode | Ghi chú |
 |---|---|---|---:|---:|---|---|
 | 1 | 004 | `invoice-to-excel` — Lô hóa đơn ra Excel chuẩn, báo lỗi và tổng | 88 | 2 | M0 | **L2 (2026-12-10)** — engine chung, ZIP, mua vào/bán ra, mẫu cột; 12 ca. |
-| 2 | 054 | `receivable-aging` — Tuổi nợ phải thu | 86 | 1 | M0 | **L2 (2026-12-10)** — sổ 131 / HĐ còn nợ, chỉ định + FIFO, đối chiếu 131; 13 ca. |
+| 2 | 054 | `receivable-aging` — Tuổi nợ phải thu | 86 | 1 | M0 | **L2 (2026-12-10)** — sổ 131 / HĐ còn nợ, chỉ định + FIFO, đối chiếu 131; 14 ca (lõi chung với #055 từ 2026-12-11). |
 | 3 | 006 | `duplicate-invoice-check` — Phát hiện hóa đơn trùng / nghi trùng | 85 | 2 | M0 | **L2 (2026-12-10)** — danh sách CSV/XML, đối chiếu cổng ↔ sổ; 11 ca. |
 | 4 | 022 | `sku-normalizer` — Chuẩn hóa mã SKU, phát hiện trùng, bảng mapping | 83 | 2 | M0 | **L2 (2026-12-10)** — lỗi danh mục, ánh xạ kênh → chuẩn, vòng duyệt; 11 ca. |
 | 5 | 028 | `inventory-reconciliation` — Đối chiếu tồn thực tế – sổ kho – sổ cái | 83 | 2 | M0 | **L2 (2026-12-10)** — kiểm kê ↔ sổ kho ↔ sổ cái, chưa kiểm ≠ 0, tồn âm; 13 ca. |
@@ -52,7 +52,7 @@
 | 046 | `ecommerce-settlement-recon` — **L2 (2026-12-10)**: báo cáo sàn → kiểm từng đơn, so sổ shop, phí theo tháng, ví sàn, rút tiền ↔ sao kê; 11 ca | 85 | 2 | M0 | R1 |
 | 047 | `cod-reconciliation` — **L2 (2026-12-10)**: bảng đối soát COD → kiểm từng vận đơn, khoản trừ sai, so sổ shop, phiên ↔ sao kê; 11 ca | 85 | 2 | M0 | R1 |
 | 101 | `pos-shift-close` — **L2 (2026-12-10)**: giao dịch POS → chốt ca theo phương thức, tiền mặt đếm, chuyển khoản ↔ sao kê, thẻ ↔ máy thẻ, gợi ý ghi sai phương thức; 11 ca | 85 | 2 | M0 | R1 |
-| 055 | `payable-aging` | 81 | 1 | M0 | R1 |
+| 055 | `payable-aging` — **L2 (2026-12-11)**: sổ 331 / HĐ mua còn nợ → tuổi nợ theo nhà cung cấp, sắp đến hạn 7 / 8–30 / sau 30 ngày, lịch trả, điều khoản từng nhà cung cấp, đối chiếu 331; lõi chung với #054; 11 ca | 81 | 1 | M0 | R1 |
 | 062 | `journal-entry-assistant` | 81 | 1 | M0 | R1 |
 | 067 | `trial-balance-validator` | 81 | 1 | M0 | R1 |
 | 072 | `vat-reconciliation` | 80 | 2 | M1 | R1 |

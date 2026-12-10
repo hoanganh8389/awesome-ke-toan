@@ -2,7 +2,7 @@
 
 > Tệp sinh tự động từ [catalog/skills.json](../catalog/skills.json) bằng `npm run catalog` — không sửa tay.
 
-Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 76 · L1: 0 · L2: 24 · L3: 0 · L4: 0 · L5: 0
+Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 75 · L1: 0 · L2: 25 · L3: 0 · L4: 0 · L5: 0
 
 **Điểm** = Σ(trọng số × điểm tiêu chí / 5); trọng số: tần suất 20, tiết kiệm thời gian 20, kiểm soát 15, dễ dùng 15, khả thi 15, tái sử dụng 10, cộng đồng 5. Điểm là giả thuyết ưu tiên của người nghiên cứu (desk research), chưa phải dữ liệu thị trường. Chưa có phỏng vấn.
 
@@ -89,8 +89,8 @@ Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 76 · L1: 0 · L
 | 051 | [`bank-statement-reader`](../skills/bank-statement-reader/README.vi.md) | Chuẩn hóa sao kê ngân hàng — _L2 2026-12-10: sao kê .xlsx / .csv có phần đầu ngân hàng → thông tin tài khoản, giao dịch chuẩn hóa, kiểm số dư / dòng tổng / kỳ; gộp nhiều file cùng tài khoản (bỏ trùng, báo thiếu); CSV cho bank-reconciliation; lõi tên cột + kiểm số dư chuyển ra lib/bank-statement.mjs; 14 ca._ | M0 | P2 | 86 | 1 | R1 | build | L2 |
 | 052 | [`bank-reconciliation`](../skills/bank-reconciliation/README.vi.md) | Đối soát sao kê ngân hàng với sổ tiền gửi | M0 | P1 | 91 | 2 | R1 | build | L2 |
 | 053 | `payment-auto-matching` | Ghép thanh toán – đơn – công nợ | M2 | P2 | 77 | 2 | R2 | build | L0 |
-| 054 | [`receivable-aging`](../skills/receivable-aging/README.vi.md) | Tuổi nợ phải thu — _Sổ 131 hoặc danh sách HĐ còn nợ; phân bổ chỉ định/FIFO; đối chiếu số dư 131. Dùng chung lib/vndate.mjs với bank-reconciliation._ | M0 | P1 | 86 | 1 | R1 | build | L2 |
-| 055 | `payable-aging` | Tuổi nợ phải trả | M0 | P2 | 81 | 1 | R1 | build | L0 |
+| 054 | [`receivable-aging`](../skills/receivable-aging/README.vi.md) | Tuổi nợ phải thu — _Sổ 131 hoặc danh sách HĐ còn nợ; phân bổ chỉ định/FIFO; đối chiếu số dư 131. Dùng chung lib/vndate.mjs với bank-reconciliation; lõi tuổi nợ lib/aging.mjs chung với #055 (2026-12-11), bỏ dòng cộng của file._ | M0 | P1 | 86 | 1 | R1 | build | L2 |
+| 055 | [`payable-aging`](../skills/payable-aging/README.vi.md) | Tuổi nợ phải trả — _L2 2026-12-11: sổ 331 / HĐ mua còn nợ → tuổi nợ theo nhà cung cấp, sắp đến hạn 7 / 8–30 / sau 30 ngày, lịch trả, điều khoản từng nhà cung cấp, đối chiếu 331; lõi chung lib/aging.mjs với #054; 11 ca._ | M0 | P2 | 81 | 1 | R1 | build | L2 |
 | 056 | `debt-confirmation` | Biên bản đối chiếu công nợ | M1 | P3 | 68 | 1 | R1 | build | L0 |
 | 057 | `payment-reminder` | Dự thảo nhắc nợ (gửi cần duyệt) | M2 | P3 | 60 | 1 | R2 | build | L0 |
 | 058 | `cash-flow-forecast` | Dự báo dòng tiền theo kịch bản | M1 | P2 | 65 | 1 | R1 | build | L0 |

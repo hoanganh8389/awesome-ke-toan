@@ -50,7 +50,7 @@ id,slug,phase,score,frequency,time_value,control,ease,feasibility,reuse,communit
 052,bank-reconciliation,P1,91,5,5,5,4,4,4,4,medium,2,M0,R1,build,L2
 053,payment-auto-matching,P2,77,5,4,4,3,3,4,3,medium,2,M2,R2,build,L0
 054,receivable-aging,P1,86,4,4,4,5,5,4,4,medium,1,M0,R1,build,L2
-055,payable-aging,P2,81,4,3,4,5,5,4,3,medium,1,M0,R1,build,L0
+055,payable-aging,P2,81,4,3,4,5,5,4,3,medium,1,M0,R1,build,L2
 056,debt-confirmation,P3,68,3,3,4,4,4,3,2,medium,1,M1,R1,build,L0
 057,payment-reminder,P3,60,3,3,2,4,3,3,3,medium,1,M2,R2,build,L0
 058,cash-flow-forecast,P2,65,3,4,3,3,3,3,4,medium,1,M1,R1,build,L0
