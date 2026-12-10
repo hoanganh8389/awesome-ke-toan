@@ -123,7 +123,7 @@ export function parseAmount(raw, { integerCurrency = true } = {}) {
       normalized = parts.join('');
     } else if (groupsOf3 && integerCurrency) {
       normalized = parts.join('');
-      assumption = `"${raw}" được hiểu là ${parts.join('')} (dấu "${sep}" là phân cách hàng nghìn)`;
+      assumption = `"${raw}" được hiểu là ${negative ? '-' : ''}${parts.join('')} (dấu "${sep}" là phân cách hàng nghìn)`;
     } else {
       normalized = parts.join('.');
     }

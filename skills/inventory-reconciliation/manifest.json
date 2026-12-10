@@ -1,0 +1,82 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "028",
+  "slug": "inventory-reconciliation",
+  "title_vi": "Đối chiếu tồn thực tế – sổ kho – sổ cái",
+  "title_en": "Inventory reconciliation",
+  "description": "Phiếu kiểm kê ↔ báo cáo tồn kho ↔ số dư TK kho trên sổ cái: thừa / thiếu từng mã với giá trị ước tính theo giá bình quân tồn sổ, mã chưa kiểm tách khỏi 0, hàng có thực tế không có sổ, tồn âm, sổ kho lệch sổ cái theo tài khoản.",
+  "roles": [
+    "ke-toan-vien",
+    "ke-toan-truong",
+    "chu-shop",
+    "chu-chuoi"
+  ],
+  "jobs": [
+    "JTBD-023",
+    "JTBD-020"
+  ],
+  "category": "kho-item-tai-san",
+  "supported_modes": [
+    "M0",
+    "M1"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script (M1); không cần cho M0 chat"
+  ],
+  "tools_optional": [],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Không phụ thuộc văn bản pháp luật (phép so số liệu). Không đề xuất bút toán xử lý thừa / thiếu.",
+  "upstream_sources": [],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "open-ketoan",
+      "interface": "GET /api/v1/inventory/reconcile",
+      "status": "available (đọc tại inventory-report.routes.ts:59, commit af5305ec; bản clone không ở main)",
+      "use": "Đối chiếu sổ chi tiết kho ↔ số dư TK hàng tồn kho với kết quả của Open-Kế toán — chưa kiểm thử tích hợp"
+    }
+  ],
+  "known_limits": [
+    "Chỉ đọc CSV (UTF-8); file Excel phải lưu thành CSV trước",
+    "Không quy đổi đơn vị tính: khác ĐVT thì báo lỗi, không so",
+    "Giá trị chênh lệch là ước tính theo giá bình quân tồn trên sổ, không phải giá xuất thực tế theo phương pháp của đơn vị",
+    "Mã trên phiếu kiểm phải trùng mã sổ kho (chuẩn hóa trước bằng #022 nếu dùng mã POS)",
+    "Không đọc phiếu nhập / xuất để tìm nguyên nhân chênh lệch hay tồn âm",
+    "Không đề xuất bút toán, không lập biên bản kiểm kê",
+    "Chưa phỏng vấn người dùng; JTBD từ nghiên cứu tài liệu"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}

@@ -24,7 +24,7 @@ id,slug,phase,score,frequency,time_value,control,ease,feasibility,reuse,communit
 025,serial-number-tracker,P3,58,2,3,4,3,3,3,2,medium,1,M2,R1,build,L0
 026,fifo-fefo-setup,P3,63,3,3,4,3,3,3,3,medium,2,M3,R2,build,L0
 027,min-max-stock,P2,70,4,3,3,4,4,3,3,medium,2,M1,R1,build,L0
-028,inventory-reconciliation,P1,83,4,4,5,4,4,4,4,medium,2,M0,R1,build,L0
+028,inventory-reconciliation,P1,83,4,4,5,4,4,4,4,medium,2,M0,R1,build,L2
 029,internal-transfer-setup,P3,62,3,3,4,3,3,3,2,medium,2,M3,R2,build,L0
 030,asset-lifecycle-setup,P3,55,2,3,3,3,3,3,2,medium,0,M3,R2,build,L0
 031,combo-builder,P2,70,4,3,4,3,3,4,4,medium,2,M3,R2,build,L0

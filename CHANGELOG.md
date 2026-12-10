@@ -6,11 +6,13 @@
 - `receivable-aging` (#054) L2 (đường script): sổ chi tiết công nợ 131 hoặc danh sách hóa đơn còn nợ → tuổi nợ theo khách, phân bổ khoản thu chỉ định / FIFO, trả trước tách riêng, đối chiếu số dư 131. 13 ca kiểm thử.
 - `duplicate-invoice-check` (#006) L2 (đường script): trùng / nghi trùng / một đơn nhiều hóa đơn trong một danh sách; đối chiếu hai danh sách (cổng thuế ↔ sổ) có giải thích toàn bộ chênh lệch tổng tiền. 11 ca kiểm thử.
 - `sku-normalizer` (#022) L2 (đường script): lỗi danh mục hàng (trùng mã, trùng sau chuẩn hóa, mã vạch gắn nhiều hàng, mã vạch sai số kiểm tra GS1) và bảng ánh xạ mã kênh → mã chuẩn có vòng duyệt. 11 ca kiểm thử.
+- `inventory-reconciliation` (#028) L2 (đường script): phiếu kiểm kê ↔ báo cáo tồn ↔ số dư TK kho; thừa / thiếu từng mã với giá trị ước tính theo giá bình quân sổ, mã chưa kiểm không coi là 0, hàng có thực tế không có sổ, tồn âm, sổ kho lệch sổ cái. 13 ca kiểm thử.
 - `lib/einvoice-files.mjs`: đọc file/ZIP hóa đơn dùng chung (chuyển từ invoice-to-excel).
 - `lib/vndate.mjs`: đọc ngày kiểu Việt Nam dùng chung (chuyển từ bank-reconciliation, hành vi không đổi).
 - `lib/einvoice.mjs`: engine đọc hóa đơn dùng chung (chuyển từ invoice-reader, hành vi không đổi); `lib/unzip.mjs`: đọc ZIP không giải nén ra đĩa, chặn zip bomb.
 - `lib/xlsx.mjs`: ô ngày thật `dd/mm/yyyy`, độ rộng cột, phân cách hàng nghìn.
 ### Đổi
+- `parseAmount`: câu giả định cách đọc số giữ dấu âm ("-400.000" được hiểu là -400000).
 - `sync-lib` chỉ chép vào mỗi skill những lib nó import; gói ZIP không còn mã thừa.
 - Failure Ledger: AKT-F-005, AKT-F-006.
 

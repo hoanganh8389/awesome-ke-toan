@@ -26,7 +26,7 @@
 | 2 | 054 | `receivable-aging` — Tuổi nợ phải thu | 86 | 1 | M0 | **L2 (2026-12-10)** — sổ 131 / HĐ còn nợ, chỉ định + FIFO, đối chiếu 131; 13 ca. |
 | 3 | 006 | `duplicate-invoice-check` — Phát hiện hóa đơn trùng / nghi trùng | 85 | 2 | M0 | **L2 (2026-12-10)** — danh sách CSV/XML, đối chiếu cổng ↔ sổ; 11 ca. |
 | 4 | 022 | `sku-normalizer` — Chuẩn hóa mã SKU, phát hiện trùng, bảng mapping | 83 | 2 | M0 | **L2 (2026-12-10)** — lỗi danh mục, ánh xạ kênh → chuẩn, vòng duyệt; 11 ca. |
-| 5 | 028 | `inventory-reconciliation` — Đối chiếu tồn thực tế – sổ kho – sổ cái | 83 | 2 | M0 |  |
+| 5 | 028 | `inventory-reconciliation` — Đối chiếu tồn thực tế – sổ kho – sổ cái | 83 | 2 | M0 | **L2 (2026-12-10)** — kiểm kê ↔ sổ kho ↔ sổ cái, chưa kiểm ≠ 0, tồn âm; 13 ca. |
 | 6 | 050 | `ecommerce-profit-analyzer` — Lãi thật theo SKU/kênh, doanh thu đa kênh | 80 | 2 | M0 |  |
 | 7 | 066 | `cost-of-goods-check` — Kiểm tra giá vốn theo chính sách | 80 | 2 | M1 |  |
 | 8 | 068 | `month-end-close` — Khóa sổ cuối tháng: checklist, đối chiếu, vướng mắc | 77 | 2 | M2 |  |

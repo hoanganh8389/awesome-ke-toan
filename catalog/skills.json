@@ -953,13 +953,13 @@
       "retail_depth": 2,
       "risk_level": "R1",
       "decision": "build",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/inventory-reconciliation",
       "approval_required": false,
       "integrations": [],
       "aliases": [],
-      "notes": null,
+      "notes": "L2 2026-12-10: thực tế ↔ sổ kho ↔ sổ cái; chưa kiểm ≠ 0; giá trị ước tính theo giá bình quân; 13 ca.",
       "review_status": "review_pending"
     },
     {

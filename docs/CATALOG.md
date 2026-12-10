@@ -2,7 +2,7 @@
 
 > Tệp sinh tự động từ [catalog/skills.json](../catalog/skills.json) bằng `npm run catalog` — không sửa tay.
 
-Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 93 · L1: 0 · L2: 7 · L3: 0 · L4: 0 · L5: 0
+Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 92 · L1: 0 · L2: 8 · L3: 0 · L4: 0 · L5: 0
 
 **Điểm** = Σ(trọng số × điểm tiêu chí / 5); trọng số: tần suất 20, tiết kiệm thời gian 20, kiểm soát 15, dễ dùng 15, khả thi 15, tái sử dụng 10, cộng đồng 5. Điểm là giả thuyết ưu tiên của người nghiên cứu (desk research), chưa phải dữ liệu thị trường. Chưa có phỏng vấn.
 
@@ -47,7 +47,7 @@ Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 93 · L1: 0 · L
 | 025 | `serial-number-tracker` | Truy vết hàng/tài sản theo serial | M2 | P3 | 58 | 1 | R1 | build | L0 |
 | 026 | `fifo-fefo-setup` | Chính sách xuất kho FIFO/FEFO tách khỏi phương pháp tính giá | M3 | P3 | 63 | 2 | R2 | build | L0 |
 | 027 | `min-max-stock` | Đề xuất tồn tối thiểu/tối đa, bổ sung hàng | M1 | P2 | 70 | 2 | R1 | build | L0 |
-| 028 | `inventory-reconciliation` | Đối chiếu tồn thực tế – sổ kho – sổ cái | M0 | P1 | 83 | 2 | R1 | build | L0 |
+| 028 | [`inventory-reconciliation`](../skills/inventory-reconciliation/README.vi.md) | Đối chiếu tồn thực tế – sổ kho – sổ cái — _L2 2026-12-10: thực tế ↔ sổ kho ↔ sổ cái; chưa kiểm ≠ 0; giá trị ước tính theo giá bình quân; 13 ca._ | M0 | P1 | 83 | 2 | R1 | build | L2 |
 | 029 | `internal-transfer-setup` | Luồng điều chuyển kho, hàng đi đường | M3 | P3 | 62 | 2 | R2 | build | L0 |
 | 030 | `asset-lifecycle-setup` | Vòng đời tài sản/CCDC | M3 | P3 | 55 | 0 | R2 | build | L0 |
 
