@@ -1,0 +1,248 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T100047-dcd2e125",
+  "skill_id": "052",
+  "skill": "bank-reconciliation",
+  "skill_version": "0.1.0",
+  "commit": "cfbddeae6b152e1ce938778d149625ad2d12771c",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T10:00:47.359Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "sao-ke-mau.csv",
+      "fixture_hash": "2c1bcd8782c8cbc64ab52852005bf35f0685efefd3274d24ae02d148990f82da",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "so-tien-gui-mau.csv",
+      "fixture_hash": "1f8c1998254c0bc7bd38a43e90009eb8a5f95dc7afb17f5e1b1c7225f17722f1",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "cau-hinh.json",
+      "fixture_hash": "66019d38b46721fe5514e942c826694c78ed51b523d001f42aeca7e3104c8d5b",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "BR-01",
+      "title": "Khớp theo số chứng từ trong nội dung chuyển khoản",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 12.35,
+      "error": null
+    },
+    {
+      "id": "BR-02",
+      "title": "Khớp số tiền + ngày (lệch 1 ngày)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.56,
+      "error": null
+    },
+    {
+      "id": "BR-03",
+      "title": "1 giao dịch ngân hàng = 2 phiếu thu (1:n), không lẫn tổ hợp có hàng mơ hồ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.36,
+      "error": null
+    },
+    {
+      "id": "BR-04",
+      "title": "Hai khoản bằng tiền cùng ngày: để người chọn, không tự ghép",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.65,
+      "error": null
+    },
+    {
+      "id": "BR-05",
+      "title": "Phí, lãi, khoản lệch ngày, khoản chưa báo nợ thành ngoại lệ đúng loại",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.99,
+      "error": null
+    },
+    {
+      "id": "BR-06",
+      "title": "Bất biến: mỗi giao dịch đúng một nhóm; số dư sao kê khớp từng dòng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.9,
+      "error": null
+    },
+    {
+      "id": "BR-07",
+      "title": "Bảng đối chiếu: chênh lệch 6.992.250 giải thích hết",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.61,
+      "error": null
+    },
+    {
+      "id": "BR-08",
+      "title": "Sao kê sai số dư một dòng bị phát hiện",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.27,
+      "error": null
+    },
+    {
+      "id": "BR-12",
+      "title": "Sao kê thiếu một dòng giao dịch: báo đúng một lần tại chỗ hở",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.59,
+      "error": null
+    },
+    {
+      "id": "BR-09",
+      "title": "Sổ dùng cột PS Nợ/PS Có: Nợ TK 112 = tiền vào",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.47,
+      "error": null
+    },
+    {
+      "id": "BR-10",
+      "title": "Sao kê một cột số tiền có dấu",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 0.94,
+      "error": null
+    },
+    {
+      "id": "BR-11",
+      "title": "Thiếu cột số tiền: dừng với lỗi rõ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.97,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "BR-01",
+      "critical": true,
+      "name": "FT002 ↔ PC0012 high",
+      "pass": true
+    },
+    {
+      "case": "BR-02",
+      "critical": true,
+      "name": "lương",
+      "pass": true
+    },
+    {
+      "case": "BR-03",
+      "critical": true,
+      "name": "FT003 ↔ BC002+BC003",
+      "pass": true
+    },
+    {
+      "case": "BR-04",
+      "critical": true,
+      "name": "1 nhóm mơ hồ 2x2",
+      "pass": true
+    },
+    {
+      "case": "BR-05",
+      "critical": true,
+      "name": "ngoại lệ",
+      "pass": true
+    },
+    {
+      "case": "BR-05",
+      "critical": true,
+      "name": "gợi ý lệch ngày",
+      "pass": true
+    },
+    {
+      "case": "BR-06",
+      "critical": true,
+      "name": "đếm một lần",
+      "pass": true
+    },
+    {
+      "case": "BR-06",
+      "critical": true,
+      "name": "không lỗi",
+      "pass": true
+    },
+    {
+      "case": "BR-06",
+      "critical": true,
+      "name": "cuối kỳ NH",
+      "pass": true
+    },
+    {
+      "case": "BR-06",
+      "critical": true,
+      "name": "cuối kỳ sổ",
+      "pass": true
+    },
+    {
+      "case": "BR-07",
+      "critical": true,
+      "name": "chênh lệch",
+      "pass": true
+    },
+    {
+      "case": "BR-07",
+      "critical": true,
+      "name": "chưa giải thích",
+      "pass": true
+    },
+    {
+      "case": "BR-08",
+      "critical": true,
+      "name": "lỗi số dư",
+      "pass": true
+    },
+    {
+      "case": "BR-12",
+      "critical": true,
+      "name": "một lỗi số dư",
+      "pass": true
+    },
+    {
+      "case": "BR-09",
+      "critical": true,
+      "name": "kết quả như cột Thu/Chi",
+      "pass": true
+    },
+    {
+      "case": "BR-10",
+      "critical": false,
+      "name": "khớp 2",
+      "pass": true
+    },
+    {
+      "case": "BR-11",
+      "critical": true,
+      "name": "lỗi cột",
+      "pass": true
+    }
+  ],
+  "pass_count": 17,
+  "fail_count": 0,
+  "duration_ms": 35,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Mới kiểm thử với file CSV mẫu tổng hợp; file Excel (.xlsx) cần lưu thành CSV trước",
+    "Tên cột ngân hàng nhận theo danh sách bí danh; ngân hàng khác cần khai báo mapping",
+    "Tách 1:n tối đa 4 khoản, tối đa 12 ứng viên mỗi giao dịch",
+    "Một số có một dấu chấm và 3 chữ số (vd 3.250) được hiểu là hàng nghìn với VND — ghi trong assumptions",
+    "Không tạo bút toán, không trả tiền"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "b5942db71fb18c2632abebc4c782df08280d3e60f1f2e3a159c1fe2654d8e72f"
+}
