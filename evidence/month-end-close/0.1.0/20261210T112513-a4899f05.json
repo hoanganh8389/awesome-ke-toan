@@ -1,0 +1,335 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T112513-a4899f05",
+  "skill_id": "068",
+  "skill": "month-end-close",
+  "skill_version": "0.1.0",
+  "commit": "46acd844e9b68c978a4f8408d2dec9414415e3f9",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T11:25:13.564Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "bang-can-doi-phat-sinh-11-2026.csv",
+      "fixture_hash": "612abb73931aa035b8a307cf50fed0bfa50b2d22c04d35765a3cf86e8b8c0bfa",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "bang-can-doi-phat-sinh-10-2026.csv",
+      "fixture_hash": "2bcb62d58b2438e92b3e78a70900bc13e7f7cbfdb1b304ad92fd38f4f70cc02d",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "xac-nhan-mau.csv",
+      "fixture_hash": "cd1ee78d27a219ee4baf08fb1b263191ce86d016a31e15ae42fee89fda7e5a18",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "doi-chieu-kho.json",
+      "fixture_hash": "75b59e4e95fb895a00def16f546adfb00af835a85a722e6a0b6dc7e3857ebb20",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "doi-chieu-ngan-hang.json",
+      "fixture_hash": "71a1fd76e469fdcdc48a6f2d4f563d786fc876f90d201b4508a4ea489f29c96c",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "kiem-tra-gia-von.json",
+      "fixture_hash": "b35929b64cd539796abc1c57ead09d45f5258122fb29ccd7ce6104469853874f",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "kiem-tra-trung.json",
+      "fixture_hash": "c1d80299557dbc5d2aefbafb5e9df7df0ec473053a243a4d5dd43d9877cdb5b6",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "tuoi-no.json",
+      "fixture_hash": "de8f74932d6e98d0e64d84d82b17ea4ade6d2a66423b615df872bbcddb76a84a",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "ME-01",
+      "title": "Tháng mẫu: trạng thái từng mục và kết luận \"chưa thể khóa sổ\" với đúng 5 vướng mắc",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 13.37,
+      "error": null
+    },
+    {
+      "id": "ME-02",
+      "title": "Số dư đầu kỳ so với kỳ trước ở cấp tài khoản tổng hợp (kỳ trước chỉ có TK con 1121 không báo nhầm)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 4.56,
+      "error": null
+    },
+    {
+      "id": "ME-03",
+      "title": "Kết chuyển chưa hết, thuế GTGT chưa khấu trừ, số liệu đối chiếu khớp bảng cân đối",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.81,
+      "error": null
+    },
+    {
+      "id": "ME-04",
+      "title": "Bảng không cân và số dư một tài khoản cộng dồn sai: chưa đạt",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.51,
+      "error": null
+    },
+    {
+      "id": "ME-05",
+      "title": "Dư sai bên: tiền mặt dư Có, hao mòn dư Nợ (chỉ xét tài khoản chi tiết nhất)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.43,
+      "error": null
+    },
+    {
+      "id": "ME-06",
+      "title": "Không có kỳ trước, không có kết quả đối chiếu, không có xác nhận: \"chưa đủ thông tin\", không coi là đạt",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.73,
+      "error": null
+    },
+    {
+      "id": "ME-07",
+      "title": "Đủ xác nhận có tên người và \"không áp dụng\" cho mục đối chiếu không có: đủ điều kiện; mục tự động không xác nhận tay được",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.69,
+      "error": null
+    },
+    {
+      "id": "ME-08",
+      "title": "Kết quả đối chiếu khác kỳ, ngày tính tuổi nợ không phải cuối kỳ, số dư không khớp bảng cân đối: cần xem",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.22,
+      "error": null
+    },
+    {
+      "id": "ME-09",
+      "title": "File kết quả không đọc được / không phải của skill dùng cho khóa sổ: báo, bỏ qua",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 0.47,
+      "error": null
+    },
+    {
+      "id": "ME-10",
+      "title": "Thiếu cột bảng cân đối / kỳ sai dạng: dừng với mã lỗi rõ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.49,
+      "error": null
+    },
+    {
+      "id": "ME-11",
+      "title": "Kết quả mẫu của skill khác vẫn khớp khi chạy lại skill đó (phát hiện đổi định dạng kết quả)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 8.33,
+      "error": null
+    },
+    {
+      "id": "ME-12",
+      "title": "File Excel: danh mục khóa sổ, bảng vướng mắc có cột người xử lý",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 7.5,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "ME-01",
+      "critical": true,
+      "name": "trạng thái",
+      "pass": true
+    },
+    {
+      "case": "ME-01",
+      "critical": true,
+      "name": "kết luận",
+      "pass": true
+    },
+    {
+      "case": "ME-01",
+      "critical": true,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "ME-02",
+      "critical": true,
+      "name": "K03",
+      "pass": true
+    },
+    {
+      "case": "ME-03",
+      "critical": true,
+      "name": "K06",
+      "pass": true
+    },
+    {
+      "case": "ME-03",
+      "critical": true,
+      "name": "K07",
+      "pass": true
+    },
+    {
+      "case": "ME-03",
+      "critical": true,
+      "name": "K08 ngân hàng khớp 112",
+      "pass": true
+    },
+    {
+      "case": "ME-03",
+      "critical": true,
+      "name": "K11 tuổi nợ khớp 131 (Nợ 44.700.000 − Có 1.700.000)",
+      "pass": true
+    },
+    {
+      "case": "ME-03",
+      "critical": true,
+      "name": "K09 kho",
+      "pass": true
+    },
+    {
+      "case": "ME-04",
+      "critical": true,
+      "name": "K01",
+      "pass": true
+    },
+    {
+      "case": "ME-04",
+      "critical": true,
+      "name": "K02",
+      "pass": true
+    },
+    {
+      "case": "ME-05",
+      "critical": true,
+      "name": "K04",
+      "pass": true
+    },
+    {
+      "case": "ME-05",
+      "critical": true,
+      "name": "K05",
+      "pass": true
+    },
+    {
+      "case": "ME-06",
+      "critical": true,
+      "name": "kết luận",
+      "pass": true
+    },
+    {
+      "case": "ME-06",
+      "critical": true,
+      "name": "chưa có dữ liệu",
+      "pass": true
+    },
+    {
+      "case": "ME-06",
+      "critical": true,
+      "name": "cần xác nhận",
+      "pass": true
+    },
+    {
+      "case": "ME-07",
+      "critical": true,
+      "name": "đủ điều kiện",
+      "pass": true
+    },
+    {
+      "case": "ME-07",
+      "critical": true,
+      "name": "bỏ qua xác nhận sai",
+      "pass": true
+    },
+    {
+      "case": "ME-08",
+      "critical": true,
+      "name": "K08",
+      "pass": true
+    },
+    {
+      "case": "ME-08",
+      "critical": true,
+      "name": "K11",
+      "pass": true
+    },
+    {
+      "case": "ME-09",
+      "critical": false,
+      "name": "lỗi",
+      "pass": true
+    },
+    {
+      "case": "ME-10",
+      "critical": true,
+      "name": "mã lỗi",
+      "pass": true
+    },
+    {
+      "case": "ME-11",
+      "critical": true,
+      "name": "kho",
+      "pass": true
+    },
+    {
+      "case": "ME-11",
+      "critical": true,
+      "name": "tuổi nợ",
+      "pass": true
+    },
+    {
+      "case": "ME-12",
+      "critical": false,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "ME-12",
+      "critical": false,
+      "name": "vướng mắc",
+      "pass": true
+    },
+    {
+      "case": "ME-12",
+      "critical": false,
+      "name": "kết luận trong file",
+      "pass": true
+    }
+  ],
+  "pass_count": 27,
+  "fail_count": 0,
+  "duration_ms": 46,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Bảng cân đối số phát sinh phải là CSV một dòng tiêu đề; file xuất có tiêu đề hai dòng phải gộp trước",
+    "Quy tắc dư sai bên (K04, K05) và kết chuyển loại 5–9 (K06) là nguyên tắc chung; tài khoản đặc thù cần chuyên gia xem",
+    "Mục đối chiếu chỉ đọc result.json của các skill awesome-ke-toan; kết quả từ công cụ khác phải được xác nhận tay",
+    "Danh sách việc thủ công cố định 6 mục (M01–M06)",
+    "Đối chiếu ngân hàng so với TK 112 tổng: nếu chỉ đối chiếu một trong nhiều tài khoản ngân hàng sẽ báo cần xem",
+    "Không lập bút toán kết chuyển / điều chỉnh, không khóa kỳ",
+    "Chưa thử với bảng cân đối xuất thật từ MISA / Fast; chưa phỏng vấn người dùng"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "cb9c72a03f103f13dea6aaf395e1b140d05eaa34a5ebd11819443cba79f51ab2"
+}

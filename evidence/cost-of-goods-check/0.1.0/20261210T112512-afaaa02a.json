@@ -1,0 +1,287 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T112512-afaaa02a",
+  "skill_id": "066",
+  "skill": "cost-of-goods-check",
+  "skill_version": "0.1.0",
+  "commit": "46acd844e9b68c978a4f8408d2dec9414415e3f9",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T11:25:12.631Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "so-chi-tiet-vthh-mau.csv",
+      "fixture_hash": "3c01b52e7c597cc717436e6285be00dfb8dc8c141fc03b62297f85c8bb075ce0",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "CG-01",
+      "title": "Bình quân cuối kỳ: giá xuất tính lại từng phiếu, tổng chênh lệch đúng phép tính tay",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 8.79,
+      "error": null
+    },
+    {
+      "id": "CG-02",
+      "title": "Bình quân tức thời: đơn giá mới sau mỗi lần nhập; tồn âm thì không tính lại mã đó",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.88,
+      "error": null
+    },
+    {
+      "id": "CG-03",
+      "title": "FIFO: lấy từ lô cũ nhất; lô bị gõ nhầm giá cho chênh lệch lớn",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.2,
+      "error": null
+    },
+    {
+      "id": "CG-04",
+      "title": "Ngoại lệ không phụ thuộc phương pháp: giá trị treo, giá nhập nhảy, xuất trước nhập, xuất giá 0, đơn giá xuất ngoài khoảng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.85,
+      "error": null
+    },
+    {
+      "id": "CG-05",
+      "title": "Có cột Kho: mỗi mã × kho tính riêng",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 0.7,
+      "error": null
+    },
+    {
+      "id": "CG-06",
+      "title": "Tồn đầu ở cột riêng; nhập không giá trị được cảnh báo; lần xuất hết tồn lấy toàn bộ giá trị",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.44,
+      "error": null
+    },
+    {
+      "id": "CG-07",
+      "title": "Cùng ngày: theo thứ tự dòng (xuất trước nhập là tồn âm); ngày sai bị loại và mã ghi chưa đầy đủ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.54,
+      "error": null
+    },
+    {
+      "id": "CG-08",
+      "title": "Ngưỡng làm tròn: ½ đồng × số lượng, tối thiểu 1 đồng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.06,
+      "error": null
+    },
+    {
+      "id": "CG-09",
+      "title": "Ngưỡng nhảy giá do người dùng đặt",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 1.61,
+      "error": null
+    },
+    {
+      "id": "CG-10",
+      "title": "Thiếu phương pháp / sai phương pháp / thiếu cột: dừng với mã lỗi rõ, không tự chọn phương pháp",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.86,
+      "error": null
+    },
+    {
+      "id": "CG-11",
+      "title": "File Excel: các sheet, ngày là ô ngày, chênh lệch là số",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 7.38,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "CG-01",
+      "critical": true,
+      "name": "phiếu",
+      "pass": true
+    },
+    {
+      "case": "CG-01",
+      "critical": true,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "CG-01",
+      "critical": true,
+      "name": "đơn giá kỳ HH01",
+      "pass": true
+    },
+    {
+      "case": "CG-01",
+      "critical": true,
+      "name": "bất biến",
+      "pass": true
+    },
+    {
+      "case": "CG-02",
+      "critical": true,
+      "name": "HH01",
+      "pass": true
+    },
+    {
+      "case": "CG-02",
+      "critical": true,
+      "name": "HH04 không tính được",
+      "pass": true
+    },
+    {
+      "case": "CG-02",
+      "critical": true,
+      "name": "báo chưa đầy đủ",
+      "pass": true
+    },
+    {
+      "case": "CG-03",
+      "critical": true,
+      "name": "HH01",
+      "pass": true
+    },
+    {
+      "case": "CG-03",
+      "critical": true,
+      "name": "HH03",
+      "pass": true
+    },
+    {
+      "case": "CG-04",
+      "critical": true,
+      "name": "HH02 treo 1 đồng",
+      "pass": true
+    },
+    {
+      "case": "CG-04",
+      "critical": true,
+      "name": "HH03",
+      "pass": true
+    },
+    {
+      "case": "CG-04",
+      "critical": true,
+      "name": "HH04",
+      "pass": true
+    },
+    {
+      "case": "CG-04",
+      "critical": true,
+      "name": "ngày trong câu báo",
+      "pass": true
+    },
+    {
+      "case": "CG-04",
+      "critical": true,
+      "name": "dòng Cộng bỏ qua",
+      "pass": true
+    },
+    {
+      "case": "CG-05",
+      "critical": false,
+      "name": "theo kho",
+      "pass": true
+    },
+    {
+      "case": "CG-05",
+      "critical": false,
+      "name": "ghi chú",
+      "pass": true
+    },
+    {
+      "case": "CG-06",
+      "critical": true,
+      "name": "B",
+      "pass": true
+    },
+    {
+      "case": "CG-06",
+      "critical": true,
+      "name": "cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "CG-07",
+      "critical": true,
+      "name": "D tồn âm",
+      "pass": true
+    },
+    {
+      "case": "CG-07",
+      "critical": true,
+      "name": "E ngày sai",
+      "pass": true
+    },
+    {
+      "case": "CG-08",
+      "critical": true,
+      "name": "ngưỡng",
+      "pass": true
+    },
+    {
+      "case": "CG-09",
+      "critical": false,
+      "name": "không còn cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "CG-10",
+      "critical": true,
+      "name": "mã lỗi",
+      "pass": true
+    },
+    {
+      "case": "CG-11",
+      "critical": false,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "CG-11",
+      "critical": false,
+      "name": "ô số chênh lệch HH04",
+      "pass": true
+    },
+    {
+      "case": "CG-11",
+      "critical": false,
+      "name": "ô ngày",
+      "pass": true
+    }
+  ],
+  "pass_count": 26,
+  "fail_count": 0,
+  "duration_ms": 27,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Chỉ đọc CSV (UTF-8); file Excel phải lưu thành CSV trước",
+    "Không hỗ trợ phương pháp đích danh",
+    "Bình quân tức thời / FIFO không tính lại được mã có tồn âm tại thời điểm chứng từ",
+    "Thứ tự chứng từ trong cùng ngày theo thứ tự dòng trong file — phần mềm có thể sắp khác",
+    "Hàng bán bị trả lại / xuất trả nhà cung cấp tính như nhập / xuất thường",
+    "Một kỳ mỗi lần chạy; không nối tồn cuối kỳ trước",
+    "Chưa kiểm thử với file xuất thật của MISA / Fast / phần mềm khác",
+    "Chưa phỏng vấn người dùng; JTBD từ nghiên cứu tài liệu"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "25a25c06eff3e648c6c513adb21ea763b2b39ed1236fef02bbd2413976cf2a6c"
+}
