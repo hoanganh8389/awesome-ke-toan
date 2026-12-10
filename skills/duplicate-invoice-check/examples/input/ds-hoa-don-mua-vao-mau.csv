@@ -1,0 +1,8 @@
+﻿STT,Ký hiệu mẫu số,Ký hiệu hóa đơn,Số hóa đơn,Ngày lập,MST người bán,Tên người bán,Tổng tiền chưa thuế,Tổng tiền thuế,Tổng tiền thanh toán,Trạng thái hóa đơn
+1,1,C26TAA,101,03/11/2026,0000000021,Công ty Mẫu Thực Phẩm 21 (DỮ LIỆU MẪU),1.500.000,150.000,1.650.000,Hóa đơn mới
+2,1,C26TBB,202,10/11/2026,0000000022,Công ty Mẫu Bao Bì 22 (DỮ LIỆU MẪU),1.200.000,90.000,1.290.000,Hóa đơn mới
+3,1,C26TAA,105,20/11/2026,0000000021,Công ty Mẫu Thực Phẩm 21 (DỮ LIỆU MẪU),150.000,15.000,165.000,Hóa đơn điều chỉnh
+4,1,C26TEE,88,12/11/2026,0000000023,Công ty Mẫu 23 (DỮ LIỆU MẪU),2.000.000,200.000,2.200.000,Hóa đơn mới
+5,1,C26TFF,7,25/11/2026,0000000024,Công ty Mẫu 24 (DỮ LIỆU MẪU),500.000,40.000,540.000,Hóa đơn đã bị hủy
+6,1,C26TGG,300,28/11/2026,0000000025,Công ty Mẫu 25 (DỮ LIỆU MẪU),3.000.000,300.000,3.300.000,Hóa đơn mới
+7,1,C26THH,41,15/11/2026,0000000026,Công ty Mẫu 26 (DỮ LIỆU MẪU),1.000.000,100.000,1.100.000,Hóa đơn mới

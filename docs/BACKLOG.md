@@ -24,7 +24,7 @@
 |---|---|---|---:|---:|---|---|
 | 1 | 004 | `invoice-to-excel` — Lô hóa đơn ra Excel chuẩn, báo lỗi và tổng | 88 | 2 | M0 | **L2 (2026-12-10)** — engine chung, ZIP, mua vào/bán ra, mẫu cột; 12 ca. |
 | 2 | 054 | `receivable-aging` — Tuổi nợ phải thu | 86 | 1 | M0 | **L2 (2026-12-10)** — sổ 131 / HĐ còn nợ, chỉ định + FIFO, đối chiếu 131; 13 ca. |
-| 3 | 006 | `duplicate-invoice-check` — Phát hiện hóa đơn trùng / nghi trùng | 85 | 2 | M0 | Lõi chống trùng đã có trong invoice-reader (DUPLICATE_EXACT/SUSPECTED); cần đóng gói riêng. |
+| 3 | 006 | `duplicate-invoice-check` — Phát hiện hóa đơn trùng / nghi trùng | 85 | 2 | M0 | **L2 (2026-12-10)** — danh sách CSV/XML, đối chiếu cổng ↔ sổ; 11 ca. |
 | 4 | 022 | `sku-normalizer` — Chuẩn hóa mã SKU, phát hiện trùng, bảng mapping | 83 | 2 | M0 |  |
 | 5 | 028 | `inventory-reconciliation` — Đối chiếu tồn thực tế – sổ kho – sổ cái | 83 | 2 | M0 |  |
 | 6 | 050 | `ecommerce-profit-analyzer` — Lãi thật theo SKU/kênh, doanh thu đa kênh | 80 | 2 | M0 |  |

@@ -1,0 +1,77 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "006",
+  "slug": "duplicate-invoice-check",
+  "title_vi": "Phát hiện hóa đơn trùng / thiếu",
+  "title_en": "Duplicate invoice check",
+  "description": "So khớp danh sách hóa đơn (CSV hoặc XML/ZIP) theo MST người bán + mẫu số + ký hiệu + số: trùng trong từng danh sách, nghi trùng, một đơn hàng nhiều hóa đơn; đối chiếu hai danh sách (cổng thuế ↔ sổ): khớp, lệch tiền, đã hủy vẫn ghi, chỉ có ở một bên, gợi ý gần khớp.",
+  "roles": [
+    "ke-toan-vien",
+    "ke-toan-truong",
+    "chu-shop",
+    "dich-vu-ke-toan"
+  ],
+  "jobs": [
+    "JTBD-029",
+    "JTBD-030"
+  ],
+  "category": "hoa-don-chung-tu",
+  "supported_modes": [
+    "M0",
+    "M1"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script (M1); không cần cho M0 chat"
+  ],
+  "tools_optional": [],
+  "input_schema": "references/method.md",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Khóa hóa đơn theo mẫu số + ký hiệu + số (TT 78/2021, NĐ 123/2020 và văn bản thay thế); đọc XML bằng engine chung PBan 2.0.0–2.1.1",
+  "upstream_sources": [
+    "SRC-VN (QĐ 1450, QĐ 1233)"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [],
+  "known_limits": [
+    "Tên cột của file tải từ cổng hóa đơn điện tử chưa đối chiếu với tài liệu chính thức — nhận theo danh sách tên phổ biến",
+    "Trạng thái hóa đơn đọc theo từ khóa trong cột trạng thái; không có cột thì coi là bình thường",
+    "Ký hiệu ghép mẫu số chỉ tách khi đúng dạng 1 chữ số + 6 ký tự (C26TAA)",
+    "Không tra cứu cổng thuế, không xác thực hóa đơn",
+    "Gợi ý gần khớp là heuristic, không tự ghép",
+    "Chỉ đọc CSV và XML/ZIP; file Excel phải lưu thành CSV trước",
+    "JTBD-029 có độ tin cậy thấp (giả thuyết từ nguồn gián tiếp), chưa phỏng vấn"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}

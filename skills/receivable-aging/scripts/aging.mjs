@@ -57,7 +57,7 @@ export function age(text, opts = {}) {
   const terms = opts.termsDays === null || opts.termsDays === undefined || opts.termsDays === '' ? null : Number(opts.termsDays);
   if (terms !== null && !(Number.isInteger(terms) && terms >= 0 && terms <= 3650)) throw Object.assign(new Error(`Số ngày hạn nợ không hợp lệ: ${opts.termsDays}`), { code: 'BAD_TERMS' });
 
-  const { header, records: rows } = toRecords(parseCsv(text.replace(/^﻿/, '')));
+  const { header, records: rows } = toRecords(parseCsv(text.replace(/^\uFEFF/, '')));
   const { col, mode } = columns(header);
   if (!mode) throw Object.assign(new Error('Không nhận ra file: cần cột PS Nợ + PS Có (sổ chi tiết) hoặc Số tiền / Còn nợ (danh sách hóa đơn còn nợ)'), { code: 'COLUMN_NOT_FOUND' });
   if (!col.customer_code && !col.customer_name) throw Object.assign(new Error('Không thấy cột khách hàng (Mã KH / Tên khách hàng)'), { code: 'COLUMN_NOT_FOUND' });

@@ -67,7 +67,7 @@ function main(argv) {
   if (!mst) console.error('Lưu ý: chưa có --mst nên không chia mua vào / bán ra.');
   let template = null;
   if (tplPath) {
-    try { template = JSON.parse(readFileSync(tplPath, 'utf8').replace(/^﻿/, '')); } catch (e) { console.error(`Không đọc được mẫu cột ${tplPath}: ${e.message}`); return 2; }
+    try { template = JSON.parse(readFileSync(tplPath, 'utf8').replace(/^\uFEFF/, '')); } catch (e) { console.error(`Không đọc được mẫu cột ${tplPath}: ${e.message}`); return 2; }
   }
   let r;
   try { r = run(paths, { mst, toleranceVnd: tol, template }); } catch (e) {

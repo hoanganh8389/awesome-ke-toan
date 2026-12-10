@@ -249,13 +249,13 @@
       "retail_depth": 2,
       "risk_level": "R1",
       "decision": "build",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/duplicate-invoice-check",
       "approval_required": false,
       "integrations": [],
       "aliases": [],
-      "notes": "Lõi chống trùng đã có trong invoice-reader (DUPLICATE_EXACT/SUSPECTED); cần đóng gói riêng.",
+      "notes": "So khớp danh sách (CSV/XML/ZIP): trùng, nghi trùng, một đơn nhiều HĐ; đối chiếu cổng ↔ sổ có giải thích chênh lệch. Dùng engine/lib chung.",
       "review_status": "review_pending"
     },
     {

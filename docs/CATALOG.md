@@ -2,7 +2,7 @@
 
 > Tệp sinh tự động từ [catalog/skills.json](../catalog/skills.json) bằng `npm run catalog` — không sửa tay.
 
-Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 95 · L1: 0 · L2: 5 · L3: 0 · L4: 0 · L5: 0
+Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 94 · L1: 0 · L2: 6 · L3: 0 · L4: 0 · L5: 0
 
 **Điểm** = Σ(trọng số × điểm tiêu chí / 5); trọng số: tần suất 20, tiết kiệm thời gian 20, kiểm soát 15, dễ dùng 15, khả thi 15, tái sử dụng 10, cộng đồng 5. Điểm là giả thuyết ưu tiên của người nghiên cứu (desk research), chưa phải dữ liệu thị trường. Chưa có phỏng vấn.
 
@@ -17,7 +17,7 @@ Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 95 · L1: 0 · L
 | 003 | `input-invoice-sync` | Đồng bộ hóa đơn mua vào (chống trùng, chạy lại an toàn) — _Chặn: cần API hóa đơn được cấp quyền (MISA/Tingee…); bản đầu là nhập file tải từ cổng._ | M2 | P1 | 70 | 1 | R1 | adapt | L0 |
 | 004 | [`invoice-to-excel`](../skills/invoice-to-excel/README.vi.md) | Lô hóa đơn ra Excel chuẩn, báo lỗi và tổng — _Dùng engine hóa đơn chung (lib/einvoice.mjs) với invoice-reader; thêm ZIP, mua vào/bán ra theo MST, tổng theo thuế suất/tháng/đối tác, mẫu cột người dùng._ | M0 | P1 | 88 | 2 | R1 | build | L2 |
 | 005 | `invoice-validator` | Kiểm tra cấu trúc, tổng tiền, MST, điều kiện theo kỳ | M0 | P2 | 75 | 1 | R1 | build | L0 |
-| 006 | `duplicate-invoice-check` | Phát hiện hóa đơn trùng / nghi trùng — _Lõi chống trùng đã có trong invoice-reader (DUPLICATE_EXACT/SUSPECTED); cần đóng gói riêng._ | M0 | P1 | 85 | 2 | R1 | build | L0 |
+| 006 | [`duplicate-invoice-check`](../skills/duplicate-invoice-check/README.vi.md) | Phát hiện hóa đơn trùng / nghi trùng — _So khớp danh sách (CSV/XML/ZIP): trùng, nghi trùng, một đơn nhiều HĐ; đối chiếu cổng ↔ sổ có giải thích chênh lệch. Dùng engine/lib chung._ | M0 | P1 | 85 | 2 | R1 | build | L2 |
 | 007 | `invoice-matching` | Ghép hóa đơn với đơn mua / phiếu nhập | M2 | P2 | 73 | 2 | R1 | build | L0 |
 | 008 | `supplier-verification` | Kiểm tra thông tin nhà cung cấp từ nguồn hợp pháp | M0 | P3 | 60 | 1 | R1 | build | L0 |
 | 009 | `missing-document-check` | Danh sách chứng từ còn thiếu theo kỳ | M0 | P2 | 73 | 1 | R1 | build | L0 |
