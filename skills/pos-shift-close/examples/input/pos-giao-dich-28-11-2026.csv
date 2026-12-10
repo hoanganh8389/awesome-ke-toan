@@ -1,0 +1,22 @@
+Cửa hàng,Ca,Thu ngân,Số hóa đơn,Thời gian,Phương thức thanh toán,Số tiền,Tổng tiền hóa đơn,Trạng thái
+CH Quận 1,Ca 1,An,HD001,28/11/2026 08:15,Tiền mặt,150.000,150.000,Hoàn thành
+CH Quận 1,Ca 1,An,HD002,28/11/2026 09:00,Chuyển khoản,320.000,320.000,Hoàn thành
+CH Quận 1,Ca 1,An,HD003,28/11/2026 09:30,Tiền mặt,100.000,250.000,Hoàn thành
+CH Quận 1,Ca 1,An,HD003,28/11/2026 09:30,VietQR,150.000,250.000,Hoàn thành
+CH Quận 1,Ca 1,An,HD004,28/11/2026 10:10,Thẻ,500.000,500.000,Hoàn thành
+CH Quận 1,Ca 1,An,HD005,28/11/2026 10:40,Tiền mặt,80.000,80.000,Hoàn thành
+CH Quận 1,Ca 1,An,HD006,28/11/2026 11:00,Chuyển khoản,200.000,200.000,Hoàn thành
+CH Quận 1,Ca 1,An,HD007,28/11/2026 11:20,Tiền mặt,-50.000,-50.000,Trả hàng
+CH Quận 1,Ca 1,An,HD008,28/11/2026 11:30,Tiền mặt,90.000,90.000,Đã hủy
+CH Quận 1,Ca 2,Bình,HD010,28/11/2026 14:00,Tiền mặt,200.000,200.000,Hoàn thành
+CH Quận 1,Ca 2,Bình,HD011,28/11/2026 15:00,Tiền mặt,120.000,120.000,Hoàn thành
+CH Quận 1,Ca 2,Bình,HD012,28/11/2026 16:00,Ví MoMo,75.000,75.000,Hoàn thành
+CH Quận 1,Ca 2,Bình,HD013,28/11/2026 17:00,Thẻ,300.000,300.000,Hoàn thành
+CH Quận 1,Ca 2,Bình,HD014,28/11/2026 18:00,Chuyển khoản,260.000,250.000,Hoàn thành
+CH Quận 1,Ca 2,Bình,HD015,28/11/2026 19:00,Phiếu quà tặng,100.000,100.000,Hoàn thành
+CH Quận 1,Ca 2,Bình,HD016,28/11/2026 19:15,Grab,50.000,50.000,Hoàn thành
+CH Quận 1,Ca 2,Bình,HD017,28/11/2026 20:00,VietQR,180.000,180.000,Đã hủy
+CH Thủ Đức,Cả ngày,Chi,HD101,28/11/2026 09:00,Tiền mặt,400.000,400.000,Hoàn thành
+CH Thủ Đức,Cả ngày,Chi,HD102,28/11/2026 10:00,Thẻ,600.000,600.000,Hoàn thành
+CH Thủ Đức,Cả ngày,Chi,HD103,28/11/2026 11:00,Chuyển khoản,350.000,350.000,Hoàn thành
+CH Thủ Đức,Cả ngày,Chi,HD104,28/11/2026 12:00,Tiền mặt,230.000,230.000,Hoàn thành

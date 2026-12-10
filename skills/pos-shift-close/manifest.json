@@ -1,0 +1,98 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "101",
+  "slug": "pos-shift-close",
+  "title_vi": "Chốt ca POS: tiền mặt, QR, thẻ khớp doanh thu ca",
+  "title_en": "POS shift close",
+  "description": "Giao dịch thanh toán từ POS (mỗi dòng một lần trả, hoặc tổng ca) → bảng chốt ca theo cửa hàng × ngày × ca × nhóm phương thức (tiền mặt, chuyển khoản / QR, thẻ, ví, phiếu quà tặng, công nợ; tên lạ không thành tiền mặt); tổng lần trả = tổng hóa đơn; tiền mặt đếm ↔ đầu ca + tiền mặt bán − trả hàng ± thu / chi khác, nộp quỹ ↔ đếm − để lại két; chuyển khoản / QR ↔ tiền về trên sao kê theo hóa đơn; thẻ ↔ máy thẻ theo cửa hàng × ngày; gợi ý ghi sai phương thức khi chênh lệch tiền mặt bằng một khoản chuyển khoản chưa khớp. Chỉ đọc; không ghi sổ, không sửa POS.",
+  "roles": [
+    "ke-toan-vien",
+    "ke-toan-truong",
+    "chu-shop",
+    "chu-chuoi"
+  ],
+  "jobs": [
+    "JTBD-015"
+  ],
+  "category": "ban-hang-pos-tmdt",
+  "supported_modes": [
+    "M0"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script; bản prompt dùng được không cần cài"
+  ],
+  "tools_optional": [
+    "bank-statement-reader (#051) chuẩn hóa sao kê cho --sao-ke"
+  ],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Không áp dụng quy tắc pháp lý nào; không có ngưỡng chênh lệch được chấp nhận; nhóm phương thức theo đề xuất open-kiot bizcity_retail_settlement@1 (nháp).",
+  "upstream_sources": [
+    "research/jtbd.md JTBD-015 (S32, S23, S28 — chỉ dùng để xác định việc và lỗi thường gặp)",
+    "open-kiot docs/contracts/BIZCITY-RETAIL-SETTLEMENT-v1.md §1, §3, §6 (nhóm phương thức, bản chốt ca, RT-SET-010/011) @ebe1988",
+    "lib/bank-statement.mjs"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "awesome-ke-toan",
+      "interface": "skills/bank-statement-reader (#051) — sao-ke-chuan/<số tài khoản>.csv làm --sao-ke",
+      "status": "available — mẫu sao-ke-chuan-0000000002.csv theo đúng cột #051 xuất",
+      "use": "Chuẩn hóa sao kê rồi khớp chuyển khoản / QR"
+    },
+    {
+      "repo": "open-kiot",
+      "interface": "retail.shift.close { shiftId, counted: [{ method, amount }] } → bản chốt ca (hệ thống, thực đếm, chênh lệch, lý do); sự kiện bizcity.retail.shift.closed; RT-SET-010 / RT-SET-011",
+      "status": "proposed — hợp đồng nháp, chưa có mã (docs/contracts/BIZCITY-RETAIL-SETTLEMENT-v1.md §3; packages/retail-contracts/src/event.ts:17–18, findings-catalog.ts:61–62 @ebe1988, nhánh docs/ba-vai-open-core)",
+      "use": "Cùng mô hình: nhóm phương thức, chênh lệch giữ kèm lý do không sửa sổ; khi có mã, bản chốt ca là nguồn thay cho --pos / --dem"
+    },
+    {
+      "repo": "open-ketoan",
+      "interface": "accounting.cash.balances (đọc TK 111 / 112 / 113); accounting.document.create-draft (chứng từ nháp chờ duyệt); ca bán / chốt ca: chưa có",
+      "status": "đọc số dư tiền: mcp ✓, ai read — apps/api/src/phan-he/ke-toan/reports/report.actions.ts:59; lập nháp: mcp: true, ai: 'propose' — packages/kernel/src/modules/documents/document.actions.ts:57–68 @af5305ec (bản clone không ở main); ca bán: không thấy — OKG-033",
+      "use": "Khi phần mềm là Open-Kế toán: so quỹ sau nộp với số dư TK 111; phiếu thu nộp quỹ có thể đề xuất qua lập nháp — skill không gọi API"
+    }
+  ],
+  "known_limits": [
+    "Cột và tên phương thức nhận theo danh sách phổ biến (references/method.md); chưa thử với file xuất thật của phần mềm POS nào",
+    "Chuyển khoản / QR khớp theo từng lần trả trong cửa sổ ngày; file POS chỉ có tổng ca thì không khớp được từng khoản tiền về",
+    "Gợi ý ghi sai phương thức chỉ dựa trên số tiền bằng nhau; phải hỏi thu ngân",
+    "Không khớp ví điện tử; phiếu quà tặng, công nợ không có tiền về để đối chiếu",
+    "Không có ngưỡng chênh lệch cho phép; mọi chênh lệch khác 0 đều được báo",
+    "Không gợi ý bút toán",
+    "Chưa phỏng vấn người dùng"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P2",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script chỉ đọc file, không sửa, không gửi dữ liệu ra mạng. Dữ liệu POS, sao kê, máy thẻ là dữ liệu thật của cửa hàng: khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "giao dịch POS, bảng đếm tiền, sao kê, báo cáo máy thẻ người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}

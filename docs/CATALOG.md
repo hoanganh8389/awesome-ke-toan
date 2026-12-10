@@ -2,7 +2,7 @@
 
 > Tệp sinh tự động từ [catalog/skills.json](../catalog/skills.json) bằng `npm run catalog` — không sửa tay.
 
-Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 77 · L1: 0 · L2: 23 · L3: 0 · L4: 0 · L5: 0
+Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 76 · L1: 0 · L2: 24 · L3: 0 · L4: 0 · L5: 0
 
 **Điểm** = Σ(trọng số × điểm tiêu chí / 5); trọng số: tần suất 20, tiết kiệm thời gian 20, kiểm soát 15, dễ dùng 15, khả thi 15, tái sử dụng 10, cộng đồng 5. Điểm là giả thuyết ưu tiên của người nghiên cứu (desk research), chưa phải dữ liệu thị trường. Chưa có phỏng vấn.
 
@@ -79,7 +79,7 @@ Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 77 · L1: 0 · L
 | 048 | `sales-return-automation` | Dự thảo trả hàng, hoàn tiền, điều chỉnh | M3 | P3 | 67 | 2 | R2 | build | L0 |
 | 049 | `loyalty-program-setup` | Tích điểm, đổi điểm, hết hạn | M3 | P3 | 51 | 2 | R2 | build | L0 |
 | 050 | [`ecommerce-profit-analyzer`](../skills/ecommerce-profit-analyzer/README.vi.md) | Lãi thật theo SKU/kênh, doanh thu đa kênh — _L2 2026-12-10: lãi SKU × kênh từ file của người dùng, không biểu phí dựng sẵn; kiểm tra tiền sàn trả; 14 ca. Chưa thử file sàn thật._ | M0 | P1 | 80 | 2 | R1 | build | L2 |
-| 101 | `pos-shift-close` | Chốt ca POS: tiền mặt, QR, thẻ khớp doanh thu ca — _Thêm từ JTBD-015 (đứng đầu tần suất × mức đau)._ | M0 | P2 | 85 | 2 | R1 | build | L0 |
+| 101 | [`pos-shift-close`](../skills/pos-shift-close/README.vi.md) | Chốt ca POS: tiền mặt, QR, thẻ khớp doanh thu ca — _L2 2026-12-10: giao dịch POS → chốt ca theo cửa hàng × ngày × ca × phương thức; tiền mặt đếm, nộp quỹ; chuyển khoản / QR ↔ sao kê; thẻ ↔ máy thẻ; gợi ý ghi sai phương thức; nhóm phương thức theo open-kiot (nháp); 11 ca._ | M0 | P2 | 85 | 2 | R1 | build | L2 |
 | 102 | `pos-einvoice-match` | Hóa đơn điện tử máy tính tiền khớp đơn POS — _Thêm từ JTBD-026._ | M1 | P2 | 74 | 2 | R1 | build | L0 |
 
 ## F. Tiền, ngân hàng, công nợ

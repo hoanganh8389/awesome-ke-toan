@@ -3644,13 +3644,32 @@
       "retail_depth": 2,
       "risk_level": "R1",
       "decision": "build",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/pos-shift-close",
       "approval_required": false,
-      "integrations": [],
+      "integrations": [
+        {
+          "repo": "awesome-ke-toan",
+          "interface": "bank-statement-reader (#051) → --sao-ke",
+          "status": "available",
+          "ref": "mẫu theo cột #051"
+        },
+        {
+          "repo": "open-kiot",
+          "interface": "retail.shift.close / bản chốt ca",
+          "status": "proposed",
+          "ref": "docs/contracts/BIZCITY-RETAIL-SETTLEMENT-v1.md §3 @ebe1988 — chưa có mã"
+        },
+        {
+          "repo": "open-ketoan",
+          "interface": "accounting.cash.balances; accounting.document.create-draft; ca bán chưa có",
+          "status": "partial",
+          "ref": "report.actions.ts:59; document.actions.ts:57 @af5305ec; OKG-033"
+        }
+      ],
       "aliases": [],
-      "notes": "Thêm từ JTBD-015 (đứng đầu tần suất × mức đau).",
+      "notes": "L2 2026-12-10: giao dịch POS → chốt ca theo cửa hàng × ngày × ca × phương thức; tiền mặt đếm, nộp quỹ; chuyển khoản / QR ↔ sao kê; thẻ ↔ máy thẻ; gợi ý ghi sai phương thức; nhóm phương thức theo open-kiot (nháp); 11 ca.",
       "review_status": "review_pending"
     },
     {

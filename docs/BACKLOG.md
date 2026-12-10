@@ -51,7 +51,7 @@
 | 051 | `bank-statement-reader` — **L2 (2026-12-10)**: sao kê .xlsx / .csv → giao dịch chuẩn, kiểm số dư, gộp nhiều file (bỏ trùng, báo thiếu), CSV cho #052; 14 ca | 86 | 1 | M0 | R1 |
 | 046 | `ecommerce-settlement-recon` — **L2 (2026-12-10)**: báo cáo sàn → kiểm từng đơn, so sổ shop, phí theo tháng, ví sàn, rút tiền ↔ sao kê; 11 ca | 85 | 2 | M0 | R1 |
 | 047 | `cod-reconciliation` — **L2 (2026-12-10)**: bảng đối soát COD → kiểm từng vận đơn, khoản trừ sai, so sổ shop, phiên ↔ sao kê; 11 ca | 85 | 2 | M0 | R1 |
-| 101 | `pos-shift-close` | 85 | 2 | M0 | R1 |
+| 101 | `pos-shift-close` — **L2 (2026-12-10)**: giao dịch POS → chốt ca theo phương thức, tiền mặt đếm, chuyển khoản ↔ sao kê, thẻ ↔ máy thẻ, gợi ý ghi sai phương thức; 11 ca | 85 | 2 | M0 | R1 |
 | 055 | `payable-aging` | 81 | 1 | M0 | R1 |
 | 062 | `journal-entry-assistant` | 81 | 1 | M0 | R1 |
 | 067 | `trial-balance-validator` | 81 | 1 | M0 | R1 |

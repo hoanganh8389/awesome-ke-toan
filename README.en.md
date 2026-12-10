@@ -34,8 +34,9 @@ An open library of **AI Skills for Vietnamese accountants and business owners**,
 | 081 | [Document trace](skills/document-trace/README.vi.md) | Truy vết chứng từ đầu–cuối, liên kết thiếu | [Prompt](skills/document-trace/PROMPT.md) · [Skill](skills/document-trace/SKILL.md) |
 | 095 | [Excel to ERP](skills/excel-to-erp/README.vi.md) | Excel → mô hình → BusinessSpec → app mẫu | [Prompt](skills/excel-to-erp/PROMPT.md) · [Skill](skills/excel-to-erp/SKILL.md) |
 | 099 | [Management dashboard builder](skills/management-dashboard-builder/README.vi.md) | Báo cáo quản trị có định nghĩa chỉ số | [Prompt](skills/management-dashboard-builder/PROMPT.md) · [Skill](skills/management-dashboard-builder/SKILL.md) |
+| 101 | [POS shift close](skills/pos-shift-close/README.vi.md) | Chốt ca POS: tiền mặt, QR, thẻ khớp doanh thu ca | [Prompt](skills/pos-shift-close/PROMPT.md) · [Skill](skills/pos-shift-close/SKILL.md) |
 
-**Tiến độ:** 23/100 skill đạt L2 · 77 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
+**Tiến độ:** 24/100 skill đạt L2 · 76 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
 <!-- akt:catalog:end -->
 
 "L2" means: synthetic sample data, golden cases with hand-computed expected results, every critical case passing, and an Evidence Ledger record. Only the **Node.js script path** is tested; use through the Claude or ChatGPT interfaces is not yet tested automatically. No accounting expert review yet (`review_pending`).
