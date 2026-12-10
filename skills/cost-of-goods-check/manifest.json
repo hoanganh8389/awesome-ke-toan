@@ -1,0 +1,76 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "066",
+  "slug": "cost-of-goods-check",
+  "title_vi": "Kiểm tra giá vốn theo chính sách",
+  "title_en": "Cost of goods check",
+  "description": "Sổ chi tiết vật tư hàng hóa + phương pháp tính giá xuất đơn vị đã chọn (bình quân cuối kỳ / bình quân tức thời / FIFO) → tính lại giá xuất từng phiếu, so với sổ; ngoại lệ: giá trị treo khi tồn 0, xuất trước nhập, xuất giá 0, đơn giá xuất ngoài khoảng giá nhập, đơn giá nhập nhảy.",
+  "roles": [
+    "ke-toan-vien",
+    "ke-toan-truong",
+    "dich-vu-ke-toan"
+  ],
+  "jobs": [
+    "JTBD-021",
+    "JTBD-020"
+  ],
+  "category": "ghi-so-khoa-so",
+  "supported_modes": [
+    "M1"
+  ],
+  "min_mode": "M1",
+  "tools_required": [
+    "node>=22 cho script (M1); không cần cho M0 chat"
+  ],
+  "tools_optional": [],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Không phụ thuộc văn bản pháp luật (phép tính lại). Phương pháp tính giá do đơn vị chọn trong chính sách kế toán; skill không đánh giá tính hợp lệ của lựa chọn.",
+  "upstream_sources": [
+    "research/jtbd.md S25 (MISA — sổ chi tiết VTHH âm)"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [],
+  "known_limits": [
+    "Chỉ đọc CSV (UTF-8); file Excel phải lưu thành CSV trước",
+    "Không hỗ trợ phương pháp đích danh",
+    "Bình quân tức thời / FIFO không tính lại được mã có tồn âm tại thời điểm chứng từ",
+    "Thứ tự chứng từ trong cùng ngày theo thứ tự dòng trong file — phần mềm có thể sắp khác",
+    "Hàng bán bị trả lại / xuất trả nhà cung cấp tính như nhập / xuất thường",
+    "Một kỳ mỗi lần chạy; không nối tồn cuối kỳ trước",
+    "Chưa kiểm thử với file xuất thật của MISA / Fast / phần mềm khác",
+    "Chưa phỏng vấn người dùng; JTBD từ nghiên cứu tài liệu"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}

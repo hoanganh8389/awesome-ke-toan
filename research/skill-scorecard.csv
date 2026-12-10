@@ -61,7 +61,7 @@ id,slug,phase,score,frequency,time_value,control,ease,feasibility,reuse,communit
 063,auto-posting-policy,P2,75,4,4,5,2,3,5,3,medium,2,M3,R3,build,L0
 064,prepaid-expense-allocation,P3,65,3,3,3,4,4,3,2,medium,0,M1,R1,build,L0
 065,depreciation-calculator,P3,66,3,3,3,4,4,3,3,medium,0,M1,R1,build,L0
-066,cost-of-goods-check,P1,80,4,4,5,3,4,4,4,medium,2,M1,R1,build,L0
+066,cost-of-goods-check,P1,80,4,4,5,3,4,4,4,medium,2,M1,R1,build,L2
 067,trial-balance-validator,P2,81,4,3,4,5,5,4,3,medium,1,M0,R1,build,L0
 068,month-end-close,P1,77,4,4,5,3,3,4,4,medium,2,M2,R1,adapt,L0
 069,year-end-close,P3,62,1,4,5,3,3,3,3,medium,1,M2,R2,build,L0

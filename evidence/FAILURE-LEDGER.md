@@ -45,3 +45,10 @@ Mỗi lỗi: triệu chứng · tái hiện · nguyên nhân · lớp bị ảnh
 - Nguyên nhân: `lib/xlsx.mjs` không đặt độ rộng cột; dùng định dạng ngày số 14 (theo locale).
 - Sửa: độ rộng cột theo dữ liệu (ngày ≥ 12); định dạng ngày cố định `dd/mm/yyyy`; tiền số nguyên có phân cách hàng nghìn. Lỗi regex ngày khi sửa file (mất `\`) bị IE-12 bắt trước khi commit.
 - Chống tái phát: IE-12 (ô ngày là số ngày Excel với kiểu `dd/mm/yyyy`); kiểm tra thủ công bằng Excel ghi trong README của skill.
+
+## AKT-F-007 — Hàng nhận không giá trị làm skill báo nhầm "đơn giá xuất ngoài khoảng"
+- Phát hiện: 2026-12-10, ca CG-06 của cost-of-goods-check thất bại lần chạy đầu.
+- Triệu chứng: tồn đầu 4 × 50.000, nhận thêm 2 hàng tặng giá trị 0, xuất 6 với giá 200.000 (33.333 / đơn vị, đúng theo bình quân) bị báo `ISSUE_PRICE_OUT_OF_RANGE` (khoảng 50.000–50.000).
+- Nguyên nhân: khoảng giá dùng để kiểm tra bỏ qua dòng nhập có giá trị 0, trong khi giá 0 vẫn kéo đơn giá bình quân và FIFO xuống.
+- Sửa: dòng nhập không giá trị vẫn cảnh báo `INBOUND_NO_VALUE`, đồng thời đưa giá 0 vào khoảng giá; không dùng làm mốc so sánh nhảy giá.
+- Chống tái phát: CG-06.

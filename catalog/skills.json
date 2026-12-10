@@ -2313,13 +2313,13 @@
       "retail_depth": 2,
       "risk_level": "R1",
       "decision": "build",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/cost-of-goods-check",
       "approval_required": false,
       "integrations": [],
       "aliases": [],
-      "notes": null,
+      "notes": "L2 2026-12-10: tính lại giá xuất theo 3 phương pháp, ngoại lệ giá vốn; 11 ca. Chưa thử file xuất thật của phần mềm kế toán.",
       "review_status": "review_pending"
     },
     {

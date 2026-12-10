@@ -30,8 +30,9 @@ Thư viện mở các **AI Skill cho kế toán và chủ doanh nghiệp Việt 
 | 050 | [E-commerce true profit](skills/ecommerce-profit-analyzer/README.vi.md) | Lãi thật theo SKU/kênh, doanh thu đa kênh | [Prompt](skills/ecommerce-profit-analyzer/PROMPT.md) · [Skill](skills/ecommerce-profit-analyzer/SKILL.md) |
 | 052 | [Bank reconciliation](skills/bank-reconciliation/README.vi.md) | Đối soát sao kê ngân hàng với sổ tiền gửi | [Prompt](skills/bank-reconciliation/PROMPT.md) · [Skill](skills/bank-reconciliation/SKILL.md) |
 | 054 | [Receivable aging](skills/receivable-aging/README.vi.md) | Tuổi nợ phải thu | [Prompt](skills/receivable-aging/PROMPT.md) · [Skill](skills/receivable-aging/SKILL.md) |
+| 066 | [Cost of goods check](skills/cost-of-goods-check/README.vi.md) | Kiểm tra giá vốn theo chính sách | [Prompt](skills/cost-of-goods-check/PROMPT.md) · [Skill](skills/cost-of-goods-check/SKILL.md) |
 
-**Tiến độ:** 9/100 skill đạt L2 · 91 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
+**Tiến độ:** 10/100 skill đạt L2 · 90 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
 <!-- akt:catalog:end -->
 
 "L2" nghĩa là: có dữ liệu mẫu, có ca kiểm thử với kết quả mong đợi tính tay, mọi ca quan trọng đạt, có bản ghi bằng chứng. Mới kiểm thử đường **script Node.js**; việc dùng qua giao diện Claude/ChatGPT chưa được kiểm thử tự động. Chưa có chuyên gia nghiệp vụ duyệt (`review_pending`).

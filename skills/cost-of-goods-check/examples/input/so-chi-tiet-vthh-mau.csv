@@ -1,0 +1,16 @@
+﻿Mã hàng,Tên hàng,ĐVT,Ngày CT,Số CT,Diễn giải,SL nhập,Tiền nhập,SL xuất,Tiền xuất
+HH01,Bánh quy bơ hộp 500g,Hộp,,,Tồn đầu kỳ,10,500.000,,
+HH01,Bánh quy bơ hộp 500g,Hộp,02/11/2026,PN01,Nhập mua NCC A (dữ liệu mẫu),20,1.100.000,,
+HH01,Bánh quy bơ hộp 500g,Hộp,05/11/2026,PX01,Xuất bán,,,15,825.000
+HH01,Bánh quy bơ hộp 500g,Hộp,12/11/2026,PN02,Nhập mua NCC A (dữ liệu mẫu),10,600.000,,
+HH01,Bánh quy bơ hộp 500g,Hộp,20/11/2026,PX02,Xuất bán,,,20,1.100.000
+HH02,Trà xanh túi lọc,Hộp,03/11/2026,PN03,Nhập mua NCC B (dữ liệu mẫu),3,100.000,,
+HH02,Trà xanh túi lọc,Hộp,10/11/2026,PX03,Xuất bán,,,1,33.333
+HH02,Trà xanh túi lọc,Hộp,15/11/2026,PX04,Xuất bán,,,2,66.666
+HH03,Rượu vang đỏ 750ml,Chai,,,Tồn đầu kỳ,5,1.500.000,,
+HH03,Rượu vang đỏ 750ml,Chai,04/11/2026,PN04,Nhập mua NCC C (dữ liệu mẫu),5,15.500.000,,
+HH03,Rượu vang đỏ 750ml,Chai,18/11/2026,PX05,Xuất bán,,,6,10.200.000
+HH04,Kẹo dừa 500g,Gói,06/11/2026,PX06,Xuất bán,,,4,0
+HH04,Kẹo dừa 500g,Gói,09/11/2026,PN05,Nhập mua NCC D (dữ liệu mẫu),10,400.000,,
+HH04,Kẹo dừa 500g,Gói,25/11/2026,PX07,Xuất bán,,,3,150.000
+,,,,,Cộng,48,18.100.000,51,12.374.999

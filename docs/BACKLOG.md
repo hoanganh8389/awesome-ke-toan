@@ -28,7 +28,7 @@
 | 4 | 022 | `sku-normalizer` — Chuẩn hóa mã SKU, phát hiện trùng, bảng mapping | 83 | 2 | M0 | **L2 (2026-12-10)** — lỗi danh mục, ánh xạ kênh → chuẩn, vòng duyệt; 11 ca. |
 | 5 | 028 | `inventory-reconciliation` — Đối chiếu tồn thực tế – sổ kho – sổ cái | 83 | 2 | M0 | **L2 (2026-12-10)** — kiểm kê ↔ sổ kho ↔ sổ cái, chưa kiểm ≠ 0, tồn âm; 13 ca. |
 | 6 | 050 | `ecommerce-profit-analyzer` — Lãi thật theo SKU/kênh, doanh thu đa kênh | 80 | 2 | M0 | **L2 (2026-12-10)** — lãi SKU × kênh, phí từ file (không biểu phí), kiểm tra tiền sàn trả; 14 ca. Chưa thử file sàn thật. |
-| 7 | 066 | `cost-of-goods-check` — Kiểm tra giá vốn theo chính sách | 80 | 2 | M1 |  |
+| 7 | 066 | `cost-of-goods-check` — Kiểm tra giá vốn theo chính sách | 80 | 2 | M1 | **L2 (2026-12-10)** — tính lại giá xuất (bình quân cuối kỳ / tức thời / FIFO), ngoại lệ giá vốn; 11 ca. |
 | 8 | 068 | `month-end-close` — Khóa sổ cuối tháng: checklist, đối chiếu, vướng mắc | 77 | 2 | M2 |  |
 | 9 | 099 | `management-dashboard-builder` — Dashboard quản trị có định nghĩa KPI | 72 | 2 | M1 |  |
 | 10 | 003 | `input-invoice-sync` — Đồng bộ hóa đơn mua vào (chống trùng, chạy lại an toàn) | 70 | 1 | M2 | Chặn: cần API hóa đơn được cấp quyền (MISA/Tingee…); bản đầu là nhập file tải từ cổng. |
