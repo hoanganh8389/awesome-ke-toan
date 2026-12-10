@@ -1,0 +1,84 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "078",
+  "slug": "deductible-expense-check",
+  "title_vi": "Checklist chi phí được trừ theo kỳ",
+  "title_en": "Deductible expense check",
+  "description": "File chi phí của kỳ (có nhóm chi phí) + dieu-kien.csv do kế toán trưởng / chuyên gia khai (cần hóa đơn, cần hợp đồng, ngưỡng thanh toán không dùng tiền mặt và cách tính, mức tối đa trong kỳ, nhóm không được trừ — mỗi dòng có Nguồn và Người xác nhận) → mỗi dòng một trong 4 tình trạng hồ sơ, danh sách cần bổ sung, phần vượt mức theo nhóm, quy tắc không được áp dụng. Không có điều kiện dựng sẵn; không kết luận được trừ / không được trừ.",
+  "roles": [
+    "ke-toan-vien",
+    "ke-toan-truong",
+    "dich-vu-ke-toan"
+  ],
+  "jobs": [
+    "JTBD-039",
+    "JTBD-037"
+  ],
+  "category": "thue-tuan-thu",
+  "supported_modes": [
+    "M0"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script; bản prompt dùng được không cần cài"
+  ],
+  "tools_optional": [
+    "Mẫu dieu-kien.csv trống: --mau-dieu-kien"
+  ],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Không áp dụng quy tắc pháp lý nào: điều kiện do người dùng / chuyên gia khai kèm nguồn (ca DE-06, DE-10 chặn điều kiện dựng sẵn và điều luật trong skill).",
+  "upstream_sources": [
+    "research/jtbd.md JTBD-039, JTBD-037",
+    "country-packs/vietnam/README.md"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "open-ketoan",
+      "interface": "core.tax-info.save (cờ deductible theo chứng từ, PUT /api/v1/tax-info/:eventId); GET /api/v1/cit-returns/build (chỉ tiêu B4 \"Chi phí không được trừ\" nhập tay)",
+      "status": "available qua HTTP; tax-info ai: deny, mcp: false; cit-returns/build là route thường (packages/kernel/src/modules/tax-info/tax-info.routes.ts:57–67, apps/api/src/phan-he/thue/statements/cit-return.service.ts:42, statements.routes.ts:64, commit af5305ec; bản clone không ở main) — OKG-021, OKG-022",
+      "use": "Kết luận của kế toán trưởng ở sheet Chi tiet có thể được ghi vào cờ deductible / chỉ tiêu B4 bởi người có quyền — skill không gọi API"
+    }
+  ],
+  "known_limits": [
+    "Không có điều kiện, ngưỡng, mức tối đa hay căn cứ pháp lý dựng sẵn; quy tắc thiếu Nguồn / Người xác nhận không được áp dụng",
+    "Chỉ kiểm thông tin ghi trong file (số hóa đơn, số hợp đồng, chứng từ thanh toán); không xem bản gốc, không kiểm hóa đơn trên cổng",
+    "Ngưỡng tiền mặt so theo cả hóa đơn trong kỳ (MST + ký hiệu + số); hóa đơn trả nhiều lần, nhiều kỳ chưa tách",
+    "Mức tối đa so theo tổng tiền chưa thuế của nhóm trong kỳ; mức tính theo tỷ lệ / theo người chưa hỗ trợ",
+    "Không kết luận được trừ / không được trừ; kế toán trưởng / chuyên gia ghi kết luận",
+    "Chưa thử với sổ chi phí xuất thật từ MISA / Fast; chưa phỏng vấn người dùng"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}

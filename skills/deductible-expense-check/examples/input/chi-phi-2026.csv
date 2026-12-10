@@ -1,0 +1,17 @@
+﻿Ngày,Số chứng từ,Diễn giải,Nhóm chi phí,Tiền chưa thuế,Thuế GTGT,Ký hiệu hóa đơn,Số hóa đơn,MST người bán,Hình thức thanh toán,Chứng từ thanh toán,Số hợp đồng
+05/01/2026,PC-001,Thuê mặt bằng tháng 1,Thuê mặt bằng,30.000.000,3.000.000,1C26TAA,11,0000000001,Chuyển khoản,UNC-001,HĐ-THUE-01
+05/02/2026,PC-014,Thuê mặt bằng tháng 2,Thuê mặt bằng,30.000.000,3.000.000,1C26TAA,25,0000000001,Tiền mặt,,HĐ-THUE-01
+05/03/2026,PC-021,Thuê kho phụ tháng 3,Thuê mặt bằng,5.000.000,500.000,1C26TCC,3,0000000003,Chuyển khoản,UNC-021,
+10/01/2026,PC-002,Điện tháng 12/2025,Điện nước,2.000.000,200.000,1C26TEE,301,0000000005,Tiền mặt,,
+15/01/2026,PC-003,Quảng cáo mạng xã hội,Quảng cáo,6.000.000,600.000,1C26TQQ,5,0000000006,Chuyển khoản,UNC-003,
+20/03/2026,PC-020,In tờ rơi,Quảng cáo,7.000.000,700.000,1C26TQQ,9,0000000006,Chuyển khoản,UNC-020,
+25/01/2026,PC-004,Tiếp khách đối tác,Tiếp khách,3.000.000,300.000,,,,Tiền mặt,,
+12/02/2026,PC-010,Tiệc khách hàng (phần 1),Tiếp khách,8.000.000,800.000,1C26TBB,77,0000000002,Tiền mặt,,
+12/02/2026,PC-011,Tiệc khách hàng (phần 2),Tiếp khách,6.000.000,600.000,1C26TBB,77,0000000002,Tiền mặt,,
+26/01/2026,PC-005,Tiền phạt chậm nộp,Phạt vi phạm,500.000,,,,,Tiền mặt,,
+28/01/2026,PC-006,Mua rau của người trồng,Mua hàng của cá nhân,1.200.000,,,,,Tiền mặt,,
+02/02/2026,PC-007,Văn phòng phẩm,Văn phòng phẩm,800.000,80.000,1C26TDD,7,0000000004,Tiền mặt,,
+03/02/2026,PC-008,Phí giao hàng,Vận chuyển,400.000,40.000,1C26TGG,12,0000000007,Tiền mặt,,
+04/02/2026,PC-009,Sửa máy lạnh,Sửa chữa,1.500.000,150.000,1C26THH,4,0000000008,Tiền mặt,,
+15/02/2026,PC-012,Chi khác,,300.000,,,,,Tiền mặt,,
+10/12/2025,PC-099,Điện tháng 11/2025,Điện nước,2.000.000,200.000,1C25TEE,280,0000000005,Tiền mặt,,

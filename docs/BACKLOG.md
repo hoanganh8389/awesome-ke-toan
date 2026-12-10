@@ -35,7 +35,7 @@
 | 11 | 077 | `tax-risk-scanner` — Rà soát dấu hiệu thiếu/sai hồ sơ thuế | 70 | 1 | M0 | **L2 (2026-12-10)** — 12 dấu hiệu từ dữ liệu người dùng, không kết luận pháp lý; ngưỡng tiền mặt do người dùng nhập; 14 ca. |
 | 12 | 081 | `document-trace` — Truy vết chứng từ đầu–cuối, liên kết thiếu | 68 | 2 | M0 | **L2 (2026-12-10)** — chế độ file: 8 loại chứng từ nối theo Tham chiếu, 10 quy tắc liên kết thiếu, lệch tiền theo nhóm, tra hai chiều như `core.trace.lookup`; 15 ca. |
 | 13 | 041 | `retail-pos-setup` — Setup cửa hàng: giá, tồn, thu chi, chứng từ | 67 | 2 | M0 | **L2 (2026-12-10)** — kiểm 8 hạng mục thiết lập, so bảng giá đang dùng; hết lỗi mới lập bản dự thảo dạng `core.catalog.import`, chờ duyệt, không gọi API (R2); 14 ca. |
-| 14 | 078 | `deductible-expense-check` — Checklist chi phí được trừ theo kỳ | 67 | 1 | M0 |  |
+| 14 | 078 | `deductible-expense-check` — Checklist chi phí được trừ theo kỳ | 67 | 1 | M0 | **L2 (2026-12-10)** — kiểm hồ sơ theo điều kiện chuyên gia khai kèm nguồn; không điều kiện dựng sẵn, không kết luận được trừ; 13 ca. |
 | 15 | 080 | `tax-inspection-preparation` — Bộ hồ sơ phục vụ kiểm tra thuế | 66 | 1 | M1 |  |
 | 16 | 095 | `excel-to-erp` — Excel → mô hình → BusinessSpec → app mẫu | 64 | 1 | M3 |  |
 | 17 | 011 | `purchase-workflow-setup` — Thiết lập quy trình mua hàng: đề nghị → duyệt → PO → nhận → hóa đơn → trả | 62 | 2 | M3 |  |

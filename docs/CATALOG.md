@@ -2,7 +2,7 @@
 
 > Tệp sinh tự động từ [catalog/skills.json](../catalog/skills.json) bằng `npm run catalog` — không sửa tay.
 
-Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 84 · L1: 0 · L2: 16 · L3: 0 · L4: 0 · L5: 0
+Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 83 · L1: 0 · L2: 17 · L3: 0 · L4: 0 · L5: 0
 
 **Điểm** = Σ(trọng số × điểm tiêu chí / 5); trọng số: tần suất 20, tiết kiệm thời gian 20, kiểm soát 15, dễ dùng 15, khả thi 15, tái sử dụng 10, cộng đồng 5. Điểm là giả thuyết ưu tiên của người nghiên cứu (desk research), chưa phải dữ liệu thị trường. Chưa có phỏng vấn.
 
@@ -123,7 +123,7 @@ Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 84 · L1: 0 · L
 | 075 | `personal-income-tax-prep` | Chuẩn bị dữ liệu TNCN | M1 | P3 | 52 | 0 | R2 | build | L0 |
 | 076 | `e-invoice-issuance-setup` | Luồng phát hành/điều chỉnh/thay thế hóa đơn qua API | M3 | P3 | 56 | 2 | R3 | build | L0 |
 | 077 | [`tax-risk-scanner`](../skills/tax-risk-scanner/README.vi.md) | Rà soát dấu hiệu thiếu/sai hồ sơ thuế — _L2 2026-12-10: 12 dấu hiệu từ dữ liệu người dùng (sổ, cổng, bán ra, POS, trạng thái MST, tờ khai); không kết luận pháp lý, không ngưỡng / thuế suất / điều luật (TR-12 chặn); 14 ca._ | M0 | P1 | 70 | 1 | R1 | build | L2 |
-| 078 | `deductible-expense-check` | Checklist chi phí được trừ theo kỳ | M0 | P1 | 67 | 1 | R1 | build | L0 |
+| 078 | [`deductible-expense-check`](../skills/deductible-expense-check/README.vi.md) | Checklist chi phí được trừ theo kỳ — _L2 2026-12-10: kiểm hồ sơ từng dòng chi phí theo dieu-kien.csv do chuyên gia khai (bắt buộc Nguồn + Người xác nhận); 4 tình trạng, ngưỡng tiền mặt theo cả hóa đơn, mức tối đa theo nhóm; không điều kiện dựng sẵn, không kết luận được trừ (DE-06, DE-09, DE-10); 13 ca._ | M0 | P1 | 67 | 1 | R1 | build | L2 |
 | 079 | `tax-deadline-monitor` | Lịch nghĩa vụ thuế theo đối tượng | M2 | P3 | 62 | 1 | R1 | build | L0 |
 | 080 | `tax-inspection-preparation` | Bộ hồ sơ phục vụ kiểm tra thuế | M1 | P1 | 66 | 1 | R1 | build | L0 |
 | 103 | `marketplace-withheld-tax-check` | Đối chiếu thuế sàn khấu trừ thay người bán — _Thêm từ JTBD-005; căn cứ NĐ117/2025 cần xác minh nguồn chính thức._ | M0 | P2 | 70 | 2 | R1 | build | L0 |
