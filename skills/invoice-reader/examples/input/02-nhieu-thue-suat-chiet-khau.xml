@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Bọc trong thông điệp TDiep như file tải về hàng loạt; dữ liệu MẪU -->
+<TDiep><TTChung><MNGui>MAU</MNGui></TTChung><DLieu>
+<HDon><DLHDon Id="data"><TTChung><PBan>2.0.1</PBan><THDon>Hóa đơn giá trị gia tăng</THDon><KHMSHDon>1</KHMSHDon><KHHDon>C26TBB</KHHDon><SHDon>2045</SHDon><NLap>2026-11-12</NLap><DVTTe>VND</DVTTe><TGia>1</TGia><HTTToan>CK</HTTToan></TTChung>
+<NDHDon><NBan><Ten>Công ty CP Trà Mẫu C (DỮ LIỆU MẪU)</Ten><MST>0000000003-001</MST><DChi>Lâm Đồng</DChi></NBan><NMua><Ten>Cửa hàng Quà Tết Mẫu (DỮ LIỆU MẪU)</Ten><MST>0000000009</MST><DChi>Số 9 Phố Thử, Hà Nội</DChi><HVTNMHang>Nguyễn Văn Mẫu</HVTNMHang></NMua><DSHHDVu>
+<HHDVu><TChat>1</TChat><STT>1</STT><MHHDVu>TRA-200</MHHDVu><THHDVu>Trà ô long túi 200g</THHDVu><DVTinh>Túi</DVTinh><SLuong>40</SLuong><DGia>120000</DGia><ThTien>4800000</ThTien><TSuat>8%</TSuat></HHDVu>
+<HHDVu><TChat>1</TChat><STT>2</STT><MHHDVu>GIO-MAY</MHHDVu><THHDVu>Giỏ mây đan cỡ vừa</THHDVu><DVTinh>Cái</DVTinh><SLuong>40</SLuong><DGia>45000</DGia><ThTien>1800000</ThTien><TSuat>10%</TSuat></HHDVu>
+<HHDVu><TChat>2</TChat><STT>3</STT><THHDVu>Thiệp chúc Tết (hàng khuyến mại không thu tiền)</THHDVu><DVTinh>Cái</DVTinh><SLuong>40</SLuong><DGia>0</DGia><ThTien>0</ThTien><TSuat>8%</TSuat></HHDVu>
+<HHDVu><TChat>3</TChat><STT>4</STT><THHDVu>Chiết khấu thương mại trà ô long</THHDVu><ThTien>300000</ThTien><TSuat>8%</TSuat></HHDVu>
+</DSHHDVu><TToan><THTTLTSuat><LTSuat><TSuat>8%</TSuat><ThTien>4500000</ThTien><TThue>360000</TThue></LTSuat><LTSuat><TSuat>10%</TSuat><ThTien>1800000</ThTien><TThue>180000</TThue></LTSuat></THTTLTSuat><TgTCThue>6300000</TgTCThue><TgTThue>540000</TgTThue><TTCKTMai>300000</TTCKTMai><TgTTTBSo>6840000</TgTTTBSo><TgTTTBChu>Sáu triệu tám trăm bốn mươi nghìn đồng</TgTTTBChu></TToan></NDHDon></DLHDon>
+<MCCQT>00MAUTHU0000000000000000000000002</MCCQT></HDon></DLieu></TDiep>

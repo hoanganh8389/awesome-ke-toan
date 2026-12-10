@@ -1,0 +1,86 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "001",
+  "slug": "invoice-reader",
+  "title_vi": "Đọc hóa đơn điện tử",
+  "title_en": "Vietnamese e-invoice reader",
+  "description": "Đọc hóa đơn điện tử XML (và kết quả AI trích từ PDF/ảnh) thành bảng chuẩn, kiểm tra số học, MST, trùng lặp; không tự điền trường thiếu.",
+  "roles": [
+    "ke-toan-vien",
+    "ke-toan-truong",
+    "chu-shop",
+    "dich-vu-ke-toan"
+  ],
+  "jobs": [
+    "JTBD-030",
+    "JTBD-029"
+  ],
+  "category": "hoa-don-chung-tu",
+  "supported_modes": [
+    "M0",
+    "M1"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script (M1); không cần cho M0 chat"
+  ],
+  "tools_optional": [
+    "Docling/PaddleOCR cho PDF scan (chưa tích hợp)"
+  ],
+  "input_schema": "references/output-schema.md#input",
+  "output_schema": "references/output-schema.md",
+  "risk_level": "R1",
+  "effective_period": "Định dạng XML theo QĐ 1450/QĐ-TCT; nhận PBan 2.0.0–2.1.1 (QĐ 1306/QĐ-CT, QĐ 1233/QĐ-CT); bảng phần tử QĐ 1233 chưa đối chiếu đầy đủ",
+  "upstream_sources": [
+    "SRC-VN (QĐ 1450, QĐ 1233)",
+    "SRC-G anthropics/skills pdf/xlsx (tham khảo)"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "open-ketoan",
+      "interface": "POST /api/v1/purchase/invoices/prepare",
+      "status": "available (HTTP, chưa MCP)",
+      "use": "Bước tiếp theo M2: gửi JSON đã chuẩn hóa để chuẩn bị nhập — chưa kiểm thử tích hợp"
+    }
+  ],
+  "known_limits": [
+    "Không xác thực chữ ký số (DSCKS)",
+    "Không tra cứu trạng thái trên cổng hóa đơn điện tử",
+    "Không kiểm tra checksum MST (chưa có nguồn chính thức), chỉ kiểm tra định dạng",
+    "PDF/ảnh: phụ thuộc AI đọc; script chỉ kiểm tra số học sau khi AI trích",
+    "Chưa xác minh đủ bảng phần tử QĐ 1233/QĐ-CT; thẻ lạ bị bỏ qua, mã lý do điều chỉnh chưa đọc",
+    "Quy tắc tổng thanh toán hỗ trợ hai công thức (có/không trừ chiết khấu thương mại) và ghi công thức đã khớp"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}

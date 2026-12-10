@@ -1,0 +1,11 @@
+{
+  "_note": "Kết quả AI trích từ một hóa đơn PDF MẪU (dữ liệu tổng hợp). Trường không đọc chắc chắn để null và liệt kê trong unreadable_fields.",
+  "invoice": { "form_no": "1", "series": "C26TMM", "number": "77", "issue_date": "2026-11-18", "currency": "VND", "tax_authority_code": "00MAUTHU0000000000000000000000004" },
+  "seller": { "name": "Công ty TNHH In Ấn Mẫu B (DỮ LIỆU MẪU)", "tax_code": "0000000002", "address": "TP. Hồ Chí Minh" },
+  "buyer": { "name": "Cửa hàng Quà Tết Mẫu (DỮ LIỆU MẪU)", "tax_code": "0000000009", "address": null },
+  "lines": [
+    { "line_no": 1, "nature": 1, "item_name": "In hộp quà Tết giấy cứng", "unit": "Cái", "quantity": "200", "unit_price": "12500", "amount": "2500000", "vat_rate": "8%" }
+  ],
+  "totals": { "by_rate": [{ "rate": "8%", "taxable_amount": "2500000", "vat_amount": "200000" }], "total_before_tax": "2500000", "total_vat": "200000", "total_payable": "2700000" },
+  "unreadable_fields": ["buyer.address"]
+}

@@ -1,0 +1,29 @@
+{
+  "_note": "DỮ LIỆU MẪU. Thuế suất VAT do người dùng nhập, skill không xác định thuế suất áp dụng.",
+  "boxes": [
+    {
+      "code": "GIO-AN-KHANG", "name": "Giỏ quà An Khang", "model": "physical-kit", "target_quantity": 40,
+      "components": [
+        { "sku": "BQ-400", "qty": "1", "unit": "Hộp" },
+        { "sku": "HD-500", "qty": "1", "unit": "Hũ" },
+        { "sku": "TRA-200", "qty": "1", "unit": "Túi" },
+        { "sku": "VANG-750", "qty": "1", "unit": "Chai", "per_stock_unit": "6" },
+        { "sku": "GIO-MAY", "qty": "1", "unit": "Cái" },
+        { "sku": "THIEP", "qty": "1", "unit": "Cái" },
+        { "sku": "NO-RIB", "qty": "1", "unit": "Nơ", "per_stock_unit": "20", "waste_percent": "5" }
+      ],
+      "extra_costs": [ { "name": "Hộp in + giấy lót", "amount": "12500" }, { "name": "Công đóng gói", "amount": "20000" } ],
+      "pricing": { "target_margin_percent": "25", "vat_percent": "8", "round_to": "1000" }
+    },
+    {
+      "code": "HOP-PHU-QUY", "name": "Hộp quà Phú Quý", "model": "physical-kit", "target_quantity": 20,
+      "components": [
+        { "sku": "BQ-400", "qty": "1", "unit": "Hộp" },
+        { "sku": "MUT-TET", "qty": "1", "unit": "Hộp" }
+      ],
+      "extra_costs": [ { "name": "Túi giấy", "amount": "8000" } ],
+      "pricing": { "target_margin_percent": "30" }
+    }
+  ],
+  "plan": { "GIO-AN-KHANG": 18, "HOP-PHU-QUY": 20 }
+}

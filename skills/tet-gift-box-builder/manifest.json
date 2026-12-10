@@ -1,0 +1,91 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "033",
+  "slug": "tet-gift-box-builder",
+  "title_vi": "Lập giỏ quà Tết",
+  "title_en": "Tet gift box builder",
+  "description": "Từ danh sách tồn kho và công thức giỏ: giá vốn mỗi giỏ (quy đổi đơn vị, hao hụt), số giỏ tối đa, nút thắt, thiếu hàng cho mục tiêu, giá bán theo biên lãi, độ nhạy, kiểm tra kế hoạch nhiều loại giỏ dùng chung hàng.",
+  "roles": [
+    "chu-shop",
+    "chu-chuoi",
+    "ke-toan-kho",
+    "ke-toan-vien"
+  ],
+  "jobs": [
+    "JTBD-022"
+  ],
+  "category": "combo-bom-khuyen-mai",
+  "supported_modes": [
+    "M0",
+    "M1"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script (M1)"
+  ],
+  "tools_optional": [
+    "open-ketoan item master"
+  ],
+  "input_schema": "references/input-formats.md",
+  "output_schema": "references/output-schema.md",
+  "risk_level": "R1",
+  "effective_period": "Không phụ thuộc kỳ luật; thuế suất VAT do người dùng nhập",
+  "upstream_sources": [],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "all",
+      "interface": "BOM / chứng từ lắp ráp",
+      "status": "not-found",
+      "use": "Kết quả là kế hoạch; lắp ráp thật cần chứng từ xuất thành phần + nhập thành phẩm do kế toán cấu hình"
+    },
+    {
+      "repo": "open-ketoan",
+      "interface": "SKU kind combo",
+      "status": "partial",
+      "use": "Chỉ phân loại"
+    }
+  ],
+  "known_limits": [
+    "Giá vốn lấy từ file người dùng; không tự tính lại theo FIFO/bình quân",
+    "Biên lãi tính trên giá chưa VAT",
+    "Không xác định thuế suất VAT hay chính sách khuyến mại",
+    "Hao hụt áp lên số lượng thành phần, không áp lên chi phí thêm"
+  ],
+  "aliases": [
+    {
+      "id": "036",
+      "slug": "bundle-profit-calculator"
+    }
+  ],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}

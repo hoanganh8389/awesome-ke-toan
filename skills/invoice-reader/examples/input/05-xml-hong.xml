@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hóa đơn điện tử MẪU, dữ liệu tổng hợp, không phải hóa đơn thật -->
+<HDon><DLHDon Id="data"><TTChung><PBan>2.0.1</PBan><THDon>Hóa đơn giá trị gia tăng</THDon><KHMSHDon>1</KHMSHDon><KHHDon>C26TAA</KHHDon><SHDon>101</SHDon><NLap>2026-11-05</NLap><DVTTe>VND</DVTTe><TGia>1</TGia><HTTToan>TM/CK</HTTToan></TTChung>
+<NDHDon><NBan><Ten>Công ty TNHH Thực Phẩm Mẫu A (DỮ LIỆU MẪU)</Ten><MST>0000000001</MST><DChi>Số 1 Đường Mẫu, Hà Nội</DChi></NBan><NMua><Ten>Cửa hàng Quà Tết Mẫu (DỮ LIỆU MẪU)

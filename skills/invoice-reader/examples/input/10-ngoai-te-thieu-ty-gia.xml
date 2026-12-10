@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HDon><DLHDon Id="data"><TTChung><PBan>2.0.1</PBan><THDon>Hóa đơn giá trị gia tăng</THDon><KHMSHDon>1</KHMSHDon><KHHDon>C26TUS</KHHDon><SHDon>9</SHDon><NLap>2026-11-25</NLap><DVTTe>USD</DVTTe><HTTToan>CK</HTTToan></TTChung>
+<NDHDon><NBan><Ten>Công ty TNHH Nhập Khẩu Mẫu D (DỮ LIỆU MẪU)</Ten><MST>0000000004</MST></NBan><NMua><Ten>Cửa hàng Quà Tết Mẫu (DỮ LIỆU MẪU)</Ten><MST>0000000009</MST><DChi>Số 9 Phố Thử, Hà Nội</DChi><HVTNMHang>Nguyễn Văn Mẫu</HVTNMHang></NMua><DSHHDVu>
+<HHDVu><TChat>1</TChat><STT>1</STT><THHDVu>Rượu vang đỏ chai 750ml</THHDVu><DVTinh>Chai</DVTinh><SLuong>10</SLuong><DGia>25.50</DGia><ThTien>255.00</ThTien><TSuat>10%</TSuat></HHDVu>
+</DSHHDVu><TToan><THTTLTSuat><LTSuat><TSuat>10%</TSuat><ThTien>255.00</ThTien><TThue>25.50</TThue></LTSuat></THTTLTSuat><TgTCThue>255.00</TgTCThue><TgTThue>25.50</TgTThue><TgTTTBSo>280.50</TgTTTBSo></TToan></NDHDon></DLHDon>
+<MCCQT>00MAUTHU0000000000000000000000005</MCCQT></HDon>

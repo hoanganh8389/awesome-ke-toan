@@ -1,0 +1,92 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "052",
+  "slug": "bank-reconciliation",
+  "title_vi": "Đối soát ngân hàng",
+  "title_en": "Bank reconciliation",
+  "description": "Đối soát sao kê ngân hàng với sổ tiền gửi (TK 112): khớp theo số chứng từ, số tiền + ngày, tách 1:n/n:1; để người chọn khi mơ hồ; lập bảng đối chiếu chênh lệch. Chỉ đọc.",
+  "roles": [
+    "ke-toan-vien",
+    "ke-toan-truong",
+    "chu-shop",
+    "chu-chuoi",
+    "dich-vu-ke-toan"
+  ],
+  "jobs": [
+    "JTBD-016"
+  ],
+  "category": "tien-ngan-hang-cong-no",
+  "supported_modes": [
+    "M0",
+    "M1"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script (M1)"
+  ],
+  "tools_optional": [
+    "SePay/Casso/Tingee webhook (M2, chưa tích hợp)",
+    "open-ketoan MCP accounting.cash.balances"
+  ],
+  "input_schema": "references/input-formats.md",
+  "output_schema": "references/output-schema.md",
+  "risk_level": "R1",
+  "effective_period": "Không phụ thuộc kỳ luật",
+  "upstream_sources": [
+    "Receiptor-AI/bookkeeping-skills (tham khảo cách tổ chức)",
+    "anthropics/knowledge-work-plugins finance/reconciliation (tham khảo)"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "open-ketoan",
+      "interface": "MCP accounting.cash.balances",
+      "status": "available",
+      "use": "Đọc số dư sổ TK 112 để đối chiếu cuối kỳ — chưa kiểm thử tích hợp"
+    },
+    {
+      "repo": "all",
+      "interface": "nhập sao kê / máy khớp",
+      "status": "not-found",
+      "use": "Skill này lấp khoảng trống; đề xuất upstream sau khi có bằng chứng sử dụng"
+    }
+  ],
+  "known_limits": [
+    "Mới kiểm thử với file CSV mẫu tổng hợp; file Excel (.xlsx) cần lưu thành CSV trước",
+    "Tên cột ngân hàng nhận theo danh sách bí danh; ngân hàng khác cần khai báo mapping",
+    "Tách 1:n tối đa 4 khoản, tối đa 12 ứng viên mỗi giao dịch",
+    "Một số có một dấu chấm và 3 chữ số (vd 3.250) được hiểu là hàng nghìn với VND — ghi trong assumptions",
+    "Không tạo bút toán, không trả tiền"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}
