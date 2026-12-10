@@ -1,0 +1,298 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T160102-92f55d34",
+  "skill_id": "046",
+  "skill": "ecommerce-settlement-recon",
+  "skill_version": "0.1.0",
+  "commit": "33c901cea7e54fe80c9754cbe7e660e3a219b215",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T16:01:02.615Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "don-hang-11-2026.csv",
+      "fixture_hash": "bbcd36fea2aea0865afdfef7b2cce419364976681d3a2f55339e11c3f5451dde",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "rut-tien-11-2026.csv",
+      "fixture_hash": "986023965292fb06b4b14c030da637b6c3ef7c2e51cb4247d49734a45655d90b",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "sao-ke-chuan-0000000001.csv",
+      "fixture_hash": "37440de333bea596daea290be2b4608aeb97bf184288c315c0fffbb63aa98da8",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "shopee-thu-nhap-11-2026.csv",
+      "fixture_hash": "ad058b19977a612c4d8ff360e561f7b306b05928ffd8cac73732889458364151",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "tiktok-statement-11-2026.csv",
+      "fixture_hash": "391670c1457d7d8de46f83d516a157572fc3116764b7cdf83244b3bd2fc378f2",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "vi-san-11-2026.csv",
+      "fixture_hash": "df13e3a0c60534d1c734becb50cb396e27c0d9b56cededf7acce48015cb3c8a6",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "ES-01",
+      "title": "Mẫu: 2 kênh, 10 đơn được trả 890.300; 2 đơn chưa được trả 200.000; 3 lần rút đều thấy tiền về; 2 lỗi, 7 cảnh báo",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.09,
+      "error": null
+    },
+    {
+      "id": "ES-02",
+      "title": "Từng đơn: tiền sàn trả = doanh thu − giảm giá shop − hoàn − phí − thuế, dấu âm (Shopee) và dương (TikTok) như nhau; đơn nhiều dòng cộng lại; loại hoàn",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.24,
+      "error": null
+    },
+    {
+      "id": "ES-03",
+      "title": "Vấn đề: cột lạ không tính, đơn lệch công thức, lệch tiền với sổ, hoàn mà sổ ghi hoàn thành, hủy mà được trả, đơn sàn trả nhưng sổ không có, ví lệch, tiền về không rõ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.15,
+      "error": null
+    },
+    {
+      "id": "ES-04",
+      "title": "Phí và thuế sàn khấu trừ theo kênh × cột × tháng (lấy đúng tên cột trong báo cáo, không biểu phí dựng sẵn)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.58,
+      "error": null
+    },
+    {
+      "id": "ES-05",
+      "title": "Kênh: tổng tiền, đã rút, ví đầu + trả − rút = cuối (tính và sàn ghi), đơn chưa được trả theo kênh",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.32,
+      "error": null
+    },
+    {
+      "id": "ES-06",
+      "title": "Rút tiền ↔ sao kê: đúng 3 ngày thì khớp, 4 ngày thì không; tiền về trước ngày rút không tính; hai khoản cùng số tiền thì chọn theo mã giao dịch, không có mã thì không tự chọn",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 10.03,
+      "error": null
+    },
+    {
+      "id": "ES-07",
+      "title": "Một đơn được trả hai lần ở hai báo cáo → lỗi; khoản trừ lại (âm) không tính là trả trùng; tiền sàn trả lặp trên mọi dòng của đơn → lệch công thức kèm gợi ý",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.87,
+      "error": null
+    },
+    {
+      "id": "ES-08",
+      "title": "Dấu: cột phí có ô trống vẫn xác định đúng dấu; cột có cả âm và dương → cảnh báo, số ngược dấu là hoàn phí",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.01,
+      "error": null
+    },
+    {
+      "id": "ES-09",
+      "title": "Trạng thái đơn: \"Hoàn thành\" không phải hoàn tiền; đơn hủy / trả hàng chưa được trả thì không báo; không so tiền với khoản trừ lại; mặc định tính tới ngày muộn nhất",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.35,
+      "error": null
+    },
+    {
+      "id": "ES-10",
+      "title": "Thiếu cột / thiếu dữ liệu / tham số sai → dừng; ví và rút tiền ghi kênh không có báo cáo → cảnh báo; số không đọc được → lỗi",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.67,
+      "error": null
+    },
+    {
+      "id": "ES-11",
+      "title": "CLI: Excel 8 sheet; JSON không có BigInt; --out trong thư mục đầu vào, thiếu --san, tham số lạ, ngày sai → exit 2; không sửa đầu vào",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1193.4,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "ES-01",
+      "critical": true,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "ES-02",
+      "critical": true,
+      "name": "đơn",
+      "pass": true
+    },
+    {
+      "case": "ES-03",
+      "critical": true,
+      "name": "mã",
+      "pass": true
+    },
+    {
+      "case": "ES-03",
+      "critical": true,
+      "name": "lời",
+      "pass": true
+    },
+    {
+      "case": "ES-04",
+      "critical": true,
+      "name": "phí",
+      "pass": true
+    },
+    {
+      "case": "ES-05",
+      "critical": true,
+      "name": "kênh",
+      "pass": true
+    },
+    {
+      "case": "ES-05",
+      "critical": true,
+      "name": "khớp ngân hàng",
+      "pass": true
+    },
+    {
+      "case": "ES-06",
+      "critical": true,
+      "name": "biên",
+      "pass": true
+    },
+    {
+      "case": "ES-06",
+      "critical": true,
+      "name": "chọn theo mã",
+      "pass": true
+    },
+    {
+      "case": "ES-06",
+      "critical": true,
+      "name": "số âm",
+      "pass": true
+    },
+    {
+      "case": "ES-06",
+      "critical": true,
+      "name": "không tự chọn",
+      "pass": true
+    },
+    {
+      "case": "ES-07",
+      "critical": true,
+      "name": "trùng",
+      "pass": true
+    },
+    {
+      "case": "ES-07",
+      "critical": true,
+      "name": "lặp",
+      "pass": true
+    },
+    {
+      "case": "ES-08",
+      "critical": true,
+      "name": "trống",
+      "pass": true
+    },
+    {
+      "case": "ES-08",
+      "critical": true,
+      "name": "âm dương",
+      "pass": true
+    },
+    {
+      "case": "ES-09",
+      "critical": true,
+      "name": "vấn đề (đơn hủy bị trừ phí không phải \"hủy mà được trả\")",
+      "pass": true
+    },
+    {
+      "case": "ES-09",
+      "critical": true,
+      "name": "ngày",
+      "pass": true
+    },
+    {
+      "case": "ES-09",
+      "critical": true,
+      "name": "đơn nhiều ngày lấy ngày muộn nhất",
+      "pass": true
+    },
+    {
+      "case": "ES-10",
+      "critical": true,
+      "name": "dừng",
+      "pass": true
+    },
+    {
+      "case": "ES-10",
+      "critical": true,
+      "name": "cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "ES-11",
+      "critical": true,
+      "name": "exit",
+      "pass": true
+    },
+    {
+      "case": "ES-11",
+      "critical": true,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "ES-11",
+      "critical": true,
+      "name": "json",
+      "pass": true
+    },
+    {
+      "case": "ES-11",
+      "critical": true,
+      "name": "không sửa",
+      "pass": true
+    }
+  ],
+  "pass_count": 24,
+  "fail_count": 0,
+  "duration_ms": 1218,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Cột nhận theo tên phổ biến (references/method.md#cot), không theo file xuất thật của sàn nào; chưa thử với báo cáo thật",
+    "Chỉ đọc CSV; báo cáo .xlsx phải lưu lại dạng CSV",
+    "Cột số không nhận ra (điều chỉnh, trợ giá…) chỉ được báo, không đưa vào công thức",
+    "Không kiểm tỷ lệ thuế sàn khấu trừ, không đọc hóa đơn phí sàn, không gợi ý tài khoản hạch toán",
+    "Khớp rút tiền theo số tiền bằng nhau trong cửa sổ ngày; tiền về gộp nhiều lần rút không được khớp",
+    "Chưa phỏng vấn người dùng"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "73bd52afd8a6bee2f6e8ce71b1673098379cb4fba1c7cc534043c191496528a2"
+}
