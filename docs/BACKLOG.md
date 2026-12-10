@@ -30,7 +30,7 @@
 | 6 | 050 | `ecommerce-profit-analyzer` — Lãi thật theo SKU/kênh, doanh thu đa kênh | 80 | 2 | M0 | **L2 (2026-12-10)** — lãi SKU × kênh, phí từ file (không biểu phí), kiểm tra tiền sàn trả; 14 ca. Chưa thử file sàn thật. |
 | 7 | 066 | `cost-of-goods-check` — Kiểm tra giá vốn theo chính sách | 80 | 2 | M1 | **L2 (2026-12-10)** — tính lại giá xuất (bình quân cuối kỳ / tức thời / FIFO), ngoại lệ giá vốn; 11 ca. |
 | 8 | 068 | `month-end-close` — Khóa sổ cuối tháng: checklist, đối chiếu, vướng mắc | 77 | 2 | M2 | **L2 (2026-12-10)** — bảng trạng thái khóa sổ, ghép kết quả 5 skill, xác nhận có tên người; 12 ca. |
-| 9 | 099 | `management-dashboard-builder` — Dashboard quản trị có định nghĩa KPI | 72 | 2 | M1 |  |
+| 9 | 099 | `management-dashboard-builder` — Báo cáo quản trị có định nghĩa chỉ số | 72 | 2 | M1 | **L2 (2026-12-10)** — trang HTML tự chứa + Excel theo cửa hàng / ngày / mặt hàng; lãi gộp để trống khi thiếu giá vốn; lệch tiền theo hình thức; 15 ca |
 | 10 | 003 | `input-invoice-sync` — Đồng bộ hóa đơn mua vào (chống trùng, chạy lại an toàn) | 70 | 1 | M2 | Chặn: cần API hóa đơn được cấp quyền (MISA/Tingee…); bản đầu là nhập file tải từ cổng. |
 | 11 | 077 | `tax-risk-scanner` — Rà soát dấu hiệu thiếu/sai hồ sơ thuế | 70 | 1 | M0 |  |
 | 12 | 081 | `document-trace` — Truy vết chứng từ đầu–cuối, liên kết thiếu | 68 | 2 | M2 |  |

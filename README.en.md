@@ -22,8 +22,9 @@ An open library of **AI Skills for Vietnamese accountants and business owners**,
 | 054 | [Receivable aging](skills/receivable-aging/README.vi.md) | Tuổi nợ phải thu | [Prompt](skills/receivable-aging/PROMPT.md) · [Skill](skills/receivable-aging/SKILL.md) |
 | 066 | [Cost of goods check](skills/cost-of-goods-check/README.vi.md) | Kiểm tra giá vốn theo chính sách | [Prompt](skills/cost-of-goods-check/PROMPT.md) · [Skill](skills/cost-of-goods-check/SKILL.md) |
 | 068 | [Month-end close](skills/month-end-close/README.vi.md) | Khóa sổ cuối tháng: checklist, đối chiếu, vướng mắc | [Prompt](skills/month-end-close/PROMPT.md) · [Skill](skills/month-end-close/SKILL.md) |
+| 099 | [Management dashboard builder](skills/management-dashboard-builder/README.vi.md) | Báo cáo quản trị có định nghĩa chỉ số | [Prompt](skills/management-dashboard-builder/PROMPT.md) · [Skill](skills/management-dashboard-builder/SKILL.md) |
 
-**Tiến độ:** 11/100 skill đạt L2 · 89 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
+**Tiến độ:** 12/100 skill đạt L2 · 88 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
 <!-- akt:catalog:end -->
 
 "L2" means: synthetic sample data, golden cases with hand-computed expected results, every critical case passing, and an Evidence Ledger record. Only the **Node.js script path** is tested; use through the Claude or ChatGPT interfaces is not yet tested automatically. No accounting expert review yet (`review_pending`).

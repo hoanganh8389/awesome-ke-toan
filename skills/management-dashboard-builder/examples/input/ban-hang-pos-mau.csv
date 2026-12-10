@@ -1,0 +1,12 @@
+﻿Thời gian,Cửa hàng,Mã đơn,Mã hàng,Tên hàng,Số lượng,Doanh thu,Giá vốn,Trạng thái,Hình thức thanh toán
+01/11/2026 08:15,Cửa hàng Q1,HD001,SP01,Bánh quy bơ hộp 500g,2,240.000,120.000,Hoàn thành,Tiền mặt
+01/11/2026 08:15,Cửa hàng Q1,HD001,SP02,Trà xanh túi lọc,1,50.000,25.000,Hoàn thành,Tiền mặt
+01/11/2026 10:40,Cửa hàng Q1,HD002,SP04,Hộp quà Tết,1,250.000,150.000,Hoàn thành,Chuyển khoản
+02/11/2026 09:05,Cửa hàng Q1,HD003,SP01,Bánh quy bơ hộp 500g,1,120.000,60.000,Hoàn thành,Thẻ
+02/11/2026 15:30,Cửa hàng Q1,HD004,SP03,Kẹo dừa 500g,2,100.000,80.000,Đã hủy,Tiền mặt
+03/11/2026 11:00,Cửa hàng Q1,TH001,SP01,Bánh quy bơ hộp 500g,-1,-120.000,-60.000,Trả hàng,Tiền mặt
+03/11/2026 16:20,Cửa hàng Q1,HD005,SP02,Trà xanh túi lọc,4,200.000,100.000,Hoàn thành,Công nợ
+01/11/2026 09:30,Cửa hàng Q3,HD101,SP03,Kẹo dừa 500g,3,135.000,120.000,Hoàn thành,Tiền mặt
+02/11/2026 14:10,Cửa hàng Q3,HD102,SP04,Hộp quà Tết,2,480.000,300.000,Hoàn thành,Chuyển khoản
+02/11/2026 17:45,Cửa hàng Q3,HD103,SP05,Mứt tết hộp,1,90.000,,Hoàn thành,Tiền mặt
+03/11/2026 10:05,Cửa hàng Q3,HD104,SP03,Kẹo dừa 500g,4,140.000,160.000,Hoàn thành,Tiền mặt

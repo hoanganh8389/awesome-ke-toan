@@ -3463,7 +3463,7 @@
     {
       "id": "099",
       "slug": "management-dashboard-builder",
-      "title_vi": "Dashboard quản trị có định nghĩa KPI",
+      "title_vi": "Báo cáo quản trị có định nghĩa chỉ số",
       "title_en": "Management dashboard builder",
       "category": "setup-tu-dong-hoa",
       "supported_modes": [
@@ -3485,13 +3485,20 @@
       "retail_depth": 2,
       "risk_level": "R1",
       "decision": "build",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/management-dashboard-builder",
       "approval_required": false,
-      "integrations": [],
+      "integrations": [
+        {
+          "repo": "open-ketoan",
+          "interface": "GET /api/v1/reports/dashboard",
+          "status": "available",
+          "ref": "report.routes.ts:317"
+        }
+      ],
       "aliases": [],
-      "notes": null,
+      "notes": "L2 2026-12-10: trang HTML tự chứa + Excel; doanh thu thuần, lãi gộp (để trống khi thiếu giá vốn), trả / hủy, lệch tiền theo cửa hàng × hình thức; định nghĩa từng chỉ số; 15 ca.",
       "review_status": "review_pending"
     },
     {

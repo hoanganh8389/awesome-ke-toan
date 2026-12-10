@@ -2,7 +2,7 @@
 
 > Tệp sinh tự động từ [catalog/skills.json](../catalog/skills.json) bằng `npm run catalog` — không sửa tay.
 
-Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 89 · L1: 0 · L2: 11 · L3: 0 · L4: 0 · L5: 0
+Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 88 · L1: 0 · L2: 12 · L3: 0 · L4: 0 · L5: 0
 
 **Điểm** = Σ(trọng số × điểm tiêu chí / 5); trọng số: tần suất 20, tiết kiệm thời gian 20, kiểm soát 15, dễ dùng 15, khả thi 15, tái sử dụng 10, cộng đồng 5. Điểm là giả thuyết ưu tiên của người nghiên cứu (desk research), chưa phải dữ liệu thị trường. Chưa có phỏng vấn.
 
@@ -155,7 +155,7 @@ Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 89 · L1: 0 · L
 | 096 | `legacy-software-migration` | Chuyển đổi phần mềm cũ: mapping, đối chiếu, rollback | M3 | P3 | 55 | 1 | R3 | adapt | L0 |
 | 097 | `business-process-designer` | SOP, RACI, ngoại lệ, kiểm soát | M1 | P3 | 62 | 1 | R0 | build | L0 |
 | 098 | `role-permission-setup` | Phân quyền, phạm vi, ma trận kiểm thử | M3 | P3 | 59 | 1 | R2 | build | L0 |
-| 099 | `management-dashboard-builder` | Dashboard quản trị có định nghĩa KPI | M1 | P1 | 72 | 2 | R1 | build | L0 |
+| 099 | [`management-dashboard-builder`](../skills/management-dashboard-builder/README.vi.md) | Báo cáo quản trị có định nghĩa chỉ số — _L2 2026-12-10: trang HTML tự chứa + Excel; doanh thu thuần, lãi gộp (để trống khi thiếu giá vốn), trả / hủy, lệch tiền theo cửa hàng × hình thức; định nghĩa từng chỉ số; 15 ca._ | M1 | P1 | 72 | 2 | R1 | build | L2 |
 | 100 | `business-automation-audit` | Đánh giá cơ hội tự động hóa, ROI giả định | M1 | P3 | 58 | 1 | R0 | build | L0 |
 
 ## Đã gộp (alias, không tính vào 100)

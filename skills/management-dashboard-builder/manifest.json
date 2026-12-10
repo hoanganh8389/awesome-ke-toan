@@ -1,0 +1,83 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "099",
+  "slug": "management-dashboard-builder",
+  "title_vi": "Báo cáo quản trị có định nghĩa chỉ số",
+  "title_en": "Management dashboard builder",
+  "description": "File bán hàng POS (một hoặc nhiều cửa hàng) + file tiền về → một trang HTML tự chứa và file Excel: doanh thu thuần, số đơn, giá trị TB đơn, lãi gộp, trả hàng, đơn hủy, tiền về, lệch tiền theo cửa hàng / ngày / mặt hàng, cảnh báo theo mức; mỗi chỉ số có định nghĩa, thiếu dữ liệu thì để trống chứ không đoán. Chỉ đọc.",
+  "roles": [
+    "chu-chuoi",
+    "chu-shop",
+    "ke-toan-vien"
+  ],
+  "jobs": [
+    "JTBD-018"
+  ],
+  "category": "setup-tu-dong-hoa",
+  "supported_modes": [
+    "M1"
+  ],
+  "min_mode": "M1",
+  "tools_required": [
+    "node>=22 cho script (M1)"
+  ],
+  "tools_optional": [
+    "Trình duyệt bất kỳ để mở bao-cao-quan-tri.html (không cần mạng)"
+  ],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Không phụ thuộc văn bản pháp luật: báo cáo quản trị nội bộ, không phải báo cáo tài chính.",
+  "upstream_sources": [
+    "research/jtbd.md JTBD-018"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "open-ketoan",
+      "interface": "GET /api/v1/reports/dashboard?from&to (doanh thu, trả hàng, thuế, tiền vào theo ngày)",
+      "status": "available (đọc tại apps/api/src/phan-he/ke-toan/reports/report.routes.ts:317, commit af5305ec; route không ghi quyền AI; bản clone không ở main)",
+      "use": "Có thể thay file POS làm nguồn số theo ngày — skill chưa gọi API, chưa kiểm thử tích hợp"
+    }
+  ],
+  "known_limits": [
+    "File bán hàng là CSV một dòng tiêu đề, một dòng = một mặt hàng trong đơn",
+    "Doanh thu là số trong file POS: không tách thuế GTGT, không gồm phí sàn TMĐT (dùng #050)",
+    "Cột Giảm giá mặc định không bị trừ (coi doanh thu đã trừ giảm giá); file có giá trước giảm phải chạy với --tru-giam-gia",
+    "Hình thức thanh toán nhận theo từ khóa thông dụng; hình thức lạ được báo và không tính vào tiền phải thu ngay",
+    "Lệch tiền so theo cửa hàng × hình thức trên cả kỳ, không theo từng ngày; tiền về trễ ngày sau kỳ sẽ hiện là thiếu",
+    "Biểu đồ theo ngày hiện tối đa 16 nhãn ngày; kỳ dài nên xem bảng",
+    "Chưa thử với file xuất thật từ KiotViet, Sapo, MISA eShop, Haravan; chưa phỏng vấn người dùng"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}
