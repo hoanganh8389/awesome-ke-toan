@@ -21,7 +21,7 @@ Không dùng để kết luận hóa đơn hợp pháp hay không, để tra c�
 ## Quy trình
 1. **XML** — nếu chạy được lệnh (Claude Code, Claude có code execution):
    `node scripts/read-invoice.mjs <file-hoac-thu-muc> --out ket-qua-hoa-don`
-   Kết quả: `invoices.csv`, `lines.csv`, `issues.csv`, `result.json` (mở được bằng Excel, UTF-8).
+   Kết quả: `ket-qua.xlsx` (3 sheet: Hoa don, Dong hang, Loi — MST giữ số 0 đầu), `invoices.csv`, `lines.csv`, `issues.csv`, `result.json`. Đưa người dùng file `.xlsx`; CSV dành cho máy đọc.
 2. **PDF / ảnh** — đọc từng hóa đơn và ghi ra JSON đúng mẫu trong [references/output-schema.md](references/output-schema.md#input-ai-extraction):
    - Chép **đúng** chữ số in trên hóa đơn; trường không đọc chắc chắn để `null` và thêm tên trường vào `unreadable_fields`.
    - Không tính ra hay đoán trường thiếu (MST, ngày, số hóa đơn, thuế suất, tổng tiền).

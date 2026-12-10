@@ -22,7 +22,7 @@
 ChatGPT Skills hiện chỉ có ở gói Business/Enterprise/Edu (theo trang trợ giúp OpenAI, 2026-12-10) — người dùng Free/Plus dùng PROMPT.md.
 
 ## Kết quả nhận được
-`invoices.csv` (mỗi hóa đơn một dòng), `lines.csv` (từng dòng hàng), `issues.csv` (lỗi), `result.json` (đầy đủ). CSV có BOM UTF-8 nên Excel hiển thị đúng tiếng Việt. Ô bắt đầu bằng `= + - @` được chặn để tránh chèn công thức.
+**`ket-qua.xlsx`** — mở thẳng bằng Excel: sheet *Hoa don*, *Dong hang*, *Loi*; MST giữ nguyên số 0 đầu; không có công thức. Kèm `invoices.csv`, `lines.csv`, `issues.csv` (UTF-8 có BOM, chặn chèn công thức) và `result.json` cho máy đọc. Lưu ý: mở CSV trực tiếp bằng Excel sẽ làm mất số 0 đầu của MST — dùng file `.xlsx`.
 
 **Tự kiểm tra:** mở `issues.csv`, xử lý hết dòng `error`; chọn ngẫu nhiên 2–3 hóa đơn so với bản thể hiện.
 

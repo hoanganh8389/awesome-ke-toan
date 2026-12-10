@@ -7,6 +7,7 @@ import { join, extname, basename, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { readInvoiceXml, readExtractedJson, findDuplicates, summarize, SCHEMA } from './invoice.mjs';
 import { toCsv } from './_lib/csv.mjs';
+import { xlsx } from './_lib/xlsx.mjs';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 
@@ -53,23 +54,44 @@ export function run(files, { toleranceVnd = '1' } = {}) {
   };
 }
 
-export function writeOutputs(result, outDir) {
-  mkdirSync(outDir, { recursive: true });
+export function tables(result) {
   const inv = result.invoices;
-  writeFileSync(join(outDir, 'invoices.csv'), toCsv(inv.map((i) => ({
+  const invoiceRows = inv.map((i) => ({
     file: i.source?.file, key: i.key, form_no: i.invoice?.form_no, series: i.invoice?.series, number: i.invoice?.number,
     issue_date: i.invoice?.issue_date, seller_tax_code: i.seller?.tax_code, seller_name: i.seller?.name,
     buyer_tax_code: i.buyer?.tax_code, buyer_name: i.buyer?.name, currency: i.invoice?.currency,
     total_before_tax: i.totals?.total_before_tax, total_vat: i.totals?.total_vat, total_payable: i.totals?.total_payable,
     authority_code: i.invoice?.tax_authority_code,
     errors: i.issues.filter((x) => x.severity === 'error').length, warnings: i.issues.filter((x) => x.severity === 'warning').length,
-  }))));
-  writeFileSync(join(outDir, 'lines.csv'), toCsv(inv.flatMap((i) => i.lines.map((l) => ({ file: i.source?.file, key: i.key, ...l })))));
+  }));
+  const lineRows = inv.flatMap((i) => i.lines.map((l) => ({ file: i.source?.file, key: i.key, ...l })));
   const issues = [
     ...inv.flatMap((i) => i.issues.map((x) => ({ file: i.source?.file, key: i.key, ...x }))),
     ...result.duplicates.map((d) => ({ file: d.files.join(' | '), key: d.key, code: d.code, severity: d.severity, field: '', message: d.message })),
   ];
-  writeFileSync(join(outDir, 'issues.csv'), toCsv(issues, ['file', 'key', 'severity', 'code', 'field', 'message']));
+  return { invoiceRows, lineRows, issues };
+}
+
+const ISSUE_COLS = ['file', 'key', 'severity', 'code', 'field', 'message'];
+const MONEY = ['total_before_tax', 'total_vat', 'total_payable', 'quantity', 'unit_price', 'discount_rate', 'discount_amount', 'amount', 'errors', 'warnings'];
+
+export function workbook(result) {
+  const t = tables(result);
+  const cols = (rows) => Object.keys(rows[0] ?? {});
+  return xlsx([
+    { name: 'Hoa don', columns: cols(t.invoiceRows), rows: t.invoiceRows, numeric: MONEY },
+    { name: 'Dong hang', columns: cols(t.lineRows), rows: t.lineRows, numeric: MONEY },
+    { name: 'Loi', columns: ISSUE_COLS, rows: t.issues },
+  ]);
+}
+
+export function writeOutputs(result, outDir) {
+  mkdirSync(outDir, { recursive: true });
+  const t = tables(result);
+  writeFileSync(join(outDir, 'invoices.csv'), toCsv(t.invoiceRows));
+  writeFileSync(join(outDir, 'lines.csv'), toCsv(t.lineRows));
+  writeFileSync(join(outDir, 'issues.csv'), toCsv(t.issues, ISSUE_COLS));
+  writeFileSync(join(outDir, 'ket-qua.xlsx'), workbook(result));
   writeFileSync(join(outDir, 'result.json'), JSON.stringify(result, null, 2));
 }
 
@@ -91,7 +113,7 @@ function main(argv) {
   writeOutputs(result, out);
   const s = result.summary;
   console.log(`Đã đọc ${s.invoices} hóa đơn từ ${s.files} file: ${s.invoices_without_errors} không lỗi, ${s.invoices_with_errors} có lỗi, ${s.duplicates_exact} trùng, ${s.duplicates_suspected} nghi trùng.`);
-  console.log(`Kết quả: ${resolve(out)} (invoices.csv, lines.csv, issues.csv, result.json)`);
+  console.log(`Kết quả: ${resolve(out)} (ket-qua.xlsx, invoices.csv, lines.csv, issues.csv, result.json)`);
   return 0;
 }
 

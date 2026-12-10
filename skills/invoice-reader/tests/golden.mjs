@@ -1,7 +1,20 @@
 // Golden cases. Expected values were computed by hand from the synthetic fixtures, not copied from script output.
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { run } from '../scripts/read-invoice.mjs';
+import { run, workbook } from '../scripts/read-invoice.mjs';
+import { inflateRawSync } from 'node:zlib';
+
+// Read one entry from a ZIP buffer (test helper; local headers only).
+function unzipEntry(buf, wanted) {
+  let p = 0;
+  while (buf.readUInt32LE(p) === 0x04034b50) {
+    const csize = buf.readUInt32LE(p + 18); const nlen = buf.readUInt16LE(p + 26); const xlen = buf.readUInt16LE(p + 28);
+    const name = buf.toString('utf8', p + 30, p + 30 + nlen); const start = p + 30 + nlen + xlen;
+    if (name === wanted) return inflateRawSync(buf.subarray(start, start + csize)).toString('utf8');
+    p = start + csize;
+  }
+  return null;
+}
 import { readInvoiceXml } from '../scripts/invoice.mjs';
 
 // Synthetic invoice in the 2.1.1 message version, with an element the skill does not know (TTKhac) that must be ignored.
@@ -74,5 +87,10 @@ export const cases = [
     ['dòng TChat 5', (r) => r.lines[0].nature_label, 'hang-hoa-dac-trung'],
     ['không lỗi/cảnh báo', (r) => r.issues.filter((i) => i.severity !== 'info').length, 0],
     ['KCT không tính thuế', (r) => r.totals.total_vat, '0'],
+  ] },
+  { id: 'IR-12', title: 'Excel: MST giữ số 0 đầu (chuỗi), số tiền là số, không có công thức', critical: true, run: () => unzipEntry(workbook(run([f('01-hop-le-10pct.xml')])), 'xl/worksheets/sheet1.xml'), checks: [
+    ['MST là chuỗi', (x) => x.includes('<t xml:space="preserve">0000000001</t>'), true],
+    ['tổng là số', (x) => x.includes('<v>18150000</v>'), true],
+    ['không công thức', (x) => x.includes('<f>'), false],
   ] },
 ];

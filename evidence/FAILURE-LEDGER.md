@@ -24,3 +24,10 @@ Mỗi lỗi: triệu chứng · tái hiện · nguyên nhân · lớp bị ảnh
 - Sửa: `TChat=5` tính là hàng hóa; `TChat` lạ → `UNKNOWN_LINE_NATURE` (không cộng, cảnh báo); ghi `PBan`, báo `UNKNOWN_SPEC_VERSION` ngoài 2.0.0–2.1.1; thẻ lạ bị bỏ qua.
 - Chống tái phát: IR-11.
 - Còn mở: chưa có bảng phần tử đầy đủ của QĐ 1233 (mã lý do điều chỉnh chưa đọc). Cần XSD 2.1.1 từ nhà cung cấp hóa đơn hoặc bản gốc phụ lục.
+
+## AKT-F-004 — Mở CSV bằng Excel làm mất số 0 đầu của MST
+- Phát hiện: 2026-12-10, khi kiểm tra gói ZIP giải nén ngoài repo.
+- Triệu chứng: MST `0100…` (Hà Nội) / `0000000001` hiển thị thành `100…` / `1` khi mở `invoices.csv` trực tiếp bằng Excel; số hóa đơn và mã hàng có số 0 đầu cũng bị.
+- Nguyên nhân: Excel tự đoán kiểu số cho cột CSV. Dữ liệu CSV vẫn đúng, nhưng người dùng phổ thông sẽ thấy sai và có thể lưu đè.
+- Sửa: thêm `lib/xlsx.mjs` (không dependency) — invoice-reader ghi `ket-qua.xlsx`, mọi ô là chuỗi trừ cột tiền/số lượng; không sinh công thức. CSV giữ cho máy đọc.
+- Chống tái phát: IR-12.
