@@ -1,0 +1,283 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T164941-93546dbc",
+  "skill_id": "101",
+  "skill": "pos-shift-close",
+  "skill_version": "0.1.0",
+  "commit": "89f06e3e93b4fa0ec7f3274da5d78f14649b6239",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T16:49:41.349Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "dem-tien-28-11-2026.csv",
+      "fixture_hash": "b9038c3ac9a83e3a5ad9a13d2e4075f6166eff99df17d5df7a6441f91f68b610",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "may-the-28-11-2026.csv",
+      "fixture_hash": "6655ea9ab9a25523fdc34f4d4736335ee548d67da9b5cef11667577cd232a608",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "pos-giao-dich-28-11-2026.csv",
+      "fixture_hash": "c6497046abe54f1df857300d05a424655d28fc5cbc3822279c852bcf2c37ef16",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "sao-ke-chuan-0000000002.csv",
+      "fixture_hash": "f7c3591b99cf97d77630b6a73ae556bee9846d8a2c38d90abc8310a77de0ff72",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "SC-01",
+      "title": "Mẫu: 2 cửa hàng, 3 ca, 18 hóa đơn, tổng thu 4.135.000 chia theo nhóm phương thức; 5 lần chuyển khoản, 3 thấy tiền về; 3 lỗi, 8 cảnh báo",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.12,
+      "error": null
+    },
+    {
+      "id": "SC-02",
+      "title": "Từng ca: tiền theo nhóm (trả hàng trừ vào tiền mặt, dòng hủy không tính, hóa đơn trả hai phương thức tách đúng); tiền mặt phải có = đầu ca + tiền mặt bán + thu khác − chi khác; chênh lệch",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.24,
+      "error": null
+    },
+    {
+      "id": "SC-03",
+      "title": "Vấn đề: phương thức lạ, tổng lần trả ≠ hóa đơn, hủy mà đã nhận QR, thừa / thiếu tiền mặt (có / không lý do), nộp quỹ lệch, đếm ca không có POS, chuyển khoản không về / nhiều khoản khớp, nghi ghi sai phương thức (hai chiều), thẻ lệch máy",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.19,
+      "error": null
+    },
+    {
+      "id": "SC-04",
+      "title": "Chuyển khoản ↔ sao kê theo hóa đơn; thẻ POS ↔ máy thẻ theo cửa hàng × ngày (dòng hủy trên máy thẻ không tính)",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.18,
+      "error": null
+    },
+    {
+      "id": "SC-05",
+      "title": "Nhóm phương thức: tiền mặt / chuyển khoản / QR / thẻ / ví / phiếu quà tặng / công nợ; tên lạ là \"khác\", không bao giờ thành tiền mặt",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.15,
+      "error": null
+    },
+    {
+      "id": "SC-06",
+      "title": "Chuyển khoản ↔ sao kê: trong 1 ngày thì khớp, 2 ngày thì không, tiền về trước ngày bán không tính; hai khoản cùng số tiền chọn theo số hóa đơn; trả lại (âm) không đối chiếu; --cua-so 0; cột tiền có dấu bỏ dòng âm",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.57,
+      "error": null
+    },
+    {
+      "id": "SC-07",
+      "title": "Đếm tiền: ca cùng tên khác ngày là hai ca; thiếu tiền đầu ca tính 0; khớp thì không báo; dòng đếm trùng → lỗi; ca có tiền mặt mà không đếm → cảnh báo, ca chỉ có thẻ thì không; không có cột để lại két thì không kiểm nộp quỹ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.62,
+      "error": null
+    },
+    {
+      "id": "SC-08",
+      "title": "Nghi ghi sai phương thức chỉ khi số tiền bằng đúng chênh lệch; khoản tiền về đang nằm trong nhóm \"nhiều khoản khớp\", ngoài cửa sổ ngày hoặc đã gắn hóa đơn thì không dùng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.62,
+      "error": null
+    },
+    {
+      "id": "SC-09",
+      "title": "Thẻ: máy thẻ không có cột cửa hàng → so tổng theo ngày; dòng Void không tính; ngày chỉ có ở một bên vẫn báo",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.12,
+      "error": null
+    },
+    {
+      "id": "SC-10",
+      "title": "Thiếu cột / thiếu dữ liệu / tham số sai → dừng; ngày và số không đọc được → lỗi, dòng đó không tính",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.78,
+      "error": null
+    },
+    {
+      "id": "SC-11",
+      "title": "CLI: Excel 7 sheet; JSON không có BigInt, không vòng tham chiếu; --out trong thư mục đầu vào, thiếu --pos, tham số lạ → exit 2; chỉ có POS vẫn chạy; không sửa đầu vào",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 950.71,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "SC-01",
+      "critical": true,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "SC-02",
+      "critical": true,
+      "name": "ca",
+      "pass": true
+    },
+    {
+      "case": "SC-02",
+      "critical": true,
+      "name": "phương thức trên POS",
+      "pass": true
+    },
+    {
+      "case": "SC-03",
+      "critical": true,
+      "name": "mã",
+      "pass": true
+    },
+    {
+      "case": "SC-03",
+      "critical": true,
+      "name": "lời",
+      "pass": true
+    },
+    {
+      "case": "SC-04",
+      "critical": true,
+      "name": "chuyển khoản",
+      "pass": true
+    },
+    {
+      "case": "SC-04",
+      "critical": true,
+      "name": "thẻ",
+      "pass": true
+    },
+    {
+      "case": "SC-05",
+      "critical": true,
+      "name": "nhóm",
+      "pass": true
+    },
+    {
+      "case": "SC-06",
+      "critical": true,
+      "name": "biên",
+      "pass": true
+    },
+    {
+      "case": "SC-06",
+      "critical": true,
+      "name": "cửa sổ 0",
+      "pass": true
+    },
+    {
+      "case": "SC-06",
+      "critical": true,
+      "name": "có dấu",
+      "pass": true
+    },
+    {
+      "case": "SC-07",
+      "critical": true,
+      "name": "vấn đề",
+      "pass": true
+    },
+    {
+      "case": "SC-07",
+      "critical": true,
+      "name": "ca",
+      "pass": true
+    },
+    {
+      "case": "SC-08",
+      "critical": true,
+      "name": "không gợi ý",
+      "pass": true
+    },
+    {
+      "case": "SC-08",
+      "critical": true,
+      "name": "đã gắn hóa đơn",
+      "pass": true
+    },
+    {
+      "case": "SC-09",
+      "critical": true,
+      "name": "thẻ",
+      "pass": true
+    },
+    {
+      "case": "SC-09",
+      "critical": true,
+      "name": "vấn đề",
+      "pass": true
+    },
+    {
+      "case": "SC-10",
+      "critical": true,
+      "name": "dừng",
+      "pass": true
+    },
+    {
+      "case": "SC-10",
+      "critical": true,
+      "name": "lỗi",
+      "pass": true
+    },
+    {
+      "case": "SC-11",
+      "critical": true,
+      "name": "exit",
+      "pass": true
+    },
+    {
+      "case": "SC-11",
+      "critical": true,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "SC-11",
+      "critical": true,
+      "name": "json",
+      "pass": true
+    },
+    {
+      "case": "SC-11",
+      "critical": true,
+      "name": "không sửa",
+      "pass": true
+    }
+  ],
+  "pass_count": 23,
+  "fail_count": 0,
+  "duration_ms": 965,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Cột và tên phương thức nhận theo danh sách phổ biến (references/method.md); chưa thử với file xuất thật của phần mềm POS nào",
+    "Chuyển khoản / QR khớp theo từng lần trả trong cửa sổ ngày; file POS chỉ có tổng ca thì không khớp được từng khoản tiền về",
+    "Gợi ý ghi sai phương thức chỉ dựa trên số tiền bằng nhau; phải hỏi thu ngân",
+    "Không khớp ví điện tử; phiếu quà tặng, công nợ không có tiền về để đối chiếu",
+    "Không có ngưỡng chênh lệch cho phép; mọi chênh lệch khác 0 đều được báo",
+    "Không gợi ý bút toán",
+    "Chưa phỏng vấn người dùng"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "2b8680d7086e410db2bd44ac24ca97d12daf99e476208f975be3d35216465925"
+}
