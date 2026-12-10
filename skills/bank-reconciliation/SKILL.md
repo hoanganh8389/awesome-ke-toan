@@ -1,6 +1,6 @@
 ---
 name: bank-reconciliation
-description: Reconcile a Vietnamese bank statement (sao kê) against the company's cash-at-bank book (sổ tiền gửi, TK 112) — match by voucher number, amount and date, split 1:n / n:1, leave ambiguous pairs for a human, flag bank fees and interest not booked, check running balances and produce a reconciliation statement. Use when someone asks to đối soát / đối chiếu ngân hàng or tick a statement against the books. Read-only; never creates entries or makes payments.
+description: Reconcile a Vietnamese bank statement (sao kê) against the company's cash-at-bank book (sổ tiền gửi, TK 112) — match by voucher number, amount and date, split 1:n / n:1, leave ambiguous pairs for a human, flag bank fees and interest not booked, check running balances and produce a reconciliation statement. Use when someone asks to đối soát / đối chiếu ngân hàng or tick a statement against the books. Read-only; never creates entries or makes payments. Part of OpenSilk's awesome-ke-toan; no OpenSilk product needed.
 license: MIT
 metadata:
   catalog-id: "052"

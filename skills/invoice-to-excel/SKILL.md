@@ -1,6 +1,6 @@
 ---
 name: invoice-to-excel
-description: Turn a batch of Vietnamese e-invoices (hóa đơn điện tử XML, a .zip of them, or AI-extracted JSON) into one checked Excel register — purchase (mua vào) and sales (bán ra) split by the company's tax code (MST), totals by VAT rate, month and partner, an error list, and an optional sheet laid out like the user's own import template. Use when an accountant or shop owner has many invoice files for a period and wants a bảng kê in Excel, totals per thuế suất, or a file to import into their accounting software. Read-only; do not use to issue invoices, file tax returns or post entries.
+description: Turn a batch of Vietnamese e-invoices (XML, a .zip of them, or AI-extracted JSON) into one checked Excel register — purchases (mua vào) and sales (bán ra) split by the company's tax code (MST), totals by VAT rate, month and partner, an error list, and an optional sheet in the user's own import layout. Use when an accountant or shop owner wants a bảng kê in Excel for a period, totals per thuế suất, or a file to import into accounting software. Read-only; never issues invoices, files returns or posts entries. Part of OpenSilk's awesome-ke-toan; no OpenSilk product needed.
 license: MIT
 metadata:
   catalog-id: "004"

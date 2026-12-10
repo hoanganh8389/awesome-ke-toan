@@ -1,6 +1,6 @@
 ---
 name: sku-normalizer
-description: Clean and map product codes (mã hàng / SKU) across systems — find duplicate codes, codes that collide after normalisation, one barcode on several items, the same item created twice; then build a mapping table from each channel's codes (POS such as KiotViet or Sapo, marketplace, website) to the master catalogue of the accounting software, matched by barcode, code, normalised code or name, with unit-of-measure mismatches flagged. Use when setting up or cleaning a retail catalogue, connecting a POS or marketplace to accounting, or when reports by SKU do not add up across channels. Read-only; every automatic mapping must be approved.
+description: Clean and map product codes (mã hàng / SKU) — duplicate codes, codes colliding after normalisation, one barcode on several items, an item created twice; then map each channel's codes (POS such as KiotViet or Sapo, marketplace, website) to the accounting catalogue by barcode, code, normalised code or name, flagging unit mismatches. Use when setting up or cleaning a retail catalogue, connecting a POS or marketplace to accounting, or when SKU reports disagree across channels. Read-only; every automatic mapping needs approval. Part of OpenSilk's awesome-ke-toan; no OpenSilk product needed.
 license: MIT
 metadata:
   catalog-id: "022"

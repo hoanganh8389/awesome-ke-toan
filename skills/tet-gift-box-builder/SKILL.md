@@ -1,6 +1,6 @@
 ---
 name: tet-gift-box-builder
-description: Plan Tết gift baskets / hampers (giỏ quà Tết, hộp quà, combo quà tặng) from a stock list and box recipes — cost per box with unit conversion (thùng→chai) and waste, how many boxes current stock allows, the bottleneck item, shortages and purchase cost for a target quantity, selling price for a target margin, cost sensitivity, and a check when several boxes share stock. Use when a shop or retail chain designs gift boxes or bundles. Planning only; does not change stock, prices or books.
+description: Plan Tết gift baskets / hampers (giỏ quà Tết, hộp quà, combo quà tặng) from a stock list and box recipes — cost per box with unit conversion (thùng→chai) and waste, how many boxes current stock allows, the bottleneck item, shortages and purchase cost for a target quantity, selling price for a target margin, cost sensitivity, and a check when several boxes share stock. Use when a shop or retail chain designs gift boxes or bundles. Planning only; does not change stock, prices or books. Part of OpenSilk's awesome-ke-toan; no OpenSilk product needed.
 license: MIT
 metadata:
   catalog-id: "033"

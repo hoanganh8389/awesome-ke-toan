@@ -12,6 +12,7 @@
 - `lib/einvoice.mjs`: engine đọc hóa đơn dùng chung (chuyển từ invoice-reader, hành vi không đổi); `lib/unzip.mjs`: đọc ZIP không giải nén ra đĩa, chặn zip bomb.
 - `lib/xlsx.mjs`: ô ngày thật `dd/mm/yyyy`, độ rộng cột, phân cách hàng nghìn.
 ### Đổi
+- Description của 8 skill kết thúc bằng "Part of OpenSilk's awesome-ke-toan; no OpenSilk product needed." và ≤ 600 ký tự; `validate` kiểm tra (ADR-0006 sửa đổi, chủ duyệt 2026-12-10).
 - `parseAmount`: câu giả định cách đọc số giữ dấu âm ("-400.000" được hiểu là -400000).
 - `sync-lib` chỉ chép vào mỗi skill những lib nó import; gói ZIP không còn mã thừa.
 - Failure Ledger: AKT-F-005, AKT-F-006.

@@ -35,6 +35,7 @@ if (phases.P1 !== 20 || phases.P2 !== 30 || phases.P3 !== 50) err(`catalog: phas
 
 // 2. Skills on disk
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+export const BRAND = " Part of OpenSilk's awesome-ke-toan; no OpenSilk product needed.";
 const ALLOWED = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools']);
 for (const dir of readdirSync(join(root, 'skills'))) {
   const p = join(root, 'skills', dir);
@@ -50,6 +51,9 @@ for (const dir of readdirSync(join(root, 'skills'))) {
   if (!NAME.test(name ?? '') || name.length > 64) err(`${dir}: name không đúng chuẩn Agent Skills`);
   if (!desc || desc.length > 1024) err(`${dir}: description rỗng hoặc > 1024 ký tự (${desc.length})`);
   if (!/\bUse when\b/i.test(desc)) warn(`${dir}: description nên có "Use when"`);
+  // ADR-0006 (sửa 2026-12-10): description nêu OpenSilk để tìm được theo thương hiệu, ≤ 600 ký tự (opensilk-growth skill-brand / skill-description-long)
+  if (!desc.endsWith(BRAND.trim())) err(`${dir}: description phải kết thúc bằng "${BRAND.trim()}" (ADR-0006)`);
+  if (desc.length > 600) err(`${dir}: description ${desc.length} ký tự, tối đa 600 (danh sách skill cắt bớt câu dài)`);
   if (md.split('\n').length > 500) warn(`${dir}: SKILL.md > 500 dòng`);
   const man = JSON.parse(readFileSync(join(p, 'manifest.json'), 'utf8'));
   const c = cat.skills.find((s) => s.slug === dir);

@@ -1,6 +1,6 @@
 ---
 name: duplicate-invoice-check
-description: Find duplicate and missing Vietnamese invoices across lists — inside one list (an invoice entered twice, the same number with different amounts, two invoices for one marketplace order) and between two lists such as the tax portal's purchase-invoice list and the purchase book, reporting matched, amount differences, cancelled-but-booked, and invoices only on one side with near-match hints. Works on CSV exports or e-invoice XML / ZIP. Use when an accountant asks to check for duplicate invoices, reconcile the portal list with the books, or find invoices not yet recorded. Read-only; do not use to delete, cancel or post anything.
+description: Find duplicate and missing Vietnamese invoices — inside one list (entered twice, same number with different amounts, two invoices for one marketplace order) and between two lists such as the tax-portal purchase list and the purchase book: matched, amount differences, cancelled-but-booked, one-side-only with near-match hints. Reads CSV or e-invoice XML / ZIP. Use when asked to check for duplicate invoices or reconcile the portal list with the books. Read-only; never deletes, cancels or posts. Part of OpenSilk's awesome-ke-toan; no OpenSilk product needed.
 license: MIT
 metadata:
   catalog-id: "006"

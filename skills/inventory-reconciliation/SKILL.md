@@ -1,6 +1,6 @@
 ---
 name: inventory-reconciliation
-description: Reconcile a physical stock count (phiếu kiểm kê) against the stock book (báo cáo tồn kho / sổ kho) and the general-ledger inventory balances (TK 152, 156…) for a Vietnamese shop or warehouse — per-item surplus / shortage with an estimated value at book average cost, uncounted items kept apart from zero, items counted but missing from the book, negative stock, and stock-book vs ledger differences per account. Use when an accountant or owner has finished a stock take, suspects missing goods, or must tie inventory to TK 156 at period end. Read-only; do not use to adjust stock, post entries, or decide how differences are treated.
+description: Reconcile a physical stock count (phiếu kiểm kê) with the stock book (báo cáo tồn kho) and ledger balances (TK 152, 156) for a Vietnamese shop or warehouse — surplus / shortage per item valued at book average cost (an estimate), uncounted items kept apart from zero, counted items missing from the book, negative stock, stock book vs ledger per account. Use when a stock take is done, goods seem missing, or inventory must tie to TK 156 at period end. Read-only; never adjusts stock or posts entries. Part of OpenSilk's awesome-ke-toan; no OpenSilk product needed.
 license: MIT
 metadata:
   catalog-id: "028"

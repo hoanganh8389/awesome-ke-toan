@@ -1,6 +1,6 @@
 ---
 name: receivable-aging
-description: Build a receivable aging report (báo cáo tuổi nợ phải thu) from a Vietnamese AR ledger export (sổ chi tiết công nợ TK 131 with PS Nợ / PS Có) or a list of unpaid invoices — buckets by days past due, per customer, with collections matched to the named invoice or oldest-first, advances kept apart, and a check against the TK 131 balance. Use when an accountant or owner asks who owes money, how overdue it is, which customers to chase, or needs an aging table at period end. Read-only; do not use to write off debts, book provisions, or contact customers.
+description: Build a receivable aging report (tuổi nợ phải thu) from a Vietnamese AR ledger export (sổ chi tiết TK 131, PS Nợ / PS Có) or a list of unpaid invoices — days-past-due buckets per customer, collections matched to the named invoice or oldest-first, advances kept apart, checked against the TK 131 balance. Use when asked who owes money, how overdue it is, whom to chase, or for a period-end aging table. Read-only; never writes off debts, books provisions or contacts customers. Part of OpenSilk's awesome-ke-toan; no OpenSilk product needed.
 license: MIT
 metadata:
   catalog-id: "054"

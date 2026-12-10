@@ -48,6 +48,6 @@ Ngày 2026-12-10 · Người đọc: chủ dự án Bizcity Open · Theo spec §
 
 **Cần chuyên gia kế toán/thuế thẩm định:** quy tắc tổng thanh toán có/không trừ chiết khấu thương mại; cách hạch toán phí/lãi ngân hàng đề xuất; mô hình giỏ quà đóng sẵn vs combo ảo và chứng từ lắp ráp; mọi nội dung Country Pack.
 
-**Audit opensilk-growth cho repo này:** 91/100, 0 lỗi; cảnh báo còn lại là description skill không nhắc OpenSilk — có chủ đích (ADR-0006: skill trung lập công cụ).
+**Audit opensilk-growth cho repo này:** 91/100, 0 lỗi; cảnh báo còn lại là description skill không nhắc OpenSilk. Đã xử lý 2026-12-10: chủ duyệt gắn OpenSilk vào description (ADR-0006 sửa đổi).
 
 **17 skill P1 còn lại, theo thứ tự:** 004 invoice-to-excel · 054 receivable-aging · 006 duplicate-invoice-check · 022 sku-normalizer · 028 inventory-reconciliation · 050 ecommerce-profit-analyzer · 066 cost-of-goods-check · 068 month-end-close · 099 management-dashboard-builder · 003 input-invoice-sync · 077 tax-risk-scanner · 081 document-trace · 041 retail-pos-setup · 078 deductible-expense-check · 080 tax-inspection-preparation · 095 excel-to-erp · 011 purchase-workflow-setup. 004 và 006 dùng lại engine của invoice-reader nên nhanh nhất; 077, 078, 080 phụ thuộc Country Pack có nguồn đã thẩm định. Chi tiết: [docs/BACKLOG.md](../docs/BACKLOG.md).

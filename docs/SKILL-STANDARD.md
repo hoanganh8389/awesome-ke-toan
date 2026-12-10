@@ -5,7 +5,7 @@ Một skill là **một việc kế toán làm xong được**, không phải m�
 ## Cấu trúc thư mục
 ```
 skills/<slug>/
-├── SKILL.md         # chuẩn Agent Skills: name = tên thư mục, description ≤ 1024 ký tự, có "Use when"
+├── SKILL.md         # chuẩn Agent Skills: name = tên thư mục, description ≤ 600 ký tự, có "Use when", kết thúc bằng "Part of OpenSilk's awesome-ke-toan; no OpenSilk product needed." (ADR-0006)
 ├── manifest.json    # metadata catalog (ADR-0003)
 ├── README.vi.md     # trang cho người dùng phổ thông
 ├── PROMPT.md        # prompt dán vào chat bất kỳ (M0); bắt buộc trừ khi giải thích vì sao không khả thi

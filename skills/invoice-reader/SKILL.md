@@ -1,6 +1,6 @@
 ---
 name: invoice-reader
-description: Read Vietnamese e-invoices (hóa đơn điện tử XML, or PDF/image via AI extraction) into a standard table and check them — totals by VAT rate, tax codes (MST), duplicates, adjustment invoices, missing fields — then export CSV for Excel. Use when an accountant or shop owner gives invoice files and wants them listed, checked or turned into Excel. Read-only; do not use to issue, cancel, post or submit invoices.
+description: Read Vietnamese e-invoices (hóa đơn điện tử XML, or PDF/image via AI extraction) into a standard table and check them — totals by VAT rate, tax codes (MST), duplicates, adjustment invoices, missing fields — then export CSV for Excel. Use when an accountant or shop owner gives invoice files and wants them listed, checked or turned into Excel. Read-only; do not use to issue, cancel, post or submit invoices. Part of OpenSilk's awesome-ke-toan; no OpenSilk product needed.
 license: MIT
 metadata:
   catalog-id: "001"
