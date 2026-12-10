@@ -37,7 +37,7 @@
 | 13 | 041 | `retail-pos-setup` — Setup cửa hàng: giá, tồn, thu chi, chứng từ | 67 | 2 | M0 | **L2 (2026-12-10)** — kiểm 8 hạng mục thiết lập, so bảng giá đang dùng; hết lỗi mới lập bản dự thảo dạng `core.catalog.import`, chờ duyệt, không gọi API (R2); 14 ca. |
 | 14 | 078 | `deductible-expense-check` — Checklist chi phí được trừ theo kỳ | 67 | 1 | M0 | **L2 (2026-12-10)** — kiểm hồ sơ theo điều kiện chuyên gia khai kèm nguồn; không điều kiện dựng sẵn, không kết luận được trừ; 13 ca. |
 | 15 | 080 | `tax-inspection-preparation` — Bộ hồ sơ phục vụ kiểm tra thuế | 66 | 1 | M0 | **L2 (2026-12-10)** — đối chiếu danh mục người dùng đưa với thư mục hồ sơ: mục / kỳ thiếu, tệp rỗng / tạm / trùng, vấn đề còn mở từ skill trước, SHA-256 từng tệp; chỉ đọc; 13 ca. |
-| 16 | 095 | `excel-to-erp` — Excel → mô hình → BusinessSpec → app mẫu | 64 | 1 | M3 |  |
+| 16 | 095 | `excel-to-erp` — Excel → mô hình → BusinessSpec → app mẫu | 64 | 1 | M0 | **L2 (2026-12-10)** — đọc .xlsx / CSV → mô hình bảng, liên kết, công thức, lỗi chặn chuyển dữ liệu, `routing-plan.json` dự thảo đúng schema excel-to-anything (đã chạy thử); dừng trước bước dựng app; 13 ca. |
 | 17 | 011 | `purchase-workflow-setup` — Thiết lập quy trình mua hàng: đề nghị → duyệt → PO → nhận → hóa đơn → trả | 62 | 2 | M3 |  |
 
 **Tái sử dụng lõi đã có:** 004, 006 dùng engine invoice-reader; 051 dùng bộ đọc sao kê của bank-reconciliation; 054 có thể đọc từ open-ketoan `/api/v1/reports/aging` hoặc file.

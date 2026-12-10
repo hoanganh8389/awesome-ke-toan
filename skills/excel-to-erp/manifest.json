@@ -1,0 +1,91 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "095",
+  "slug": "excel-to-erp",
+  "title_vi": "Excel → mô hình → BusinessSpec → app mẫu",
+  "title_en": "Excel to ERP",
+  "description": "Một file .xlsx (hoặc thư mục CSV) của cửa hàng / kế toán → mô hình bảng (danh mục / chứng từ), kiểu cột, khóa, liên kết giữa sheet theo giá trị, cột công thức theo tên cột; lỗi chặn chuyển dữ liệu (mã trùng, mã mồ côi, số / ngày dạng chữ, MST sai dạng, dòng cộng); routing-plan.json dự thảo theo schema excel-to-anything; câu hỏi về giá vốn, thuế, số dư đầu, phân quyền. Chỉ đọc; không dựng ứng dụng, không chuyển dữ liệu.",
+  "roles": [
+    "chu-shop",
+    "setup-expert",
+    "ke-toan-truong"
+  ],
+  "jobs": [
+    "JTBD-040"
+  ],
+  "category": "setup-tu-dong-hoa",
+  "supported_modes": [
+    "M0"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script; bản prompt dùng được không cần cài"
+  ],
+  "tools_optional": [
+    "excel-to-anything (bước sau, người dùng tự chạy khi đã duyệt routing-plan.json)"
+  ],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R2",
+  "effective_period": "Không áp dụng quy tắc pháp lý nào; không có phương pháp giá vốn, thuế suất hay tài khoản dựng sẵn (ca EE-07).",
+  "upstream_sources": [
+    "excel-to-anything @53faae58 contracts/routing-plan.schema.json, src/handoff/split.ts",
+    "research/jtbd.md JTBD-040"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "excel-to-anything",
+      "interface": "contracts/routing-plan.schema.json (excel_to_anything_routing_plan@1); `excel-to-anything draft <file.xlsx> --routing routing-plan.json`",
+      "status": "available — đã chạy thử bằng mã nguồn @53faae58 (cli.ts) trên file mẫu: 3 tài liệu nghiệp vụ, tên bảng trùng business-context.json",
+      "use": "Skill lập routing-plan.json dự thảo; người dùng duyệt rồi tự chạy excel-to-anything"
+    },
+    {
+      "repo": "open-ketoan",
+      "interface": "core.partner.validate, mua-hang.stock.init-reconcile-preview / init-prices-preview (xem trước từ tệp); core.partner.sync, init-reconcile-import, init-prices-import, core.catalog.products-import (ghi)",
+      "status": "available qua HTTP; xem trước ai: read nhưng mcp: false; ghi ai: deny (apps/api/src/modules/partners/partner.routes.ts:224–227, 291–295; apps/api/src/phan-he/mua-hang/ton-max-routes.ts:186–218; commit af5305ec, bản clone không ở main) — OKG-025, OKG-026, OKG-017",
+      "use": "Khi ứng dụng kế toán là Open-Kế toán: sheet khách hàng / nhà cung cấp / tồn đầu có thể được xem trước rồi nạp bởi người có quyền — skill không gọi API"
+    }
+  ],
+  "known_limits": [
+    "Mỗi sheet đọc một bảng; sheet nhiều vùng chỉ phân tích vùng đầu (MULTI_REGION); excel-to-anything đặt tên bảng khác khi sheet có nhiều bảng",
+    "Đọc giá trị Excel đã lưu, không tính lại công thức; macro, Power Query, PivotTable, liên kết ngoài chỉ được báo có",
+    "Loại bảng đoán theo tên sheet / tên cột tiếng Việt; liên kết chỉ tìm tới bảng danh mục",
+    "Tên ứng dụng, cách chia và tên sự kiện là dự thảo cố định (Bán hàng / Kho và mua hàng / Kế toán); người dùng sửa trước khi duyệt",
+    "File .xls, .xlsb, .xlsm, .xlsx có mật khẩu hoặc ZIP64 chưa đọc được",
+    "Không dựng ứng dụng, không chuyển dữ liệu; chưa thử với sổ Excel thật của cửa hàng; chưa phỏng vấn người dùng"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script chỉ đọc file, không sửa, không gửi dữ liệu ra mạng, không chạy macro. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [
+      "routing-plan.json, cau-hoi.md (dự thảo chờ người dùng duyệt)"
+    ],
+    "write": []
+  },
+  "approval_required": true
+}

@@ -90,7 +90,7 @@ id,slug,phase,score,frequency,time_value,control,ease,feasibility,reuse,communit
 092,retail-chain-setup,P3,60,1,5,4,2,2,4,4,medium,2,M3,R2,build,L0
 093,ecommerce-business-setup,P3,55,1,4,3,2,3,4,3,medium,2,M3,R2,build,L0
 094,accounting-system-setup,P3,58,1,4,4,2,3,4,3,medium,1,M3,R2,build,L0
-095,excel-to-erp,P1,64,2,4,3,3,3,4,5,medium,1,M3,R2,adopt,L0
+095,excel-to-erp,P1,64,2,4,3,3,3,4,5,medium,1,M0,R2,adopt,L2
 096,legacy-software-migration,P3,55,1,4,4,2,2,4,3,medium,1,M3,R3,adapt,L0
 097,business-process-designer,P3,62,2,3,3,4,4,3,3,medium,1,M1,R0,build,L0
 098,role-permission-setup,P3,59,1,3,5,3,3,4,2,medium,1,M3,R2,build,L0

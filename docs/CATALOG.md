@@ -2,7 +2,7 @@
 
 > Tệp sinh tự động từ [catalog/skills.json](../catalog/skills.json) bằng `npm run catalog` — không sửa tay.
 
-Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 82 · L1: 0 · L2: 18 · L3: 0 · L4: 0 · L5: 0
+Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 81 · L1: 0 · L2: 19 · L3: 0 · L4: 0 · L5: 0
 
 **Điểm** = Σ(trọng số × điểm tiêu chí / 5); trọng số: tần suất 20, tiết kiệm thời gian 20, kiểm soát 15, dễ dùng 15, khả thi 15, tái sử dụng 10, cộng đồng 5. Điểm là giả thuyết ưu tiên của người nghiên cứu (desk research), chưa phải dữ liệu thị trường. Chưa có phỏng vấn.
 
@@ -151,7 +151,7 @@ Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 82 · L1: 0 · L
 | 092 | `retail-chain-setup` | Setup chuỗi: HO, kho, cửa hàng, chính sách, báo cáo hợp nhất | M3 | P3 | 60 | 2 | R2 | build | L0 |
 | 093 | `ecommerce-business-setup` | Setup doanh nghiệp TMĐT | M3 | P3 | 55 | 2 | R2 | build | L0 |
 | 094 | `accounting-system-setup` | Setup hệ thống kế toán: chế độ, số dư đầu, kiểm soát | M3 | P3 | 58 | 1 | R2 | build | L0 |
-| 095 | `excel-to-erp` | Excel → mô hình → BusinessSpec → app mẫu | M3 | P1 | 64 | 1 | R2 | adopt | L0 |
+| 095 | [`excel-to-erp`](../skills/excel-to-erp/README.vi.md) | Excel → mô hình → BusinessSpec → app mẫu — _L2 2026-12-10: đọc .xlsx (bộ đọc lib/xlsx-read.mjs, không tính lại) hoặc thư mục CSV → mô hình bảng, liên kết theo giá trị, cột công thức theo tên cột, lỗi chặn chuyển dữ liệu, routing-plan.json đúng schema excel-to-anything (đã chạy thử), câu hỏi giá vốn / thuế / phân quyền; không dựng app; 13 ca._ | M0 | P1 | 64 | 1 | R2 | adopt | L2 |
 | 096 | `legacy-software-migration` | Chuyển đổi phần mềm cũ: mapping, đối chiếu, rollback | M3 | P3 | 55 | 1 | R3 | adapt | L0 |
 | 097 | `business-process-designer` | SOP, RACI, ngoại lệ, kiểm soát | M1 | P3 | 62 | 1 | R0 | build | L0 |
 | 098 | `role-permission-setup` | Phân quyền, phạm vi, ma trận kiểm thử | M3 | P3 | 59 | 1 | R2 | build | L0 |

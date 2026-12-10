@@ -38,9 +38,10 @@ Thư viện mở các **AI Skill cho kế toán và chủ doanh nghiệp Việt 
 | 078 | [Deductible expense check](skills/deductible-expense-check/README.vi.md) | Checklist chi phí được trừ theo kỳ | [Prompt](skills/deductible-expense-check/PROMPT.md) · [Skill](skills/deductible-expense-check/SKILL.md) |
 | 080 | [Tax inspection pack](skills/tax-inspection-preparation/README.vi.md) | Bộ hồ sơ phục vụ kiểm tra thuế | [Prompt](skills/tax-inspection-preparation/PROMPT.md) · [Skill](skills/tax-inspection-preparation/SKILL.md) |
 | 081 | [Document trace](skills/document-trace/README.vi.md) | Truy vết chứng từ đầu–cuối, liên kết thiếu | [Prompt](skills/document-trace/PROMPT.md) · [Skill](skills/document-trace/SKILL.md) |
+| 095 | [Excel to ERP](skills/excel-to-erp/README.vi.md) | Excel → mô hình → BusinessSpec → app mẫu | [Prompt](skills/excel-to-erp/PROMPT.md) · [Skill](skills/excel-to-erp/SKILL.md) |
 | 099 | [Management dashboard builder](skills/management-dashboard-builder/README.vi.md) | Báo cáo quản trị có định nghĩa chỉ số | [Prompt](skills/management-dashboard-builder/PROMPT.md) · [Skill](skills/management-dashboard-builder/SKILL.md) |
 
-**Tiến độ:** 18/100 skill đạt L2 · 82 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
+**Tiến độ:** 19/100 skill đạt L2 · 81 đang ở L0 (ý tưởng đã chấm điểm). Danh mục đầy đủ: [docs/CATALOG.md](docs/CATALOG.md).
 <!-- akt:catalog:end -->
 
 "L2" nghĩa là: có dữ liệu mẫu, có ca kiểm thử với kết quả mong đợi tính tay, mọi ca quan trọng đạt, có bản ghi bằng chứng. Mới kiểm thử đường **script Node.js**; việc dùng qua giao diện Claude/ChatGPT chưa được kiểm thử tự động. Chưa có chuyên gia nghiệp vụ duyệt (`review_pending`).

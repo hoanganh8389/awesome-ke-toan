@@ -3358,9 +3358,9 @@
       "title_en": "Excel to ERP",
       "category": "setup-tu-dong-hoa",
       "supported_modes": [
-        "M3"
+        "M0"
       ],
-      "min_mode": "M3",
+      "min_mode": "M0",
       "phase": "P1",
       "score": 64,
       "scores": {
@@ -3376,20 +3376,26 @@
       "retail_depth": 1,
       "risk_level": "R2",
       "decision": "adopt",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/excel-to-erp",
       "approval_required": true,
       "integrations": [
         {
           "repo": "excel-to-anything",
-          "interface": "skill excel-to-anything + evidence schemas",
+          "interface": "routing-plan.schema.json (excel_to_anything_routing_plan@1); draft --routing",
           "status": "available",
-          "ref": "@53faae58"
+          "ref": "@53faae58 (đã chạy thử cli.ts trên file mẫu)"
+        },
+        {
+          "repo": "open-ketoan",
+          "interface": "core.partner.validate, stock init previews (đọc); partner.sync, init-*-import (ghi)",
+          "status": "available",
+          "ref": "apps/api/src/modules/partners/partner.routes.ts:224 @af5305ec; OKG-025, OKG-026"
         }
       ],
       "aliases": [],
-      "notes": null,
+      "notes": "L2 2026-12-10: đọc .xlsx (bộ đọc lib/xlsx-read.mjs, không tính lại) hoặc thư mục CSV → mô hình bảng, liên kết theo giá trị, cột công thức theo tên cột, lỗi chặn chuyển dữ liệu, routing-plan.json đúng schema excel-to-anything (đã chạy thử), câu hỏi giá vốn / thuế / phân quyền; không dựng app; 13 ca.",
       "review_status": "review_pending"
     },
     {
