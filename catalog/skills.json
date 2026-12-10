@@ -1377,9 +1377,9 @@
       "title_en": "Retail POS setup",
       "category": "ban-hang-pos-tmdt",
       "supported_modes": [
-        "M3"
+        "M0"
       ],
-      "min_mode": "M3",
+      "min_mode": "M0",
       "phase": "P1",
       "score": 67,
       "scores": {
@@ -1395,26 +1395,26 @@
       "retail_depth": 2,
       "risk_level": "R2",
       "decision": "build",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/retail-pos-setup",
       "approval_required": true,
       "integrations": [
         {
-          "repo": "open-kiot",
-          "interface": "Retail MCP (retail.sale.commit…)",
-          "status": "planned",
-          "ref": "docs/contracts/BIZCITY-RETAIL-MCP-v1.md"
+          "repo": "open-ketoan",
+          "interface": "core.catalog.import, core.payment-method.upsert (ai: deny — người nạp)",
+          "status": "available",
+          "ref": "apps/api/src/modules/catalog/catalog.routes.ts:255 @af5305ec; OKG-017"
         },
         {
-          "repo": "open-ketoan",
-          "interface": "documents/submit docType sale",
-          "status": "available",
-          "ref": "contracts/src/documents.ts"
+          "repo": "open-kiot",
+          "interface": "bizcity_retail_policy@1 (bảng giá có phiên bản)",
+          "status": "planned",
+          "ref": "docs/contracts/BIZCITY-RETAIL-POLICY-v1.md @ebe1988"
         }
       ],
       "aliases": [],
-      "notes": null,
+      "notes": "L2 2026-12-10: chế độ file + bản dự thảo — 8 hạng mục thiết lập, lỗi chặn / cảnh báo bán lẻ (mã vạch trùng, bán dưới vốn theo quy đổi, thùng đắt hơn lẻ, tiền tố trùng), so bảng giá đang dùng; hết lỗi mới lập dự thảo dạng core.catalog.import, chờ duyệt, không gọi API; 14 ca.",
       "review_status": "review_pending"
     },
     {

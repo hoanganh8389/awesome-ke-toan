@@ -36,7 +36,7 @@ id,slug,phase,score,frequency,time_value,control,ease,feasibility,reuse,communit
 038,material-consumption-check,P3,58,2,3,4,3,3,3,2,medium,0,M1,R1,build,L0
 039,assembly-disassembly-setup,P3,55,2,3,4,3,2,3,2,medium,2,M3,R2,build,L0
 040,promotion-tax-check,P3,66,3,3,4,4,3,3,3,low,2,M0,R1,build,L0
-041,retail-pos-setup,P1,67,3,4,4,2,3,4,4,medium,2,M3,R2,build,L0
+041,retail-pos-setup,P1,67,3,4,4,2,3,4,4,medium,2,M0,R2,build,L2
 042,sales-workflow-setup,P2,65,3,3,4,3,3,4,3,medium,2,M3,R2,build,L0
 043,sales-price-policy,P3,59,3,3,3,3,3,3,2,medium,2,M3,R2,build,L0
 044,shopee-order-sync,P2,66,4,4,3,3,2,3,4,low,2,M2,R1,adapt,L0

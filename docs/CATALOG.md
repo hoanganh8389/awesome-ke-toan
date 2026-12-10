@@ -2,7 +2,7 @@
 
 > Tệp sinh tự động từ [catalog/skills.json](../catalog/skills.json) bằng `npm run catalog` — không sửa tay.
 
-Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 85 · L1: 0 · L2: 15 · L3: 0 · L4: 0 · L5: 0
+Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 84 · L1: 0 · L2: 16 · L3: 0 · L4: 0 · L5: 0
 
 **Điểm** = Σ(trọng số × điểm tiêu chí / 5); trọng số: tần suất 20, tiết kiệm thời gian 20, kiểm soát 15, dễ dùng 15, khả thi 15, tái sử dụng 10, cộng đồng 5. Điểm là giả thuyết ưu tiên của người nghiên cứu (desk research), chưa phải dữ liệu thị trường. Chưa có phỏng vấn.
 
@@ -69,7 +69,7 @@ Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 85 · L1: 0 · L
 
 | ID | Skill | Việc | Mode | Phase | Điểm | Bán lẻ | Rủi ro | Quyết định | Mức |
 |---|---|---|---|---|---:|---:|---|---|---|
-| 041 | `retail-pos-setup` | Setup cửa hàng: giá, tồn, thu chi, chứng từ | M3 | P1 | 67 | 2 | R2 | build | L0 |
+| 041 | [`retail-pos-setup`](../skills/retail-pos-setup/README.vi.md) | Setup cửa hàng: giá, tồn, thu chi, chứng từ — _L2 2026-12-10: chế độ file + bản dự thảo — 8 hạng mục thiết lập, lỗi chặn / cảnh báo bán lẻ (mã vạch trùng, bán dưới vốn theo quy đổi, thùng đắt hơn lẻ, tiền tố trùng), so bảng giá đang dùng; hết lỗi mới lập dự thảo dạng core.catalog.import, chờ duyệt, không gọi API; 14 ca._ | M0 | P1 | 67 | 2 | R2 | build | L2 |
 | 042 | `sales-workflow-setup` | Đơn → giao → hóa đơn → thu tiền → ghi nhận | M3 | P2 | 65 | 2 | R2 | build | L0 |
 | 043 | `sales-price-policy` | Bảng giá bán, chiết khấu, hiệu lực | M3 | P3 | 59 | 2 | R2 | build | L0 |
 | 044 | `shopee-order-sync` | Đồng bộ đơn Shopee — _Cần tài khoản đối tác Shopee Open Platform; bản đầu dùng file xuất._ | M2 | P2 | 66 | 2 | R1 | adapt | L0 |

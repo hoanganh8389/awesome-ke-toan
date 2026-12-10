@@ -1,0 +1,10 @@
+﻿Mã hàng,Tên hàng,ĐVT,Mã vạch,Nhóm hàng,Mã thuế bán ra,Đang bán
+SP001,Sữa tươi Mẫu hộp 180ml (DỮ LIỆU MẪU),hộp,8930000000019,SUA,THUE-A,Có
+SP002,Mì gói Mẫu (DỮ LIỆU MẪU),gói,8930000000026,MI,THUE-A,Có
+SP003,Nước suối Mẫu 500ml (DỮ LIỆU MẪU),chai,8930000000033,NUOC,THUE-A,Có
+SP004,Bánh quy Mẫu (DỮ LIỆU MẪU),gói,8930000000041,BANH,,Có
+SP005,Dầu ăn Mẫu 1L (DỮ LIỆU MẪU),chai,8930000000019,DAU,THUE-A,Có
+SP002,Mì ly Mẫu (DỮ LIỆU MẪU),ly,,MI,THUE-A,Có
+SP006,Kẹo Mẫu (DỮ LIỆU MẪU),,,KEO,THUE-A,Có
+SP007,Nước ngọt Mẫu lon (DỮ LIỆU MẪU),lon,8930000000071,NUOC,THUE-A,Không
+SP008,Khăn giấy Mẫu (DỮ LIỆU MẪU),gói,8930000000088,GIAY,THUE-A,Có

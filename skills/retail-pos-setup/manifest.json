@@ -1,0 +1,94 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "041",
+  "slug": "retail-pos-setup",
+  "title_vi": "Setup cửa hàng: giá, tồn, thu chi, chứng từ",
+  "title_en": "Retail POS setup",
+  "description": "Thư mục CSV thiết lập cửa hàng (chi nhánh / kho / bảng giá áp dụng, hàng hóa, đơn vị quy đổi, bảng giá, tồn đầu, hình thức thanh toán, lý do thu chi, đánh số chứng từ) + (nếu có) bảng giá đang dùng, số dư tài khoản kho → danh mục kiểm tra 8 hạng mục, lỗi / cảnh báo kèm việc cần làm, giá trị tồn đầu theo kho, thay đổi giá; hết lỗi thì lập bản dự thảo cấu hình đúng dạng đầu vào core.catalog.import / core.payment-method.upsert của Open-Kế toán, chờ người duyệt. Không gọi API ghi nào.",
+  "roles": [
+    "chu-chuoi",
+    "ke-toan-vien",
+    "setup-expert"
+  ],
+  "jobs": [
+    "JTBD-040"
+  ],
+  "category": "ban-hang-pos-tmdt",
+  "supported_modes": [
+    "M0"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script; bản prompt dùng được không cần cài"
+  ],
+  "tools_optional": [
+    "Bảng giá đang dùng xuất từ phần mềm (để so)",
+    "Open-Kế toán: nạp bản dự thảo bằng màn hình / API (người làm)"
+  ],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R2",
+  "effective_period": "Không áp dụng quy tắc pháp lý nào: mã thuế, tài khoản do người dùng chọn; ca RP-11 chặn nhúng điều luật / thuế suất vào skill.",
+  "upstream_sources": [
+    "research/jtbd.md JTBD-040",
+    "open-ketoan apps/api/src/modules/catalog/catalog.routes.ts @af5305ec",
+    "open-kiot docs/contracts/BIZCITY-RETAIL-POLICY-v1.md @ebe1988"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "open-ketoan",
+      "interface": "core.catalog.import (POST /api/v1/catalog/import), core.payment-method.upsert, core.branch.create, core.warehouse.create, core.posting-reason.upsert",
+      "status": "available qua HTTP, ai: deny, mcp: false (catalog.routes.ts:255–266, posting-config.routes.ts:205–208, commit af5305ec; bản clone không ở main) — OKG-017…020",
+      "use": "Bản dự thảo theo dạng đầu vào các action này; người có quyền nạp. Skill không gọi, chưa kiểm thử nạp thật"
+    },
+    {
+      "repo": "open-kiot",
+      "interface": "bizcity_retail_policy@1 (bảng giá theo phiên bản draft → approved → active)",
+      "status": "planned (hợp đồng \"Đề xuất, chưa có mã\", docs/contracts/BIZCITY-RETAIL-POLICY-v1.md @ebe1988, nhánh docs/ba-vai-open-core)",
+      "use": "Cùng nguyên tắc: đổi bảng giá là bản nháp chờ duyệt, AI không có công cụ đổi giá"
+    }
+  ],
+  "known_limits": [
+    "Chỉ lập dự thảo; không gọi API / MCP ghi, không nạp, không xóa",
+    "Chưa đọc trực tiếp Excel: mỗi sheet lưu thành CSV với tên file cố định",
+    "Khuyến mại, giá theo nhóm khách, hạn mức giảm giá chưa thuộc phạm vi",
+    "Giá vốn để so bán dưới vốn chỉ lấy từ tồn đầu (bình quân theo mặt hàng, mọi kho)",
+    "Tên trường lý do thu chi trong bản dự thảo cần đối chiếu với core.posting-reason.upsert trước khi nạp",
+    "Đánh số chứng từ và tồn đầu kỳ: chưa tìm thấy cổng nạp trong Open-Kế toán, cài tay",
+    "Chưa thử nạp vào Open-Kế toán thật; chưa thử file xuất từ KiotViet / Sapo / MISA; chưa phỏng vấn người dùng"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P1",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script không gửi dữ liệu ra mạng. Khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file người dùng cung cấp"
+    ],
+    "draft": [
+      "ban-du-thao/*.json trong thư mục kết quả"
+    ],
+    "write": []
+  },
+  "approval_required": true
+}
