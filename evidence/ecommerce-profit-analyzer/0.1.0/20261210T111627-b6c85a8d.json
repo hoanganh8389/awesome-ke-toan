@@ -1,0 +1,362 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T111627-b6c85a8d",
+  "skill_id": "050",
+  "skill": "ecommerce-profit-analyzer",
+  "skill_version": "0.1.0",
+  "commit": "6123b7d883a762255024fb9486a3756c9d384ea8",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T11:16:27.118Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "shopee-thu-nhap-mau.csv",
+      "fixture_hash": "71aa922df849bfff4af0073f8013a7332c1ff97d35d3d6b30ea0948d7bd34ff8",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "tiktok-don-hang-mau.csv",
+      "fixture_hash": "dd2fe407c2a2294d8f1bf73cf762e745ac5e3ab0b39c9d2976abb8e3ed8ab48f",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "cua-hang-mau.csv",
+      "fixture_hash": "bfaf2bc5adbb1df8f17ced9c33119ed9d54f4afdd437f998414087491465b851",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "gia-von-mau.csv",
+      "fixture_hash": "79cab0b24f4d9d9ae4a9e003f8d57247cb513c421273ebb96d1d12c43ea255db",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "chi-phi-kenh-mau.csv",
+      "fixture_hash": "1b07454acea61b408f2486c66ed0ccf2cce6b156dbba0b124c2a1127473a84ae",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "EP-01",
+      "title": "Ba kênh mẫu: doanh thu thuần, phí sàn, lãi theo kênh và tổng đúng phép tính tay",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 10.47,
+      "error": null
+    },
+    {
+      "id": "EP-02",
+      "title": "Lãi từng SKU × kênh; SKU lỗ trên cả hai sàn được chỉ ra",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 4.28,
+      "error": null
+    },
+    {
+      "id": "EP-03",
+      "title": "Thiếu giá vốn: lãi để trống, không coi giá vốn là 0, kênh ghi chưa đầy đủ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 4.22,
+      "error": null
+    },
+    {
+      "id": "EP-04",
+      "title": "Hàng trả: hoàn tiền trừ doanh thu, số lượng trả không tính giá vốn; phí không hoàn vẫn tính; đơn lỗ liệt kê",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 4.59,
+      "error": null
+    },
+    {
+      "id": "EP-05",
+      "title": "Tiền sàn trả lệch doanh thu thuần − phí − thuế: cảnh báo đúng đơn, đúng số lệch; thuế sàn tách riêng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.52,
+      "error": null
+    },
+    {
+      "id": "EP-06",
+      "title": "Phí / tiền sàn trả của cả đơn lặp trên mọi dòng: mặc định cảnh báo; --phi-theo-don lấy một lần và chia theo doanh thu",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.03,
+      "error": null
+    },
+    {
+      "id": "EP-07",
+      "title": "--phi-theo-don mà các dòng cùng đơn ghi phí khác nhau: lỗi",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 0.47,
+      "error": null
+    },
+    {
+      "id": "EP-08",
+      "title": "Phân bổ làm tròn tới đồng, phần dư vào dòng cuối, tổng không đổi",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.06,
+      "error": null
+    },
+    {
+      "id": "EP-09",
+      "title": "Mã kênh khác mã chuẩn: dùng ánh xạ đã duyệt của sku-normalizer; dòng chưa duyệt không dùng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.78,
+      "error": null
+    },
+    {
+      "id": "EP-10",
+      "title": "Cột số không nhận ra: cảnh báo, không tính vào lãi; phí có cả âm và dương: số ngược dấu là hoàn phí",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.86,
+      "error": null
+    },
+    {
+      "id": "EP-11",
+      "title": "Phân bổ theo số lượng thuần (--phan-bo so-luong)",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 3.36,
+      "error": null
+    },
+    {
+      "id": "EP-12",
+      "title": "Chi phí ghi cho kênh không có file: lỗi, chưa phân bổ, tổng vẫn khớp",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 6.03,
+      "error": null
+    },
+    {
+      "id": "EP-13",
+      "title": "Thiếu file giá vốn / thiếu cột / tên kênh trùng: dừng với mã lỗi rõ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.92,
+      "error": null
+    },
+    {
+      "id": "EP-14",
+      "title": "File Excel: các sheet; mã thiếu giá vốn ghi \"chưa tính\"; lãi là ô số",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 10.06,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "EP-01",
+      "critical": true,
+      "name": "theo kênh",
+      "pass": true
+    },
+    {
+      "case": "EP-01",
+      "critical": true,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "EP-01",
+      "critical": true,
+      "name": "bất biến",
+      "pass": true
+    },
+    {
+      "case": "EP-02",
+      "critical": true,
+      "name": "Shopee SP01",
+      "pass": true
+    },
+    {
+      "case": "EP-02",
+      "critical": true,
+      "name": "Cửa hàng SP04",
+      "pass": true
+    },
+    {
+      "case": "EP-02",
+      "critical": true,
+      "name": "SKU lỗ",
+      "pass": true
+    },
+    {
+      "case": "EP-03",
+      "critical": true,
+      "name": "SP05",
+      "pass": true
+    },
+    {
+      "case": "EP-03",
+      "critical": true,
+      "name": "lỗi",
+      "pass": true
+    },
+    {
+      "case": "EP-03",
+      "critical": true,
+      "name": "tổng ghi chưa đủ",
+      "pass": true
+    },
+    {
+      "case": "EP-04",
+      "critical": true,
+      "name": "đơn lỗ",
+      "pass": true
+    },
+    {
+      "case": "EP-04",
+      "critical": true,
+      "name": "Shopee SP01 bán 3 trả 1",
+      "pass": true
+    },
+    {
+      "case": "EP-05",
+      "critical": true,
+      "name": "cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "EP-05",
+      "critical": true,
+      "name": "thuế tách riêng",
+      "pass": true
+    },
+    {
+      "case": "EP-05",
+      "critical": true,
+      "name": "phí theo cột (dấu dương ở TikTok)",
+      "pass": true
+    },
+    {
+      "case": "EP-06",
+      "critical": true,
+      "name": "mặc định",
+      "pass": true
+    },
+    {
+      "case": "EP-06",
+      "critical": true,
+      "name": "theo đơn",
+      "pass": true
+    },
+    {
+      "case": "EP-07",
+      "critical": false,
+      "name": "lỗi",
+      "pass": true
+    },
+    {
+      "case": "EP-08",
+      "critical": true,
+      "name": "33/33/34",
+      "pass": true
+    },
+    {
+      "case": "EP-09",
+      "critical": true,
+      "name": "ánh xạ",
+      "pass": true
+    },
+    {
+      "case": "EP-09",
+      "critical": true,
+      "name": "thiếu giá vốn mã chưa duyệt",
+      "pass": true
+    },
+    {
+      "case": "EP-10",
+      "critical": true,
+      "name": "lãi",
+      "pass": true
+    },
+    {
+      "case": "EP-10",
+      "critical": true,
+      "name": "cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "EP-11",
+      "critical": false,
+      "name": "Shopee SP02",
+      "pass": true
+    },
+    {
+      "case": "EP-11",
+      "critical": false,
+      "name": "tổng không đổi",
+      "pass": true
+    },
+    {
+      "case": "EP-12",
+      "critical": true,
+      "name": "chưa phân bổ",
+      "pass": true
+    },
+    {
+      "case": "EP-12",
+      "critical": true,
+      "name": "lỗi",
+      "pass": true
+    },
+    {
+      "case": "EP-12",
+      "critical": true,
+      "name": "bất biến",
+      "pass": true
+    },
+    {
+      "case": "EP-13",
+      "critical": true,
+      "name": "mã lỗi",
+      "pass": true
+    },
+    {
+      "case": "EP-14",
+      "critical": false,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "EP-14",
+      "critical": false,
+      "name": "SP05",
+      "pass": true
+    },
+    {
+      "case": "EP-14",
+      "critical": false,
+      "name": "ô số",
+      "pass": true
+    }
+  ],
+  "pass_count": 31,
+  "fail_count": 0,
+  "duration_ms": 54,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Chỉ đọc CSV (UTF-8); file Excel phải lưu thành CSV trước",
+    "Chưa kiểm thử với file xuất thật của Shopee / TikTok Shop / Lazada; tên cột dò theo danh sách bí danh, file thật có thể cần đổi tên cột",
+    "Không có biểu phí dựng sẵn: thiếu cột phí trong file thì lãi bị tính cao",
+    "Một giá vốn đơn vị cho mỗi mã trong kỳ; không tính theo lô / ngày",
+    "Hàng trả coi như nhập lại kho; hàng trả hỏng / mất không được tính",
+    "Không tách thuế GTGT; thuế sàn khấu trừ tách riêng, không trừ vào lãi",
+    "Chi phí kênh chia cho từng mã theo doanh thu hoặc số lượng — là giả định",
+    "Không đối chiếu tiền sàn về ngân hàng; không tính thuế phải nộp",
+    "Chưa phỏng vấn người dùng; JTBD từ nghiên cứu tài liệu"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "f319195a047c2030fedb13647329759dfc55769d1632ff14efa42af35ff4c382"
+}

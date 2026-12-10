@@ -1,0 +1,344 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T111627-fb3737cf",
+  "skill_id": "054",
+  "skill": "receivable-aging",
+  "skill_version": "0.1.0",
+  "commit": "6123b7d883a762255024fb9486a3756c9d384ea8",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T11:16:27.819Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "so-chi-tiet-131-mau.csv",
+      "fixture_hash": "11de28c6e6edce38674b20357859393cec7715668d11d76656a57cfe42feccb0",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "RA-01",
+      "title": "Sổ 131 mẫu: tổng theo nhóm tuổi, trả trước, công nợ ròng khớp số dư 131",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 8.73,
+      "error": null
+    },
+    {
+      "id": "RA-02",
+      "title": "FIFO: tiền thu không ghi hóa đơn trừ số dư đầu kỳ rồi hóa đơn cũ nhất; số ngày quá hạn đúng lịch",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 4.11,
+      "error": null
+    },
+    {
+      "id": "RA-03",
+      "title": "Khoản thu chỉ định hóa đơn được tôn trọng; không chỉ định thì FIFO cho kết quả khác",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.76,
+      "error": null
+    },
+    {
+      "id": "RA-04",
+      "title": "Khách trả trước: tách riêng, không bù vào nhóm tuổi",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2,
+      "error": null
+    },
+    {
+      "id": "RA-05",
+      "title": "Số dư 131 người dùng nhập lệch tổng công nợ: báo lỗi với số chênh",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.81,
+      "error": null
+    },
+    {
+      "id": "RA-06",
+      "title": "Không có hạn thanh toán: mặc định tính từ ngày hóa đơn (có cảnh báo); có --han-no thì cộng số ngày",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.36,
+      "error": null
+    },
+    {
+      "id": "RA-07",
+      "title": "Số dư đầu kỳ chưa thu hết, không có chi tiết: \"không rõ tuổi\", không tính là quá hạn",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.75,
+      "error": null
+    },
+    {
+      "id": "RA-08",
+      "title": "Dòng ngày không tồn tại (31/11): báo lỗi, loại dòng, báo cáo đánh dấu chưa đầy đủ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.64,
+      "error": null
+    },
+    {
+      "id": "RA-09",
+      "title": "File danh sách hóa đơn còn nợ (Số tiền / Đã thu), có dòng số âm",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.75,
+      "error": null
+    },
+    {
+      "id": "RA-10",
+      "title": "Thiếu ngày tính hoặc file không nhận ra: dừng với mã rõ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.11,
+      "error": null
+    },
+    {
+      "id": "RA-11",
+      "title": "PS Nợ âm (giảm giá ghi âm) được coi là giảm nợ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.75,
+      "error": null
+    },
+    {
+      "id": "RA-12",
+      "title": "Số chứng từ lặp và khoản thu chỉ định hóa đơn không có: cảnh báo, vẫn tính",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 0.63,
+      "error": null
+    },
+    {
+      "id": "RA-13",
+      "title": "File Excel: số dư âm là số, ngày là ô ngày, có sheet Theo khach",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 4.46,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "RA-01",
+      "critical": true,
+      "name": "nhóm tuổi",
+      "pass": true
+    },
+    {
+      "case": "RA-01",
+      "critical": true,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "RA-01",
+      "critical": true,
+      "name": "đối chiếu 131",
+      "pass": true
+    },
+    {
+      "case": "RA-01",
+      "critical": true,
+      "name": "bất biến",
+      "pass": true
+    },
+    {
+      "case": "RA-01",
+      "critical": true,
+      "name": "dòng sau ngày tính bị loại, dòng cộng bỏ qua",
+      "pass": true
+    },
+    {
+      "case": "RA-02",
+      "critical": true,
+      "name": "KH01",
+      "pass": true
+    },
+    {
+      "case": "RA-02",
+      "critical": true,
+      "name": "giả định FIFO được ghi",
+      "pass": true
+    },
+    {
+      "case": "RA-03",
+      "critical": true,
+      "name": "chỉ định",
+      "pass": true
+    },
+    {
+      "case": "RA-03",
+      "critical": true,
+      "name": "FIFO",
+      "pass": true
+    },
+    {
+      "case": "RA-04",
+      "critical": true,
+      "name": "KH04",
+      "pass": true
+    },
+    {
+      "case": "RA-04",
+      "critical": true,
+      "name": "thông tin",
+      "pass": true
+    },
+    {
+      "case": "RA-05",
+      "critical": true,
+      "name": "lệch",
+      "pass": true
+    },
+    {
+      "case": "RA-05",
+      "critical": true,
+      "name": "lỗi",
+      "pass": true
+    },
+    {
+      "case": "RA-06",
+      "critical": true,
+      "name": "mặc định",
+      "pass": true
+    },
+    {
+      "case": "RA-06",
+      "critical": true,
+      "name": "cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "RA-06",
+      "critical": true,
+      "name": "--han-no 30",
+      "pass": true
+    },
+    {
+      "case": "RA-06",
+      "critical": true,
+      "name": "không cảnh báo khi có hạn chung",
+      "pass": true
+    },
+    {
+      "case": "RA-07",
+      "critical": true,
+      "name": "nhóm",
+      "pass": true
+    },
+    {
+      "case": "RA-07",
+      "critical": true,
+      "name": "quá hạn",
+      "pass": true
+    },
+    {
+      "case": "RA-07",
+      "critical": true,
+      "name": "cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "RA-08",
+      "critical": true,
+      "name": "lỗi",
+      "pass": true
+    },
+    {
+      "case": "RA-08",
+      "critical": true,
+      "name": "đầy đủ",
+      "pass": true
+    },
+    {
+      "case": "RA-09",
+      "critical": true,
+      "name": "dạng",
+      "pass": true
+    },
+    {
+      "case": "RA-09",
+      "critical": true,
+      "name": "nhóm",
+      "pass": true
+    },
+    {
+      "case": "RA-09",
+      "critical": true,
+      "name": "ròng",
+      "pass": true
+    },
+    {
+      "case": "RA-10",
+      "critical": true,
+      "name": "mã",
+      "pass": true
+    },
+    {
+      "case": "RA-11",
+      "critical": true,
+      "name": "còn",
+      "pass": true
+    },
+    {
+      "case": "RA-11",
+      "critical": true,
+      "name": "bất biến",
+      "pass": true
+    },
+    {
+      "case": "RA-12",
+      "critical": false,
+      "name": "cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "RA-12",
+      "critical": false,
+      "name": "ròng",
+      "pass": true
+    },
+    {
+      "case": "RA-13",
+      "critical": true,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "RA-13",
+      "critical": true,
+      "name": "số dư âm KH04",
+      "pass": true
+    },
+    {
+      "case": "RA-13",
+      "critical": true,
+      "name": "ngày",
+      "pass": true
+    }
+  ],
+  "pass_count": 33,
+  "fail_count": 0,
+  "duration_ms": 34,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Chỉ đọc CSV (UTF-8); file Excel phải lưu thành CSV trước",
+    "Một đơn vị tiền cho cả file; không quy đổi ngoại tệ",
+    "Khoản thu không ghi hóa đơn được trừ theo FIFO — là giả định, có thể khác thực tế",
+    "Hóa đơn không có hạn và không có --han-no: tính tuổi từ ngày hóa đơn",
+    "Không tính dự phòng nợ phải thu khó đòi, không kết luận nợ khó đòi",
+    "Số dòng báo lỗi là số dòng dữ liệu trong file (dòng trống bị bỏ qua có thể làm lệch số dòng)",
+    "Chưa có JTBD riêng cho tuổi nợ trong research/jtbd.md (gắn với JTBD-037 khóa sổ); chưa phỏng vấn người dùng"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "1de996fe03b337a743ae1364055f7362db7bd103aa169c446cfeac9d14016d23"
+}
