@@ -2,7 +2,7 @@
 
 > Tệp sinh tự động từ [catalog/skills.json](../catalog/skills.json) bằng `npm run catalog` — không sửa tay.
 
-Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 80 · L1: 0 · L2: 20 · L3: 0 · L4: 0 · L5: 0
+Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 79 · L1: 0 · L2: 21 · L3: 0 · L4: 0 · L5: 0
 
 **Điểm** = Σ(trọng số × điểm tiêu chí / 5); trọng số: tần suất 20, tiết kiệm thời gian 20, kiểm soát 15, dễ dùng 15, khả thi 15, tái sử dụng 10, cộng đồng 5. Điểm là giả thuyết ưu tiên của người nghiên cứu (desk research), chưa phải dữ liệu thị trường. Chưa có phỏng vấn.
 
@@ -86,7 +86,7 @@ Cập nhật 2026-12-10 · phiên bản danh mục 0.1.0 · L0: 80 · L1: 0 · L
 
 | ID | Skill | Việc | Mode | Phase | Điểm | Bán lẻ | Rủi ro | Quyết định | Mức |
 |---|---|---|---|---|---:|---:|---|---|---|
-| 051 | `bank-statement-reader` | Chuẩn hóa sao kê ngân hàng — _Lõi đọc sao kê đã có trong bank-reconciliation (normalize)._ | M0 | P2 | 86 | 1 | R1 | build | L0 |
+| 051 | [`bank-statement-reader`](../skills/bank-statement-reader/README.vi.md) | Chuẩn hóa sao kê ngân hàng — _L2 2026-12-10: sao kê .xlsx / .csv có phần đầu ngân hàng → thông tin tài khoản, giao dịch chuẩn hóa, kiểm số dư / dòng tổng / kỳ; gộp nhiều file cùng tài khoản (bỏ trùng, báo thiếu); CSV cho bank-reconciliation; lõi tên cột + kiểm số dư chuyển ra lib/bank-statement.mjs; 14 ca._ | M0 | P2 | 86 | 1 | R1 | build | L2 |
 | 052 | [`bank-reconciliation`](../skills/bank-reconciliation/README.vi.md) | Đối soát sao kê ngân hàng với sổ tiền gửi | M0 | P1 | 91 | 2 | R1 | build | L2 |
 | 053 | `payment-auto-matching` | Ghép thanh toán – đơn – công nợ | M2 | P2 | 77 | 2 | R2 | build | L0 |
 | 054 | [`receivable-aging`](../skills/receivable-aging/README.vi.md) | Tuổi nợ phải thu — _Sổ 131 hoặc danh sách HĐ còn nợ; phân bổ chỉ định/FIFO; đối chiếu số dư 131. Dùng chung lib/vndate.mjs với bank-reconciliation._ | M0 | P1 | 86 | 1 | R1 | build | L2 |

@@ -46,7 +46,7 @@ id,slug,phase,score,frequency,time_value,control,ease,feasibility,reuse,communit
 048,sales-return-automation,P3,67,4,3,4,3,3,3,3,medium,2,M3,R2,build,L0
 049,loyalty-program-setup,P3,51,2,2,3,3,3,3,2,medium,2,M3,R2,build,L0
 050,ecommerce-profit-analyzer,P1,80,4,5,3,4,4,3,5,medium,2,M0,R1,build,L2
-051,bank-statement-reader,P2,86,5,4,3,5,5,4,3,medium,1,M0,R1,build,L0
+051,bank-statement-reader,P2,86,5,4,3,5,5,4,3,medium,1,M0,R1,build,L2
 052,bank-reconciliation,P1,91,5,5,5,4,4,4,4,medium,2,M0,R1,build,L2
 053,payment-auto-matching,P2,77,5,4,4,3,3,4,3,medium,2,M2,R2,build,L0
 054,receivable-aging,P1,86,4,4,4,5,5,4,4,medium,1,M0,R1,build,L2

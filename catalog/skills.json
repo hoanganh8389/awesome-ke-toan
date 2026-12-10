@@ -1781,13 +1781,26 @@
       "retail_depth": 1,
       "risk_level": "R1",
       "decision": "build",
-      "maturity": "L0",
-      "status": "idea",
-      "path": null,
+      "maturity": "L2",
+      "status": "tested",
+      "path": "skills/bank-statement-reader",
       "approval_required": false,
-      "integrations": [],
+      "integrations": [
+        {
+          "repo": "awesome-ke-toan",
+          "interface": "bank-reconciliation (#052) đọc sao-ke-chuan/<STK>.csv",
+          "status": "available",
+          "ref": "đã chạy thử trên mẫu (13 dòng)"
+        },
+        {
+          "repo": "open-ketoan",
+          "interface": "GET /api/v1/bank-accounts (route thường); nhận sao kê chưa có",
+          "status": "available",
+          "ref": "apps/api/src/modules/bank-accounts/bank-account.routes.ts:24 @af5305ec; OKG-030, OKG-008"
+        }
+      ],
       "aliases": [],
-      "notes": "Lõi đọc sao kê đã có trong bank-reconciliation (normalize).",
+      "notes": "L2 2026-12-10: sao kê .xlsx / .csv có phần đầu ngân hàng → thông tin tài khoản, giao dịch chuẩn hóa, kiểm số dư / dòng tổng / kỳ; gộp nhiều file cùng tài khoản (bỏ trùng, báo thiếu); CSV cho bank-reconciliation; lõi tên cột + kiểm số dư chuyển ra lib/bank-statement.mjs; 14 ca.",
       "review_status": "review_pending"
     },
     {

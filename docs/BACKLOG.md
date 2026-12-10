@@ -48,7 +48,7 @@
 
 | ID | Skill | Điểm | Bán lẻ | Mode | Rủi ro |
 |---|---|---:|---:|---|---|
-| 051 | `bank-statement-reader` | 86 | 1 | M0 | R1 |
+| 051 | `bank-statement-reader` — **L2 (2026-12-10)**: sao kê .xlsx / .csv → giao dịch chuẩn, kiểm số dư, gộp nhiều file (bỏ trùng, báo thiếu), CSV cho #052; 14 ca | 86 | 1 | M0 | R1 |
 | 046 | `ecommerce-settlement-recon` | 85 | 2 | M2 | R1 |
 | 047 | `cod-reconciliation` | 85 | 2 | M1 | R1 |
 | 101 | `pos-shift-close` | 85 | 2 | M0 | R1 |

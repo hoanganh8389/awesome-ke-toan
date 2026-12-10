@@ -1,0 +1,13 @@
+NGAN HANG MAU - DU LIEU MAU
+Account number,0000000002
+Account name,CONG TY MAU A
+Currency,USD
+Statement period: from 01/11/2026 to 30/11/2026
+Opening balance,"1,250.00"
+
+Date,Reference,Description,Debit,Credit,Balance
+03/11/2026,TT001,Incoming transfer INV-77,,"1,000.50","2,250.50"
+07/11/2026,TT002,Payment supplier X,200.25,,"2,050.25"
+25/11/2026,TT003,Bank charge,5.00,,"2,045.25"
+30/11/2026,TT004,Interest,,0.12,"2,045.37"
+Closing balance,"2,045.73"

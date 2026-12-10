@@ -1,0 +1,91 @@
+{
+  "schema": "awesome-ke-toan/skill-manifest@1",
+  "id": "051",
+  "slug": "bank-statement-reader",
+  "title_vi": "Chuẩn hóa sao kê ngân hàng",
+  "title_en": "Bank statement reader",
+  "description": "File sao kê tải từ ngân hàng (.xlsx / .csv, có phần đầu của ngân hàng và dòng tổng) → số tài khoản, chủ tài khoản, loại tiền, kỳ, số dư đầu / cuối; giao dịch chuẩn hóa (nối nội dung bị ngắt, tách tiền vào / ra, số có dấu); kiểm số dư từng dòng, đầu + vào − ra = cuối, dòng tổng, ngoài kỳ, tham chiếu lặp; gộp nhiều file cùng tài khoản (bỏ trùng kỳ chồng, báo khác nhau / thiếu giao dịch); một CSV mỗi tài khoản theo cột bank-reconciliation đọc. Chỉ đọc; không sửa sao kê, không ghi sổ, không đoán số tiền.",
+  "roles": [
+    "ke-toan-vien",
+    "ke-toan-truong",
+    "dich-vu-ke-toan",
+    "chu-shop"
+  ],
+  "jobs": [
+    "JTBD-016"
+  ],
+  "category": "tien-ngan-hang-cong-no",
+  "supported_modes": [
+    "M0"
+  ],
+  "min_mode": "M0",
+  "tools_required": [
+    "node>=22 cho script; bản prompt dùng được không cần cài"
+  ],
+  "tools_optional": [
+    "bank-reconciliation (#052) đọc sao-ke-chuan/<số tài khoản>.csv"
+  ],
+  "input_schema": "references/method.md#cot",
+  "output_schema": "references/method.md",
+  "risk_level": "R1",
+  "effective_period": "Không áp dụng quy tắc pháp lý nào; không có mẫu sao kê riêng của ngân hàng nào; không đoán số tiền mơ hồ (ca SR-13).",
+  "upstream_sources": [
+    "skills/bank-reconciliation (lib/bank-statement.mjs: tên cột phía ngân hàng, kiểm số dư — chuyển ra dùng chung, hành vi không đổi)",
+    "research/jtbd.md JTBD-016"
+  ],
+  "source_ids": [],
+  "examples": [
+    "examples/input",
+    "examples/tai-khoan.csv"
+  ],
+  "test_evidence_ids": [],
+  "integrations": [
+    {
+      "repo": "awesome-ke-toan",
+      "interface": "skills/bank-reconciliation (#052) — sao-ke-chuan/<số tài khoản>.csv là phía sao kê",
+      "status": "available — đã chạy thử: 0000000001.csv của mẫu vào reconcile-bank.mjs, đọc đủ 13 dòng, mỗi giao dịch đếm một lần",
+      "use": "Chuẩn hóa sao kê rồi đối chiếu với sổ TK 112"
+    },
+    {
+      "repo": "open-ketoan",
+      "interface": "GET /api/v1/bank-accounts (số tài khoản → TK kế toán); core.bank-account.upsert (ghi); nhận sao kê: chưa có",
+      "status": "danh sách là route thường, không phải action (không có MCP) — apps/api/src/modules/bank-accounts/bank-account.routes.ts:24–43; upsert ai: 'deny' — :53–69 @af5305ec (bản clone không ở main) — OKG-030; nhận sao kê — OKG-008",
+      "use": "Khi phần mềm là Open-Kế toán: bảng --tai-khoan có thể xuất từ danh mục tài khoản ngân hàng — skill không gọi API"
+    }
+  ],
+  "known_limits": [
+    "Bố cục nhận theo tên cột / nhãn phổ biến (references/method.md#cot), không theo mẫu riêng của ngân hàng nào; chưa thử với sao kê thật của ngân hàng",
+    "Không đọc PDF, ảnh, .xls, .xlsx có mật khẩu; mỗi sheet một bảng, sheet ẩn bỏ qua",
+    "Ngoại tệ: số có một dấu phân cách và đúng 3 chữ số sau (1,250) bị báo lỗi thay vì đoán; thiếu loại tiền thì đọc theo cách viết VND (có cảnh báo)",
+    "Bỏ trùng chỉ giữa các file khác nhau của cùng tài khoản; lặp trong một file chỉ cảnh báo",
+    "\"Gợi ý loại\" (phí ngân hàng / lãi tiền gửi) chỉ dựa trên chữ trong nội dung, không phải hạch toán",
+    "Chưa phỏng vấn người dùng"
+  ],
+  "aliases": [],
+  "version": "0.1.0",
+  "maturity": "L2",
+  "phase": "P2",
+  "author": "Bizcity Open (awesome-ke-toan maintainers)",
+  "reviewers": [],
+  "review_status": "review_pending",
+  "license": "MIT",
+  "country_scope": "VN",
+  "tested_runtimes": [
+    "node>=22 (script)"
+  ],
+  "untested_runtimes": [
+    "Claude.ai Skills (upload ZIP)",
+    "Claude Code",
+    "ChatGPT (prompt fallback)"
+  ],
+  "last_reviewed": "2026-12-10",
+  "data_handling": "Chạy cục bộ; script chỉ đọc file, không sửa, không gửi dữ liệu ra mạng. Sao kê chứa số tài khoản và giao dịch thật: khi dùng qua AI chat, file được gửi tới nhà cung cấp AI theo chính sách của nền tảng — không dùng dữ liệu thật nếu doanh nghiệp chưa cho phép.",
+  "permissions": {
+    "read": [
+      "file sao kê người dùng cung cấp"
+    ],
+    "draft": [],
+    "write": []
+  },
+  "approval_required": false
+}
