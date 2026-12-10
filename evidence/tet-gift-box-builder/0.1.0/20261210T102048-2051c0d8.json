@@ -1,0 +1,262 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T102048-2051c0d8",
+  "skill_id": "033",
+  "skill": "tet-gift-box-builder",
+  "skill_version": "0.1.0",
+  "commit": "a2d5f339c580a85bd122a8251c6c5bea36071813",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T10:20:48.531Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "ton-kho-mau.csv",
+      "fixture_hash": "b2fc8d173f49117cb4587ddcfb85536ea3bbb1eb3bffd748387851e2415cd259",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "cong-thuc-gio.json",
+      "fixture_hash": "b3dc8fff415f827e09e0b38565356656d02f990979f28fae560519611e1411ff",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "GB-01",
+      "title": "Giá vốn bộ gồm quy đổi thùng→chai, hao hụt ruy băng, chi phí đóng gói",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 9.78,
+      "error": null
+    },
+    {
+      "id": "GB-02",
+      "title": "Số bộ tối đa và nút thắt",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.14,
+      "error": null
+    },
+    {
+      "id": "GB-03",
+      "title": "Thiếu hàng cho mục tiêu 40 bộ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.8,
+      "error": null
+    },
+    {
+      "id": "GB-04",
+      "title": "Giá đề xuất theo biên 25% trên giá chưa VAT, VAT người dùng nhập 8%",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.73,
+      "error": null
+    },
+    {
+      "id": "GB-05",
+      "title": "Thiếu giá vốn: không tự điền, không đề xuất giá",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 2.04,
+      "error": null
+    },
+    {
+      "id": "GB-06",
+      "title": "Thành phần dùng chung và kiểm tra kế hoạch nhiều loại giỏ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.68,
+      "error": null
+    },
+    {
+      "id": "GB-07",
+      "title": "Kế hoạch vượt tồn bị chặn",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.63,
+      "error": null
+    },
+    {
+      "id": "GB-08",
+      "title": "Mã không có trong tồn: 0 bộ, báo lỗi",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.61,
+      "error": null
+    },
+    {
+      "id": "GB-09",
+      "title": "Combo ảo: ghi rõ không tạo mã thành phẩm",
+      "critical": false,
+      "pass": true,
+      "duration_ms": 0.54,
+      "error": null
+    },
+    {
+      "id": "GB-10",
+      "title": "Tồn âm tính như 0 và cảnh báo",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.48,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "GB-01",
+      "critical": true,
+      "name": "giá vốn",
+      "pass": true
+    },
+    {
+      "case": "GB-01",
+      "critical": true,
+      "name": "nguyên liệu",
+      "pass": true
+    },
+    {
+      "case": "GB-02",
+      "critical": true,
+      "name": "tối đa",
+      "pass": true
+    },
+    {
+      "case": "GB-02",
+      "critical": true,
+      "name": "nút thắt",
+      "pass": true
+    },
+    {
+      "case": "GB-03",
+      "critical": true,
+      "name": "thiếu",
+      "pass": true
+    },
+    {
+      "case": "GB-03",
+      "critical": true,
+      "name": "không đạt mục tiêu",
+      "pass": true
+    },
+    {
+      "case": "GB-04",
+      "critical": true,
+      "name": "giá gồm VAT",
+      "pass": true
+    },
+    {
+      "case": "GB-04",
+      "critical": true,
+      "name": "giá chưa VAT",
+      "pass": true
+    },
+    {
+      "case": "GB-04",
+      "critical": true,
+      "name": "biên thực",
+      "pass": true
+    },
+    {
+      "case": "GB-04",
+      "critical": true,
+      "name": "độ nhạy +10%",
+      "pass": true
+    },
+    {
+      "case": "GB-05",
+      "critical": true,
+      "name": "lỗi",
+      "pass": true
+    },
+    {
+      "case": "GB-05",
+      "critical": true,
+      "name": "không giá vốn",
+      "pass": true
+    },
+    {
+      "case": "GB-05",
+      "critical": true,
+      "name": "không giá",
+      "pass": true
+    },
+    {
+      "case": "GB-06",
+      "critical": true,
+      "name": "dùng chung",
+      "pass": true
+    },
+    {
+      "case": "GB-06",
+      "critical": true,
+      "name": "kế hoạch khả thi",
+      "pass": true
+    },
+    {
+      "case": "GB-06",
+      "critical": true,
+      "name": "bánh quy cần 38",
+      "pass": true
+    },
+    {
+      "case": "GB-07",
+      "critical": true,
+      "name": "không khả thi",
+      "pass": true
+    },
+    {
+      "case": "GB-08",
+      "critical": true,
+      "name": "0 bộ",
+      "pass": true
+    },
+    {
+      "case": "GB-08",
+      "critical": true,
+      "name": "lỗi",
+      "pass": true
+    },
+    {
+      "case": "GB-09",
+      "critical": false,
+      "name": "mô hình",
+      "pass": true
+    },
+    {
+      "case": "GB-09",
+      "critical": false,
+      "name": "tối đa 50",
+      "pass": true
+    },
+    {
+      "case": "GB-10",
+      "critical": true,
+      "name": "cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "GB-10",
+      "critical": true,
+      "name": "0 bộ",
+      "pass": true
+    }
+  ],
+  "pass_count": 23,
+  "fail_count": 0,
+  "duration_ms": 24,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Giá vốn lấy từ file người dùng; không tự tính lại theo FIFO/bình quân",
+    "Biên lãi tính trên giá chưa VAT",
+    "Không xác định thuế suất VAT hay chính sách khuyến mại",
+    "Hao hụt áp lên số lượng thành phần, không áp lên chi phí thêm"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "910e720e071991ad30ef4d4ce6530d2ff74eee0240081d940f8578f8e25a9fb9"
+}
