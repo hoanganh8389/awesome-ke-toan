@@ -1,0 +1,307 @@
+{
+  "schema": "awesome-ke-toan/evidence@1",
+  "run_id": "20261210T161534-cb47db41",
+  "skill_id": "047",
+  "skill": "cod-reconciliation",
+  "skill_version": "0.1.0",
+  "commit": "4373f0843d2f9d47ca07ec8ce8212e3718419686",
+  "worktree_dirty": false,
+  "timestamp": "2026-12-10T16:15:34.138Z",
+  "runtime": "node v24.15.0 win32",
+  "model": "none — deterministic script path; the AI-assisted path (PDF/ảnh, prompt fallback) is not covered by this record",
+  "command": "npm run evidence",
+  "fixtures": [
+    {
+      "fixture_id": "don-cod-11-2026.csv",
+      "fixture_hash": "b19988fd6aec4fba9baff2239564fff5b3ebbe4e3e9e453ba07a478623f4c9a8",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "ghn-doi-soat-11-2026.csv",
+      "fixture_hash": "8d989d04d2b7e2b178d482173dc68bfc4ceefd9ca5ec17a94941a9e3d798498d",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "ghtk-doi-soat-11-2026.csv",
+      "fixture_hash": "60ca6e012904c0a8ca6f39f9f64f3eecefe3588bc96e03b745a4a16cd048b8b0",
+      "synthetic": true
+    },
+    {
+      "fixture_id": "sao-ke-chuan-0000000001.csv",
+      "fixture_hash": "cfc293a8e86f2f168a31cec4eb0a6403b05a84191af809429a812d48bbfff938",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "CD-01",
+      "title": "Mẫu: 2 hãng, 13 vận đơn, thu hộ 2.110.000, thực nhận 1.858.300; 5 phiên, 3 phiên thấy tiền về; 1 đơn đã giao chưa đối soát 220.000; 4 lỗi, 8 cảnh báo",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.11,
+      "error": null
+    },
+    {
+      "id": "CD-02",
+      "title": "Từng vận đơn: thực nhận = thu hộ + bồi thường − phí − thuế, phí ghi dương (GHN) và âm (GHTK) như nhau; nhóm trạng thái; phí hoàn tách riêng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.14,
+      "error": null
+    },
+    {
+      "id": "CD-03",
+      "title": "Vấn đề: phí hoàn trên đơn đã giao, thực nhận lệch, thất lạc chưa bồi thường, hoàn mà vẫn thu hộ, đối soát trùng, thu thiếu, đã giao chưa đối soát, lệch trạng thái, đơn lạ, phiên không rõ / chưa về, tiền về không rõ",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.08,
+      "error": null
+    },
+    {
+      "id": "CD-04",
+      "title": "Theo hãng: thu hộ, phí, thuế, bồi thường, thực nhận, đã về / chưa thấy về, còn ở hãng; phiên ↔ sao kê; phí theo hãng × cột × tháng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.13,
+      "error": null
+    },
+    {
+      "id": "CD-05",
+      "title": "Phiên ↔ sao kê: đúng 3 ngày thì khớp, 4 ngày thì không, tiền về trước ngày phiên không tính; nhiều khoản cùng số tiền chọn theo mã phiên / tên hãng, không có thì không tự chọn; phiên âm, phiên không ngày; cột tiền có dấu bỏ dòng âm",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 3.5,
+      "error": null
+    },
+    {
+      "id": "CD-06",
+      "title": "Một vận đơn có tiền thu hộ ở hai phiên → lỗi trùng; phí trừ thêm (thu hộ 0) ở phiên sau không tính là trùng; nhiều dòng cùng vận đơn trong một phiên được cộng",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.03,
+      "error": null
+    },
+    {
+      "id": "CD-07",
+      "title": "Dấu: ô phí trống vẫn xác định dấu; cột có cả âm và dương → cảnh báo, số ngược dấu là hoàn phí; cột \"Thuế\" trừ riêng; cột số không nhận ra → cảnh báo, không tính",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.67,
+      "error": null
+    },
+    {
+      "id": "CD-08",
+      "title": "Trạng thái: \"Hoàn thành\" là đã giao, \"Giao thất bại - chuyển hoàn\" là hoàn; phí hoàn chỉ cảnh báo khi đơn đã giao; hủy mà thu hộ; thất lạc có bồi thường thì không báo",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.66,
+      "error": null
+    },
+    {
+      "id": "CD-09",
+      "title": "Sổ của shop: khớp theo mã đơn khi thiếu mã vận đơn; thu thừa; sổ ghi hoàn mà hãng ghi đã giao; hủy / hoàn / thu hộ 0 / trống chưa đối soát thì không báo; thất lạc chưa đối soát → đòi bồi thường; số ngày tính tới --den-ngay; thiếu cột Hãng thì lấy hãng duy nhất",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 0.95,
+      "error": null
+    },
+    {
+      "id": "CD-10",
+      "title": "Thiếu cột / thiếu dữ liệu / tham số sai → dừng; ngày và số không đọc được → lỗi",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 1.37,
+      "error": null
+    },
+    {
+      "id": "CD-11",
+      "title": "CLI: Excel 8 sheet; JSON không có BigInt, không vòng tham chiếu; --out trong thư mục đầu vào, thiếu --hang, tham số lạ, ngày sai → exit 2; tên hãng lấy từ tên file; không sửa đầu vào",
+      "critical": true,
+      "pass": true,
+      "duration_ms": 709.3,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "CD-01",
+      "critical": true,
+      "name": "tổng",
+      "pass": true
+    },
+    {
+      "case": "CD-01",
+      "critical": true,
+      "name": "tính tới ngày muộn nhất",
+      "pass": true
+    },
+    {
+      "case": "CD-02",
+      "critical": true,
+      "name": "vận đơn",
+      "pass": true
+    },
+    {
+      "case": "CD-03",
+      "critical": true,
+      "name": "mã",
+      "pass": true
+    },
+    {
+      "case": "CD-03",
+      "critical": true,
+      "name": "lời",
+      "pass": true
+    },
+    {
+      "case": "CD-04",
+      "critical": true,
+      "name": "hãng",
+      "pass": true
+    },
+    {
+      "case": "CD-04",
+      "critical": true,
+      "name": "phiên",
+      "pass": true
+    },
+    {
+      "case": "CD-04",
+      "critical": true,
+      "name": "phí",
+      "pass": true
+    },
+    {
+      "case": "CD-05",
+      "critical": true,
+      "name": "biên",
+      "pass": true
+    },
+    {
+      "case": "CD-05",
+      "critical": true,
+      "name": "chọn theo mã phiên / tên hãng",
+      "pass": true
+    },
+    {
+      "case": "CD-05",
+      "critical": true,
+      "name": "không tự chọn",
+      "pass": true
+    },
+    {
+      "case": "CD-05",
+      "critical": true,
+      "name": "âm / bằng 0 / không ngày / có dấu",
+      "pass": true
+    },
+    {
+      "case": "CD-06",
+      "critical": true,
+      "name": "trùng",
+      "pass": true
+    },
+    {
+      "case": "CD-06",
+      "critical": true,
+      "name": "cộng dòng, ngày muộn nhất",
+      "pass": true
+    },
+    {
+      "case": "CD-07",
+      "critical": true,
+      "name": "phí / thuế",
+      "pass": true
+    },
+    {
+      "case": "CD-07",
+      "critical": true,
+      "name": "cảnh báo",
+      "pass": true
+    },
+    {
+      "case": "CD-08",
+      "critical": true,
+      "name": "nhóm",
+      "pass": true
+    },
+    {
+      "case": "CD-08",
+      "critical": true,
+      "name": "vấn đề",
+      "pass": true
+    },
+    {
+      "case": "CD-09",
+      "critical": true,
+      "name": "vấn đề",
+      "pass": true
+    },
+    {
+      "case": "CD-09",
+      "critical": true,
+      "name": "lời",
+      "pass": true
+    },
+    {
+      "case": "CD-09",
+      "critical": true,
+      "name": "còn ở hãng",
+      "pass": true
+    },
+    {
+      "case": "CD-10",
+      "critical": true,
+      "name": "dừng",
+      "pass": true
+    },
+    {
+      "case": "CD-10",
+      "critical": true,
+      "name": "lỗi",
+      "pass": true
+    },
+    {
+      "case": "CD-11",
+      "critical": true,
+      "name": "exit",
+      "pass": true
+    },
+    {
+      "case": "CD-11",
+      "critical": true,
+      "name": "sheet",
+      "pass": true
+    },
+    {
+      "case": "CD-11",
+      "critical": true,
+      "name": "json",
+      "pass": true
+    },
+    {
+      "case": "CD-11",
+      "critical": true,
+      "name": "không sửa",
+      "pass": true
+    }
+  ],
+  "pass_count": 27,
+  "fail_count": 0,
+  "duration_ms": 718,
+  "token_usage_if_available": null,
+  "manual_baseline_if_measured": null,
+  "risk": "R1",
+  "review_status": "review_pending",
+  "limitations": [
+    "Cột nhận theo tên phổ biến (references/method.md#cot), không theo file xuất thật của hãng nào; chưa thử với bảng đối soát thật",
+    "Chỉ đọc CSV; bảng .xlsx phải lưu lại dạng CSV",
+    "Trạng thái đọc theo chữ (references/method.md); chữ lạ được xếp \"đang giao / khác\"",
+    "Khớp tiền về theo số tiền bằng nhau của cả phiên trong cửa sổ ngày; hãng gộp nhiều phiên vào một lần chuyển thì không khớp",
+    "Cột số không nhận ra chỉ được báo, không đưa vào công thức",
+    "Không đọc hóa đơn phí của hãng, không theo dõi hàng hoàn về kho (JTBD-014), không gợi ý bút toán (JTBD-013)",
+    "Chưa phỏng vấn người dùng"
+  ],
+  "failure_refs": [],
+  "artifact_hash": "1515ab75a3d738b103bf737f99546b4cd85ad7734fd77f3215621c32513bb4a2"
+}
