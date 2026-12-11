@@ -1,8 +1,8 @@
 # Lộ trình
 
-Mốc thời gian là **ước lượng kế hoạch**, không phải cam kết. Chỉ skill đạt gate mới được tính và được truyền thông. Chi tiết từng skill: [docs/BACKLOG.md](docs/BACKLOG.md).
+Mốc thời gian là **ước lượng kế hoạch**, không phải cam kết. Chỉ skill đạt gate mới được tính và được truyền thông. Chi tiết từng skill: [docs/BACKLOG.md](docs/BACKLOG.md). Việc tồn và cách làm tiếp: [docs/VIEC-TON.md](docs/VIEC-TON.md).
 
-| Phase | Tham chiếu | Sản phẩm | Gate | Trạng thái 2026-12-10 |
+| Phase | Tham chiếu | Sản phẩm | Gate | Trạng thái 2026-12-11 |
 |---|---|---|---|---|
 | P0 Nghiên cứu & nền móng | tuần 1–2 | Khung repo, nguồn, JTBD, 100 ID, chuẩn, CI, 3 skill dọc | 3 skill L2; nguồn có trạng thái; đủ 100 ID | **Đạt** — repo công khai; ADR-0004, ADR-0005 đã duyệt |
 | P1 Giá trị đầu tiên — v0.1 | tuần 3–5 | 20 skill (gồm 3 skill dọc), pack Accounting Starter + Retail Accounting, ZIP/prompt, 5 demo | 20 skill L2; mode thực tế minh bạch; ca critical đạt | 20/20 |
