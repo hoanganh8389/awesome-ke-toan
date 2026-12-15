@@ -83,9 +83,9 @@ npm run packs      # đóng gói ZIP cho Claude + SHA256SUMS
 Node.js ≥ 22, không dependency. [Tiêu chuẩn skill](docs/SKILL-STANDARD.md) · [AGENTS.md](AGENTS.md)
 
 <!-- opensilk:campaign:start -->
-<p align="center"><a href="https://github.com/hoanganh8389/open-silk"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.vi.svg" alt="BỎ SAAS NGAY. 10 phút. 90% đã làm sẵn. Nếu bạn muốn. Xây để sở hữu. Nhanh nhờ dùng lại. Tin nhờ bằng chứng." width="720"></a></p>
+<p align="center"><a href="https://github.com/hoanganh8389/open-silk"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.vi.svg" alt="BỎ SAAS NGAY. 10 phút. 90% đã xong. Nếu bạn muốn." width="720"></a></p>
 
-**BỎ SAAS NGAY. 10 phút. 90% đã làm sẵn. Nếu bạn muốn.** Xây để sở hữu. Nhanh nhờ dùng lại. Tin nhờ bằng chứng.
+**BỎ SAAS NGAY. 10 phút. 90% đã xong. Nếu bạn muốn.**
 
 **Bỏ một SaaS. Làm chủ doanh nghiệp của bạn.**
 
@@ -168,7 +168,7 @@ _Càng xây nhiều, càng ít phải xây lại._
 
 ## [BỎ SAAS NGAY](https://github.com/hoanganh8389/open-silk)
 
-**10 phút. 90% đã làm sẵn. Nếu bạn muốn.**
+**10 phút. 90% đã xong. Nếu bạn muốn.**
 
 Bỏ một SaaS. Làm chủ doanh nghiệp của bạn.
 
@@ -184,8 +184,6 @@ Công cụ của chiến dịch: [Clone Everything](https://github.com/hoanganh8
 **[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
 
 ⭐ [Star OpenSilk trên GitHub](https://github.com/hoanganh8389/open-silk) · [Báo lỗi](https://github.com/hoanganh8389/awesome-ke-toan/issues) — Được xây dựng công khai bởi nhóm OpenSilk.
-
-<sub>Xây để sở hữu. Nhanh nhờ dùng lại. Tin nhờ bằng chứng.</sub>
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
