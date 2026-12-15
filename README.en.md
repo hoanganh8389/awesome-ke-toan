@@ -56,7 +56,7 @@ AI reasons. Skills guide. Engines compute. Ledgers record. Evidence proves. The 
 20 skills (v0.1) → 50 (v0.2) → 100 (v1.0); only L2 skills count. See [ROADMAP.md](ROADMAP.md), [catalog](docs/CATALOG.md) and the [Phase 0 report](research/PHASE-0-REPORT.md).
 
 <!-- opensilk:campaign:start -->
-<p align="center"><a href="https://github.com/hoanganh8389/open-silk"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.svg" alt="KILL SAAS NOW. 10 minutes. 90% done. If you want." width="720"></a></p>
+<p align="center"><a href="https://github.com/hoanganh8389/awesome-kill-saas"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.svg" alt="KILL SAAS NOW. 10 minutes. 90% done. If you want." width="720"></a></p>
 
 **KILL SAAS NOW. 10 minutes. 90% done. If you want.**
 
@@ -116,6 +116,7 @@ AI reasons. Skills guide. Engines compute. Ledgers record. Evidence proves. The 
 | [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) | Distribution: value statement, keywords, SEO audit | Less Rewriting |
 | [open-agent](https://github.com/hoanganh8389/open-agent) | Thin bridge for AI agents: local identity and signed work receipts, no account, no telemetry (experimental) | Less Rewriting |
 | **awesome-ke-toan** (this repo) | AI skills for Vietnamese accounting (retail focus), with tests and evidence | — |
+| [awesome-kill-saas](https://github.com/hoanganh8389/awesome-kill-saas) | Executable list: open-source alternatives and recipes to own one SaaS workflow | Less Rediscovery |
 | [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) | Start here: skills + pinned core + `plan/fetch/verify` tool | Less Rebuilding |
 | [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | ERP: sales, purchasing, inventory, accounting, customers | Less Rebuilding |
 | [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | Accounting software, or post any app to a real ledger | Less Rediscovery |
@@ -139,7 +140,7 @@ _The more we build, the less we need to build again._
 <!-- opensilk:footer:start -->
 ---
 
-## [KILL SAAS NOW](https://github.com/hoanganh8389/open-silk)
+## [KILL SAAS NOW](https://github.com/hoanganh8389/awesome-kill-saas)
 
 **10 minutes. 90% done. If you want.**
 
