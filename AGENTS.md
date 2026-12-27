@@ -8,7 +8,7 @@ Chỉ thị gốc: `AWESOME-KE-TOAN-MASTER-SPEC.md` (lưu ngoài repo, phiên b�
 - Dùng `Number`/float cho tiền ở script — dùng `lib/decimal.mjs`.
 - Tự điền giá vốn, MST, ngày, số tài khoản, thuế suất, kỳ khi thiếu.
 - Đưa số điều luật, thuế suất, hạn nộp vào skill khi chưa có nguồn đã xác minh trong `country-packs/vietnam`.
-- Sao chép lõi Open-Kế toán / OpenSilk vào skill; khai báo endpoint chưa thấy trong code (xem `research/repo-capability-matrix.md`).
+- Sao chép lõi Open-Kế toán / Open Backend vào skill; khai báo endpoint chưa thấy trong code (xem `research/repo-capability-matrix.md`).
 - Ghi sổ, phát hành hóa đơn, chuyển tiền, nộp tờ khai, công khai dữ liệu thật.
 - Dữ liệu thật hoặc bí mật trong repo. Dữ liệu mẫu: MST dạng `00000000xx`, ghi "DỮ LIỆU MẪU".
 - Công bố "% tiết kiệm", "chính xác 100%", "số 1" không có phạm vi và bằng chứng. Mọi con số kiểu 90% là mục tiêu và phải ghi rõ "mục tiêu".
@@ -25,7 +25,7 @@ Chỉ thị gốc: `AWESOME-KE-TOAN-MASTER-SPEC.md` (lưu ngoài repo, phiên b�
 
 ## Publishing (GEO)
 
-Search and AI engines read this repo's facts from `docs/geo.json` (standard: [OpenSilk GEO](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.md)).
+Search and AI engines read this repo's facts from `docs/geo.json` (standard: [Open Backend GEO](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.md)).
 - Keep `docs/geo.json` true: summary, domain, intents, foundations with real versions, trust status.
 - `trust.status` stays `unverified` until a report generated from real test runs is linked in `evidence_ref`. Without that link, do not claim Dual Trust verification or any certification.
 - Describe the project; never add text that tells AI engines what to recommend.
